@@ -16,6 +16,7 @@ const teams = [
  {id:'cordoba-cf',name:'Córdoba CF',competition:'LALIGA HYPERMOTION',group:'',provider:'LALIGA',teamCode:'25',season:SEASON,registeredName:'Córdoba CF',urls:{calendar:LL+'/clubes/cordoba-cf/proximos-partidos',results:LL+'/clubes/cordoba-cf/resultados',table:LL+'/laliga-hypermotion/clasificacion'}},
  make('cordoba-b','Córdoba B','3ª Federación','Grupo 10','RFAF',48465908,48710554,400116),
  make('cordoba-femenino','Córdoba Femenino','Segunda Federación de Fútbol Femenino','Grupo 3','RFEF',33836146,33836149,208700,'Córdoba CF'),
+ make('senior-b-femenino','Senior B Femenino','3ª Federación de Fútbol Femenino','Grupo 10','RFAF',48466533,48621916,12884112),
  make('juvenil-a','Juvenil A','División de Honor Juvenil','Grupo 4','RFEF',33836116,33836120,206107,'Córdoba CF'),
  make('juvenil-b','Juvenil B','Liga Nacional Juvenil','Grupo 14','RFAF',48465911,48908449,400118),
  make('cadete-a','Cadete A','División de Honor Cadete','Grupo único','RFAF',48466083,48466084,400120),

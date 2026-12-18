@@ -22,7 +22,7 @@ async function main(){
   'Equipos con datos deportivos disponibles (incluidos datos anteriores): **'+known+'/'+teams.length+'**.','',
   '| Equipo | Fuente | Calendario | Clasificación |','|---|---|---|---|',
   ...rows.map(x=>'| '+x.equipo+' | '+x.fuente+' | '+(x.calendarioActualizado?'OK · '+x.partidos:'Pendiente')+' | '+(x.clasificacionActualizada?'OK · '+x.clasificacion:'Pendiente')+' |'),
-  '',complete===teams.length?'Las 19 conexiones han respondido. Comparar los datos con sus fuentes oficiales antes de habilitar la publicación.':'No se han validado las 19 conexiones en esta ejecución. Revisar auditoria.json; ninguna ausencia se sustituye por marcadores ficticios.',''];
+  '',complete===teams.length?'Las '+teams.length+' conexiones han respondido. Comparar los datos con sus fuentes oficiales antes de habilitar la publicación.':'No se han validado las '+teams.length+' conexiones en esta ejecución. Revisar auditoria.json; ninguna ausencia se sustituye por marcadores ficticios.',''];
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');
  console.log('Cobertura actualizada:',complete+'/'+teams.length,'| Cobertura disponible:',known+'/'+teams.length);
 }
