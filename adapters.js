@@ -68,18 +68,34 @@ function extractTable({registeredName,season}){
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const txt=e=>(e.innerText||'').replace(/\s+/g,' ').trim();
  const n=x=>/^-?\d+$/.test(x||'')?Number(x):null;
- const all=[];
- for(const table of document.querySelectorAll('table')){
+ const all=[],retiredTeams=[];
+ const tables=[...document.querySelectorAll('table')];
+ const retiredHeading=r=>[...r.cells].some(c=>/equipos\s+retirados/i.test(txt(c)));
+ // La federación conserva los retirados en el calendario y publica una tabla separada.
+ // No se deduce una retirada por no aparecer en la clasificación activa.
+ for(const table of tables){
+  const rows=[...table.rows];const heading=rows.findIndex(retiredHeading);
+  if(heading<0)continue;
+  for(const row of rows.slice(heading+1)){
+   const c=[...row.cells].map(txt);
+   // El bloque federativo identifica la posición del retirado con 0, seguida del nombre.
+   // Los encabezados y totales no tienen esta estructura.
+   const pos=c.findIndex((v,i)=>i<=2&&v==='0'&&c[i+1]&&n(c[i+1])===null&&n(c[i+2])!==null);
+   if(pos>=0&&/[a-záéíóúñ]/i.test(c[pos+1]))retiredTeams.push(c[pos+1]);
+  }
+ }
+ for(const table of tables){
   const rows=[...table.rows];const header=rows.findIndex(r=>[...r.cells].some(c=>/^pts\.?$|^puntos$/i.test(txt(c)))&&[...r.cells].some(c=>/^(?:J|PJ)$/i.test(txt(c))));
-  if(header<0)continue;
+  if(header<0||rows.slice(0,header+1).some(retiredHeading))continue;
   const head=[...rows[header].cells].map(txt);
   const detailed=head.filter(v=>/^J$|^PJ$/i.test(v)).length>=2;
   // En grupos con distinto número de partidos, RFAF incluye un coeficiente Pts/PJ antes de Pts.
   const extra=head.some(v=>/^Pts\s*\/\s*PJ$/i.test(v))?1:0;
   for(let row of rows.slice(header+1)){
+   if(retiredHeading(row))break;
    const c=[...row.cells].map(txt);
    const p=c.findIndex((v,i)=>/^\d+$/.test(v)&&i<=2&&c[i+1]&&n(c[i+2+extra])!==null);
-   if(p<0)continue;
+   if(p<0||n(c[p])===0)continue;
    const team=c[p+1],position=n(c[p]),points=n(c[p+2+extra]),vals=c.slice(p+3+extra);
    const plus=(x,y)=>n(x)!==null&&n(y)!==null?n(x)+n(y):null;
    const played=detailed?plus(vals[0],vals[4]):n(vals[0]), won=detailed?plus(vals[1],vals[5]):n(vals[1]),drawn=detailed?plus(vals[2],vals[6]):n(vals[2]),lost=detailed?plus(vals[3],vals[7]):n(vals[3]);
@@ -88,7 +104,26 @@ function extractTable({registeredName,season}){
   }
   if(all.some(r=>r.own)&&all.length>1)break;all.length=0;
  }
- return {validSeason:document.body.innerText.includes(season),table:all};
+ const active=new Set(all.map(r=>norm(r.team)));
+ const unique=[...new Map(retiredTeams.map(name=>[norm(name),name])).values()].filter(name=>!active.has(norm(name)));
+ return {validSeason:document.body.innerText.includes(season),table:all,retiredTeams:unique};
+}
+// Solo marcamos como descanso un rival expresamente retirado de ese grupo.
+// Un rival ausente de la tabla, sin declaración explícita, no se considera retirado.
+function applyConfirmedWithdrawals(matches,table,retiredTeams,previous,source){
+ const active=new Set((table||[]).map(r=>normal(r.team)));
+ const confirmed=new Map((retiredTeams||[]).map(name=>[normal(name),{name,source}]));
+ for(const old of previous?.value||[]){
+  if(old.status!=='Descanso'||!old.retiredOpponent||!old.withdrawalSource)continue;
+  const key=normal(old.retiredOpponent);
+  if(key&&!confirmed.has(key)&&!active.has(key))confirmed.set(key,{name:old.retiredOpponent,source:old.withdrawalSource});
+ }
+ return matches.map(m=>{
+  if(m.score||m.status==='En juego'||m.ownHome===m.ownAway)return m;
+  const opponent=m.ownHome?m.away:m.home,key=normal(opponent),record=confirmed.get(key);
+  if(!record||active.has(key))return m;
+  return {...m,status:'Descanso',time:null,score:null,retiredOpponent:record.name,withdrawalSource:record.source};
+ });
 }
 // RFAF publica una ficha de grupo por identificador de equipo. Cada fila contiene
 // jornada, local/visitante, fecha/hora y marcador explícito (o guion).
@@ -325,7 +360,7 @@ async function federation(t,previous){
  try{
  const browser=await getBrowser();ctx=await browser.newContext({locale:'es-ES',timezoneId:'Europe/Madrid'});
  const params={registeredName:t.registeredName,season:SEASON};
- let fixtures,table,calendarUrl=t.urls.calendar;
+ let fixtures,table,calendarUrl=t.urls.calendar,retiredTeams=[];
  try{
   const page=await federationPage(ctx,t.urls.table,'table');
   try{
@@ -337,7 +372,7 @@ async function federation(t,previous){
    }
    const p=await page.evaluate(extractTable,params);
    if(!p.validSeason||p.table.filter(r=>r.own).length!==1)throw Error('La clasificación no contiene de forma inequívoca al equipo de esta temporada');
-   table={value:p.table};
+   table={value:p.table};retiredTeams=p.retiredTeams||[];
   }finally{await page.close()}
  }catch(e){table={error:e.message}}
  try{
@@ -352,7 +387,8 @@ async function federation(t,previous){
    const parsed=t.provider==='RFEF'?await readVerifiedRfefCalendar(page,params,table.value,previous?.fixtures,contrast):await page.evaluate(extractRfafTeam,params);
    if(!parsed.validSeason||parsed.recognized===0)throw Error('Formato o temporada del calendario no reconocido');
    const today=localDate(new Date());
-   const ms=parsed.matches.map(m=>{const date=validDate(m.rawDate);return {...m,id:t.id+'-j'+m.round,date,dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista',status:!m.score&&date&&date<today&&m.status==='Programado'?'Resultado pendiente':m.status}});
+   const normalized=parsed.matches.map(m=>{const date=validDate(m.rawDate);return {...m,id:t.id+'-j'+m.round,date,dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista',status:!m.score&&date&&date<today&&m.status==='Programado'?'Resultado pendiente':m.status}});
+   const ms=applyConfirmedWithdrawals(normalized,table.value,retiredTeams,previous?.fixtures,t.urls.table);
    if(!ms.length||new Set(ms.map(m=>m.round)).size!==ms.length)throw Error('Partidos no identificados de forma inequívoca');
    // Hay temporadas con jornada de descanso sin fecha. No fingimos un partido.
    fixtures={value:ms.sort(sortMatches)};
@@ -363,4 +399,4 @@ async function federation(t,previous){
  finally{if(ctx)await ctx.close()}
 }
 async function loadTeam(t,previous){return t.provider==='LALIGA'?laliga(t):federation(t,previous)}
-module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar,reconcileRfefWithPrevious,extractLaPreferente,reconcileRfefWithSecondary,LP};
+module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,applyConfirmedWithdrawals,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar,reconcileRfefWithPrevious,extractLaPreferente,reconcileRfefWithSecondary,LP};
