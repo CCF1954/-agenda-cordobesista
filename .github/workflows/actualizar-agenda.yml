@@ -4,7 +4,7 @@ name: Actualizar Agenda Cordobesista
   workflow_dispatch:
     inputs:
       publicar:
-        description: "Publicar snapshot tras la revisión de las 19 fuentes"
+        description: "Publicar snapshot tras la revisión de todos los equipos"
         type: boolean
         default: false
   schedule:
@@ -50,7 +50,7 @@ jobs:
         if: github.event_name == 'schedule' || inputs.publicar == true
         shell: bash
         run: |
-          node -e "const a=require('./data/auditoria.json');if(a.equiposConAmbosDatos!==19){console.error('No existe una instantánea completa de los 19 equipos. No se publica.');process.exit(1)}"
+          node -e "const a=require('./data/auditoria.json'),{teams}=require('./providers');if(a.total!==teams.length||a.equiposConAmbosDatos!==teams.length){console.error('No existe una instantánea completa de los '+teams.length+' equipos. No se publica.');process.exit(1)}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/snapshot.json
