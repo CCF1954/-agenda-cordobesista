@@ -1,0 +1,1 @@
+{"name":"agenda-cordobesista-datos","version":"2.1.0","private":true,"description":"Recopilación programada de datos deportivos públicos; temporada 2026/27","engines":{"node":">=22"},"scripts":{"test":"node --test tests/*.test.js","refresh":"node refresh-ci.js"},"dependencies":{"playwright":"1.62.1"}}

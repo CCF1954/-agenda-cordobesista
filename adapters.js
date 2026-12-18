@@ -1,0 +1,180 @@
+'use strict';
+const {SEASON}=require('./providers');
+const expectedYear=Number(SEASON.slice(0,4));
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+const normal=s=>clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const own=(s,t)=>normal(s)===normal(t.registeredName);
+const num=v=>typeof v==='number'&&Number.isInteger(v)&&v>=0?v:/^\d+$/.test(clean(v))?Number(v):null;
+const int=v=>/^-?\d+$/.test(clean(v))?Number(v):null;
+function localDate(iso){const d=new Date(iso);if(!Number.isFinite(d.getTime()))return null;const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+function localTime(iso){const d=new Date(iso);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):null}
+function validDate(s){let m=String(s).match(/\b(\d{2})[-/](\d{2})[-/](\d{4})\b/);if(!m)return null;let date=m[3]+'-'+m[2]+'-'+m[1];const d=new Date(date+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===date?date:null}
+function nextProps(html){const m=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);if(!m)throw Error('LALIGA: datos estructurados ausentes');let p=JSON.parse(m[1]).props?.pageProps;if(!p||Number(p.season)!==expectedYear||p.competition!=='segunda-division')throw Error('LALIGA: temporada o competición incorrecta');return p}
+async function requestText(url){const res=await fetch(url,{headers:{'Accept':'text/html','Accept-Language':'es-ES,es;q=0.9'},signal:AbortSignal.timeout(22000)});if(!res.ok)throw Error('HTTP '+res.status);return res.text()}
+function parseLaligaMatches(p,t){if(!Array.isArray(p.matches))throw Error('LALIGA: lista ausente');let out=[];for(const m of p.matches){
+ if(m.competition?.slug!=='segunda-division'||Number(m.season?.year)!==expectedYear||![m.home_team?.id,m.away_team?.id].includes(Number(t.teamCode)))continue;
+ const date=localDate(m.date);if(!date)continue;
+ const h=m.home_team,a=m.away_team;
+ // "time" nulo/ausente significa sin horario confirmado; nunca usar la hora de medianoche de la fecha.
+ const hh=m.time?localTime(m.time):null;
+ const finished=['FullTime','Finished','AfterExtraTime','AfterPenalties'].includes(m.status);
+ const homeGoals=num(m.home_score),awayGoals=num(m.away_score);
+ const score=finished&&homeGoals!==null&&awayGoals!==null?homeGoals+' - '+awayGoals:null;
+ const status=score?'Resultado publicado':/postpon|suspend|cancel/i.test(m.status||'')?'Aplazado / suspendido':finished?'Resultado pendiente':/Live|HalfTime|InPlay/i.test(m.status||'')?'En juego':'Programado';
+ out.push({id:String(m.id),date,time:hh,home:h.boundname||h.nickname||h.name,away:a.boundname||a.nickname||a.name,ownHome:h.id===Number(t.teamCode),ownAway:a.id===Number(t.teamCode),score,status,venue:m.venue?.name||'',round:m.gameweek?.week??null,dateType:hh?'confirmada':'prevista',source:t.urls[score?'results':'calendar']});
+ }if(p.matches.length&&!out.length)throw Error('LALIGA: ningún partido del equipo en la respuesta');return out}
+function parseLaligaTable(p,t){if(!Array.isArray(p.standings)||!p.standings.some(r=>r.team?.id===Number(t.teamCode)))throw Error('LALIGA: clasificación sin equipo');return p.standings.map(r=>({position:num(r.position),team:r.team.boundname||r.team.nickname||r.team.name,points:int(r.points),played:num(r.played),won:num(r.won),drawn:num(r.drawn),lost:num(r.lost),gf:num(r.goals_for),ga:num(r.goals_against),own:r.team.id===Number(t.teamCode)}))}
+async function laliga(t){const [a,b,c]=await Promise.allSettled([requestText(t.urls.calendar).then(nextProps).then(p=>parseLaligaMatches(p,t)),requestText(t.urls.results).then(nextProps).then(p=>parseLaligaMatches(p,t)),requestText(t.urls.table).then(nextProps).then(p=>parseLaligaTable(p,t))]);return {
+ fixtures:a.status==='fulfilled'&&b.status==='fulfilled'?{value:[...new Map([...a.value,...b.value].map(m=>[m.id,m])).values()].sort(sortMatches)}:{error:[a,b].filter(x=>x.status==='rejected').map(x=>x.reason.message).join('; ')},
+ table:c.status==='fulfilled'?{value:c.value}:{error:c.reason.message}
+}}
+function sortMatches(a,b){return (a.date||'9999').localeCompare(b.date||'9999')||(a.time||'99:99').localeCompare(b.time||'99:99')||(a.round||0)-(b.round||0)}
+// Este extractor corre en el navegador sobre el DOM público ya renderizado; no descifra scripts,
+// no suplanta sesiones, no intenta eludir controles de acceso.
+function extractCalendar({registeredName,season}){
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const text=e=>(e?.innerText||'').replace(/\u00a0/g,' ').trim();
+ const isOwn=s=>norm(s)===norm(registeredName);
+ const getDigit=e=>{
+  if(!e)return null;let txt=text(e).trim();if(/^\d+$/.test(txt))return +txt;
+  let vs=[...e.querySelectorAll('i,span')].map(i=>getComputedStyle(i,'::before').content?.replace(/^["']|["']$/g,'')).filter(x=>/^\d+$/.test(x||''));
+  return vs.length===1?+vs[0]:null;
+ };
+ const getScore=c=>{let ss=[...c.querySelectorAll('strong')];if(ss.length===2){let a=getDigit(ss[0]),b=getDigit(ss[1]);return a!==null&&b!==null?a+' - '+b:null}
+ let m=text(c).match(/^\s*(\d+)\s*[-–]\s*(\d+)\s*$/);if(m)return m[1]+' - '+m[2];return null};
+ const matches=[];let recognized=0;
+ for(const row of document.querySelectorAll('tr')){
+  let cells=[...row.cells];if(cells.length!==3)continue;
+  const h=text(cells[0]),a=text(cells[2]);if(!isOwn(h)&&!isOwn(a))continue;
+  const card=row.closest('.card-body');const enclosingTable=row.closest('table');
+  const label=text(card?.querySelector('h5.card-title,h5,h4'))||text(enclosingTable?.rows?.[0]);
+  const j=label.match(/Jornada\s*(\d+)/i);if(!j)continue;recognized++;
+  const wrap=row.closest('div.row');
+  const info=wrap?text(wrap.querySelector('.col-sm-5,.right')):'';
+  const lines=info.split('\n').map(s=>s.trim()).filter(Boolean);
+  const explicit=lines.find(s=>/\b\d{2}[-/]\d{2}[-/]\d{4}\b/.test(s))||'';
+  const nominal=label.match(/\b\d{2}[-/]\d{2}[-/]\d{4}\b/)?.[0]||'';
+  const score=getScore(cells[1]);
+  const statusText=text(wrap||row);
+  const status=/aplazad|suspendid|cancelad/i.test(statusText)?'Aplazado / suspendido':/descans[oa]|retirad/i.test(h+' '+a)?'Descanso':score?'Resultado publicado':'Programado';
+  matches.push({round:+j[1],home:h,away:a,ownHome:isOwn(h),ownAway:isOwn(a),score,status,rawDate:explicit||nominal,time:explicit.match(/\b([01]\d|2[0-3]):[0-5]\d\b/)?.[0]||null,dateType:explicit?'especifica':'jornada',venue:lines.filter(s=>s!==explicit&&!/pendiente de asignar/i.test(s)).join(' '),source:location.href});
+ }
+ return {validSeason:(document.body.innerText||'').includes(season),recognized,matches,detail:document.body.innerText.slice(0,300)};
+}
+function extractTable({registeredName,season}){
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const txt=e=>(e.innerText||'').replace(/\s+/g,' ').trim();
+ const n=x=>/^-?\d+$/.test(x||'')?Number(x):null;
+ const all=[];
+ for(const table of document.querySelectorAll('table')){
+  const rows=[...table.rows];const header=rows.findIndex(r=>[...r.cells].some(c=>/^pts\.?$|^puntos$/i.test(txt(c)))&&[...r.cells].some(c=>/^(?:J|PJ)$/i.test(txt(c))));
+  if(header<0)continue;
+  const head=[...rows[header].cells].map(txt);
+  const detailed=head.filter(v=>/^J$|^PJ$/i.test(v)).length>=2;
+  for(let row of rows.slice(header+1)){
+   const c=[...row.cells].map(txt);
+   const p=c.findIndex((v,i)=>/^\d+$/.test(v)&&i<=2&&c[i+1]&&n(c[i+2])!==null);
+   if(p<0)continue;
+   const team=c[p+1],position=n(c[p]),points=n(c[p+2]),vals=c.slice(p+3);
+   const plus=(x,y)=>n(x)!==null&&n(y)!==null?n(x)+n(y):null;
+   const played=detailed?plus(vals[0],vals[4]):n(vals[0]), won=detailed?plus(vals[1],vals[5]):n(vals[1]),drawn=detailed?plus(vals[2],vals[6]):n(vals[2]),lost=detailed?plus(vals[3],vals[7]):n(vals[3]);
+   if(played===null||won===null||drawn===null||lost===null||played!==won+drawn+lost)continue;
+   all.push({position,team,points,played,won,drawn,lost,gf:detailed?n(vals[8]):null,ga:detailed?n(vals[9]):null,own:norm(team)===norm(registeredName)});
+  }
+  if(all.some(r=>r.own)&&all.length>1)break;all.length=0;
+ }
+ return {validSeason:document.body.innerText.includes(season),table:all};
+}
+// RFAF publica una ficha de grupo por identificador de equipo. Cada fila contiene
+// jornada, local/visitante, fecha/hora y marcador explícito (o guion).
+function extractRfafTeam({registeredName,season}){
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const text=e=>(e?.innerText||'').replace(/\u00a0/g,' ').trim();
+ const isOwn=s=>norm(s)===norm(registeredName);
+ const matches=[];
+ for(const table of document.querySelectorAll('table')){
+  const rows=[...table.rows];if(!rows.length||!/Jor\./i.test(text(rows[0]))||!/Resultado/i.test(text(rows[0])))continue;
+  for(const row of rows.slice(1)){
+   const c=[...row.cells];if(c.length!==3)continue;
+   const round=Number(text(c[0]));if(!Number.isInteger(round)||round<1)continue;
+   const h5=[...c[1].querySelectorAll('h5')].map(text);if(h5.length<2)continue;
+   const [home,away,rawDate='']=h5;if(!isOwn(home)&&!isOwn(away))continue;
+   const sc=text(c[2]),m=sc.match(/^(\d+)\s*[-–]\s*(\d+)(?:\s+[GEP])?$/i);
+   const score=m?m[1]+' - '+m[2]:null;
+   const status=/aplazad|suspendid|cancelad/i.test(sc)?'Aplazado / suspendido':/descans[oa]|retirad/i.test(home+' '+away)?'Descanso':score?'Resultado publicado':'Programado';
+   const time=rawDate.match(/\b([01]\d|2[0-3]):[0-5]\d\b/)?.[0]||null;
+   matches.push({round,home,away,ownHome:isOwn(home),ownAway:isOwn(away),score,status,rawDate,time,dateType:time?'confirmada':'prevista',venue:'',source:location.href});
+  }
+ }
+ return {validSeason:document.body.innerText.includes(season),recognized:matches.length,matches};
+}
+let browserPromise;
+async function getBrowser(){
+ if(!browserPromise){browserPromise=(async()=>{const {chromium}=require('playwright');return chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{}),...(process.env.BROWSER_PROXY?{proxy:{server:process.env.BROWSER_PROXY}}:{})})})();browserPromise.catch(()=>{browserPromise=null})}
+ return browserPromise;
+}
+async function closeBrowser(){if(browserPromise){try{await (await browserPromise).close()}catch{}browserPromise=null}}
+async function federationPage(context,url,selector){
+ const page=await context.newPage();
+ try{
+  let response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
+  if(/\/NLogin(?:\?|$)/i.test(page.url())){
+   // Inicialización normal de una sesión pública, sin credenciales ni cookies inventadas.
+   const home=new URL('/pnfg/NPortada',url).href;
+   await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});
+   const reject=page.getByRole('button',{name:/Reject All|Rechazar todas|Rechazar todo|Solo necesarias/i});
+   if(await reject.count()&&await reject.first().isVisible())await reject.first().click();
+   response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
+  }
+  if(!response||!response.ok()||/\/NLogin/i.test(page.url()))throw Error('Fuente no disponible sin sesión pública');
+  await page.locator(selector).first().waitFor({state:'attached',timeout:12000});
+  const expected=new URL(url),seen=new URL(page.url());
+  if(expected.hostname!==seen.hostname&&expected.hostname.replace(/^www\./,'')!==seen.hostname.replace(/^www\./,''))throw Error('Redirección fuera de la fuente');
+  for(const key of ['codcompeticion','codgrupo','codequipo']){
+   if(expected.searchParams.has(key)&&seen.searchParams.get(key)!==expected.searchParams.get(key))throw Error('El identificador de '+key+' no coincide');
+  }
+  return page;
+ }catch(e){await page.close();throw e}
+}
+async function federation(t){
+ let ctx;
+ try{
+ const browser=await getBrowser();ctx=await browser.newContext({locale:'es-ES',timezoneId:'Europe/Madrid'});
+ const params={registeredName:t.registeredName,season:SEASON};
+ let fixtures,table,calendarUrl=t.urls.calendar;
+ try{
+  const page=await federationPage(ctx,t.urls.table,'table');
+  try{
+   // El calendario de RFEF enlazado desde la clasificación incluye la jornada dinámica.
+   const cal=page.getByText('Ver Calendario',{exact:true});
+   if(t.provider==='RFEF'&&await cal.count()){
+    const raw=await cal.first().getAttribute('href');
+    if(raw){const u=new URL(raw,page.url());const configured=new URL(t.urls.calendar);if(u.origin===configured.origin&&u.searchParams.get('codcompeticion')===t.competitionId&&u.searchParams.get('codgrupo')===t.groupId){u.searchParams.set('CDetalle','1');calendarUrl=u.href}}
+   }
+   const p=await page.evaluate(extractTable,params);
+   if(!p.validSeason||p.table.filter(r=>r.own).length!==1)throw Error('La clasificación no contiene de forma inequívoca al equipo de esta temporada');
+   table={value:p.table};
+  }finally{await page.close()}
+ }catch(e){table={error:e.message}}
+ try{
+  const page=await federationPage(ctx,t.provider==='RFAF'?t.urls.team:calendarUrl,'table');
+  try{
+   // Si RFEF abre el resumen, utilizar su control oficial de versión extendida.
+   if(t.provider==='RFEF'){
+    const extended=page.getByText('Versión Extendida',{exact:true});
+    if(await extended.count())await extended.first().click({timeout:10000});
+   }
+   const parsed=await page.evaluate(t.provider==='RFAF'?extractRfafTeam:extractCalendar,params);
+   if(!parsed.validSeason||parsed.recognized===0)throw Error('Formato o temporada del calendario no reconocido');
+   const ms=parsed.matches.map(m=>({...m,id:t.id+'-j'+m.round,date:validDate(m.rawDate),dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista'}));
+   if(!ms.length||new Set(ms.map(m=>m.round)).size!==ms.length)throw Error('Partidos no identificados de forma inequívoca');
+   // Hay temporadas con jornada de descanso sin fecha. No fingimos un partido.
+   fixtures={value:ms.sort(sortMatches)};
+  }finally{await page.close()}
+ }catch(e){fixtures={error:e.message}}
+ return {fixtures,table};
+ }catch(e){return {fixtures:{error:e.message},table:{error:e.message}}}
+ finally{if(ctx)await ctx.close()}
+}
+async function loadTeam(t){return t.provider==='LALIGA'?laliga(t):federation(t)}
+module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,validDate,localDate,localTime,sortMatches,normal,own};
