@@ -1,1 +1,1489 @@
-
+{
+  "season": "2026-2027",
+  "teams": [
+    {
+      "team": {
+        "id": "cordoba-cf",
+        "name": "Córdoba CF",
+        "competition": "LALIGA HYPERMOTION",
+        "group": "",
+        "provider": "LALIGA",
+        "teamCode": "25",
+        "season": "2026-2027",
+        "registeredName": "Córdoba CF",
+        "urls": {
+          "calendar": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+          "results": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+          "table": "https://www.laliga.com/laliga-hypermotion/clasificacion"
+        },
+        "order": 1
+      },
+      "fixtures": {
+        "value": [
+          {
+            "id": "102631",
+            "date": "2026-08-16",
+            "time": "19:00",
+            "home": "Burgos CF",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "3 - 2",
+            "status": "Resultado publicado",
+            "venue": "El Plantío",
+            "round": 1,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102644",
+            "date": "2026-08-21",
+            "time": "21:00",
+            "home": "Córdoba CF",
+            "away": "Girona FC",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "2 - 1",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 2,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102656",
+            "date": "2026-08-30",
+            "time": "21:30",
+            "home": "Córdoba CF",
+            "away": "Granada CF",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "1 - 3",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 3,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102670",
+            "date": "2026-09-07",
+            "time": "20:30",
+            "home": "CE Sabadell",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "3 - 2",
+            "status": "Resultado publicado",
+            "venue": "Estadio Nova Creu Alta",
+            "round": 4,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102677",
+            "date": "2026-09-12",
+            "time": "21:00",
+            "home": "Córdoba CF",
+            "away": "UD Almería",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "0 - 2",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 5,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102684",
+            "date": "2026-09-18",
+            "time": "20:30",
+            "home": "Albacete BP",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "1 - 2",
+            "status": "Resultado publicado",
+            "venue": "Carlos Belmonte",
+            "round": 6,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102705",
+            "date": "2026-09-27",
+            "time": "14:00",
+            "home": "Real Valladolid CF",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "3 - 1",
+            "status": "Resultado publicado",
+            "venue": "Estadio Municipal José Zorrilla",
+            "round": 7,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102710",
+            "date": "2026-10-05",
+            "time": "20:30",
+            "home": "Córdoba CF",
+            "away": "CD Tenerife",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "3 - 2",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 8,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102723",
+            "date": "2026-10-10",
+            "time": "18:30",
+            "home": "CD Eldense",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "2 - 1",
+            "status": "Resultado publicado",
+            "venue": "Estadio Municipal Nuevo Pepico Amat",
+            "round": 9,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102734",
+            "date": "2026-10-16",
+            "time": "20:30",
+            "home": "CD Leganés",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "0 - 1",
+            "status": "Resultado publicado",
+            "venue": "Estadio Ontime Butarque",
+            "round": 10,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102744",
+            "date": "2026-10-24",
+            "time": "14:00",
+            "home": "Córdoba CF",
+            "away": "SD Eibar",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "2 - 0",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 11,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102752",
+            "date": "2026-10-31",
+            "time": "18:30",
+            "home": "Celta Fortuna",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "2 - 2",
+            "status": "Resultado publicado",
+            "venue": "Estadio ABANCA Balaídos",
+            "round": 12,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102765",
+            "date": "2026-11-07",
+            "time": "18:30",
+            "home": "Córdoba CF",
+            "away": "AD Ceuta FC",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "3 - 0",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 13,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102778",
+            "date": "2026-11-14",
+            "time": "18:30",
+            "home": "RCD Mallorca",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "3 - 3",
+            "status": "Resultado publicado",
+            "venue": "Estadi Mallorca Son Moix",
+            "round": 14,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102788",
+            "date": "2026-11-22",
+            "time": "14:00",
+            "home": "Córdoba CF",
+            "away": "Real Oviedo",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "3 - 0",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 15,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102796",
+            "date": "2026-11-29",
+            "time": "18:30",
+            "home": "Cádiz CF",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": "1 - 3",
+            "status": "Resultado publicado",
+            "venue": "JP Financial Estadio",
+            "round": 16,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102810",
+            "date": "2026-12-07",
+            "time": "18:30",
+            "home": "Córdoba CF",
+            "away": "UD Las Palmas",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "4 - 1",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 17,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102818",
+            "date": "2026-12-13",
+            "time": "18:30",
+            "home": "Córdoba CF",
+            "away": "CD Castellón",
+            "ownHome": true,
+            "ownAway": false,
+            "score": "1 - 4",
+            "status": "Resultado publicado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 18,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+          },
+          {
+            "id": "102834",
+            "date": "2026-12-19",
+            "time": "18:30",
+            "home": "R. Sociedad B",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Javier Expósito",
+            "round": 19,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102839",
+            "date": "2027-01-03",
+            "time": "14:00",
+            "home": "Córdoba CF",
+            "away": "FC Andorra",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 20,
+            "dateType": "confirmada",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102858",
+            "date": "2027-01-10",
+            "time": null,
+            "home": "Real Sporting",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "El Molinón-Enrique Castro \"Quini\"",
+            "round": 21,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102864",
+            "date": "2027-01-17",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "CE Sabadell",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 22,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102872",
+            "date": "2027-01-24",
+            "time": null,
+            "home": "UD Almería",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "UD Almería Stadium",
+            "round": 23,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102885",
+            "date": "2027-01-31",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "RCD Mallorca",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 24,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102897",
+            "date": "2027-02-07",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "Cádiz CF",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 25,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102910",
+            "date": "2027-02-14",
+            "time": null,
+            "home": "Girona FC",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Municipal de Montilivi",
+            "round": 26,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102918",
+            "date": "2027-02-21",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "Burgos CF",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 27,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102932",
+            "date": "2027-02-28",
+            "time": null,
+            "home": "Granada CF",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Nuevo Los Cármenes",
+            "round": 28,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102941",
+            "date": "2027-03-07",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "Real Valladolid CF",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 29,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102955",
+            "date": "2027-03-14",
+            "time": null,
+            "home": "Real Oviedo",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Carlos Tartiere",
+            "round": 30,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102962",
+            "date": "2027-03-21",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "CD Eldense",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 31,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102971",
+            "date": "2027-03-28",
+            "time": null,
+            "home": "CD Castellón",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio SkyFi Castalia",
+            "round": 32,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102984",
+            "date": "2027-04-04",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "Celta Fortuna",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 33,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "102997",
+            "date": "2027-04-11",
+            "time": null,
+            "home": "SD Eibar",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Municipal de Ipurua",
+            "round": 34,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103006",
+            "date": "2027-04-18",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "Albacete BP",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 35,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103016",
+            "date": "2027-04-25",
+            "time": null,
+            "home": "FC Andorra",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadi d'Encamp",
+            "round": 36,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103028",
+            "date": "2027-05-02",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "R. Sociedad B",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 37,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103046",
+            "date": "2027-05-09",
+            "time": null,
+            "home": "CD Tenerife",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Heliodoro Rodríguez López",
+            "round": 38,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103051",
+            "date": "2027-05-16",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "CD Leganés",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 39,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103061",
+            "date": "2027-05-23",
+            "time": null,
+            "home": "AD Ceuta FC",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Alfonso Murube",
+            "round": 40,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103076",
+            "date": "2027-05-30",
+            "time": null,
+            "home": "UD Las Palmas",
+            "away": "Córdoba CF",
+            "ownHome": false,
+            "ownAway": true,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Gran Canaria",
+            "round": 41,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          },
+          {
+            "id": "103083",
+            "date": "2027-06-06",
+            "time": null,
+            "home": "Córdoba CF",
+            "away": "Real Sporting",
+            "ownHome": true,
+            "ownAway": false,
+            "score": null,
+            "status": "Programado",
+            "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
+            "round": 42,
+            "dateType": "prevista",
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+          }
+        ],
+        "updatedAt": "2026-12-18T13:08:45.218Z",
+        "error": null
+      },
+      "table": {
+        "value": [
+          {
+            "position": 1,
+            "team": "CD Castellón",
+            "points": 43,
+            "played": 18,
+            "won": 13,
+            "drawn": 4,
+            "lost": 1,
+            "gf": 34,
+            "ga": 6,
+            "own": false
+          },
+          {
+            "position": 2,
+            "team": "UD Almería",
+            "points": 39,
+            "played": 18,
+            "won": 12,
+            "drawn": 3,
+            "lost": 3,
+            "gf": 33,
+            "ga": 18,
+            "own": false
+          },
+          {
+            "position": 3,
+            "team": "Granada CF",
+            "points": 32,
+            "played": 18,
+            "won": 9,
+            "drawn": 5,
+            "lost": 4,
+            "gf": 25,
+            "ga": 18,
+            "own": false
+          },
+          {
+            "position": 4,
+            "team": "Girona FC",
+            "points": 31,
+            "played": 18,
+            "won": 9,
+            "drawn": 4,
+            "lost": 5,
+            "gf": 30,
+            "ga": 17,
+            "own": false
+          },
+          {
+            "position": 5,
+            "team": "RCD Mallorca",
+            "points": 31,
+            "played": 18,
+            "won": 8,
+            "drawn": 7,
+            "lost": 3,
+            "gf": 20,
+            "ga": 11,
+            "own": false
+          },
+          {
+            "position": 6,
+            "team": "Burgos CF",
+            "points": 30,
+            "played": 18,
+            "won": 9,
+            "drawn": 3,
+            "lost": 6,
+            "gf": 25,
+            "ga": 24,
+            "own": false
+          },
+          {
+            "position": 7,
+            "team": "SD Eibar",
+            "points": 29,
+            "played": 18,
+            "won": 8,
+            "drawn": 5,
+            "lost": 5,
+            "gf": 26,
+            "ga": 19,
+            "own": false
+          },
+          {
+            "position": 8,
+            "team": "Córdoba CF",
+            "points": 29,
+            "played": 18,
+            "won": 9,
+            "drawn": 2,
+            "lost": 7,
+            "gf": 36,
+            "ga": 31,
+            "own": true
+          },
+          {
+            "position": 9,
+            "team": "UD Las Palmas",
+            "points": 27,
+            "played": 18,
+            "won": 8,
+            "drawn": 3,
+            "lost": 7,
+            "gf": 27,
+            "ga": 28,
+            "own": false
+          },
+          {
+            "position": 10,
+            "team": "Real Valladolid CF",
+            "points": 25,
+            "played": 18,
+            "won": 7,
+            "drawn": 4,
+            "lost": 7,
+            "gf": 28,
+            "ga": 26,
+            "own": false
+          },
+          {
+            "position": 11,
+            "team": "Real Oviedo",
+            "points": 25,
+            "played": 18,
+            "won": 7,
+            "drawn": 4,
+            "lost": 7,
+            "gf": 24,
+            "ga": 25,
+            "own": false
+          },
+          {
+            "position": 12,
+            "team": "Real Sporting",
+            "points": 25,
+            "played": 18,
+            "won": 7,
+            "drawn": 4,
+            "lost": 7,
+            "gf": 16,
+            "ga": 20,
+            "own": false
+          },
+          {
+            "position": 13,
+            "team": "CD Tenerife",
+            "points": 23,
+            "played": 18,
+            "won": 5,
+            "drawn": 8,
+            "lost": 5,
+            "gf": 21,
+            "ga": 24,
+            "own": false
+          },
+          {
+            "position": 14,
+            "team": "CE Sabadell",
+            "points": 22,
+            "played": 18,
+            "won": 4,
+            "drawn": 10,
+            "lost": 4,
+            "gf": 15,
+            "ga": 16,
+            "own": false
+          },
+          {
+            "position": 15,
+            "team": "CD Eldense",
+            "points": 21,
+            "played": 18,
+            "won": 6,
+            "drawn": 3,
+            "lost": 9,
+            "gf": 20,
+            "ga": 26,
+            "own": false
+          },
+          {
+            "position": 16,
+            "team": "FC Andorra",
+            "points": 20,
+            "played": 18,
+            "won": 6,
+            "drawn": 2,
+            "lost": 10,
+            "gf": 24,
+            "ga": 32,
+            "own": false
+          },
+          {
+            "position": 17,
+            "team": "CD Leganés",
+            "points": 20,
+            "played": 18,
+            "won": 5,
+            "drawn": 5,
+            "lost": 8,
+            "gf": 20,
+            "ga": 30,
+            "own": false
+          },
+          {
+            "position": 18,
+            "team": "Albacete BP",
+            "points": 18,
+            "played": 18,
+            "won": 5,
+            "drawn": 3,
+            "lost": 10,
+            "gf": 21,
+            "ga": 28,
+            "own": false
+          },
+          {
+            "position": 19,
+            "team": "Celta Fortuna",
+            "points": 16,
+            "played": 18,
+            "won": 3,
+            "drawn": 7,
+            "lost": 8,
+            "gf": 23,
+            "ga": 31,
+            "own": false
+          },
+          {
+            "position": 20,
+            "team": "R. Sociedad B",
+            "points": 16,
+            "played": 18,
+            "won": 4,
+            "drawn": 4,
+            "lost": 10,
+            "gf": 21,
+            "ga": 32,
+            "own": false
+          },
+          {
+            "position": 21,
+            "team": "Cádiz CF",
+            "points": 15,
+            "played": 18,
+            "won": 3,
+            "drawn": 6,
+            "lost": 9,
+            "gf": 26,
+            "ga": 28,
+            "own": false
+          },
+          {
+            "position": 22,
+            "team": "AD Ceuta FC",
+            "points": 7,
+            "played": 18,
+            "won": 1,
+            "drawn": 4,
+            "lost": 13,
+            "gf": 16,
+            "ga": 41,
+            "own": false
+          }
+        ],
+        "updatedAt": "2026-12-18T13:08:45.218Z",
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "cordoba-b",
+        "name": "Córdoba B",
+        "competition": "3ª Federación",
+        "group": "Grupo 10",
+        "provider": "RFAF",
+        "competitionId": "48465908",
+        "groupId": "48710554",
+        "teamCode": "400116",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48465908&codgrupo=48710554&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48465908&codgrupo=48710554",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48465908&codgrupo=48710554",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554"
+        },
+        "order": 2
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "cordoba-femenino",
+        "name": "Córdoba Femenino",
+        "competition": "Segunda Federación de Fútbol Femenino",
+        "group": "Grupo 3",
+        "provider": "RFEF",
+        "competitionId": "33836146",
+        "groupId": "33836149",
+        "teamCode": "208700",
+        "registeredName": "Córdoba CF",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
+          "table": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149",
+          "group": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=33836146&codgrupo=33836149",
+          "team": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=208700&codgrupo=33836149"
+        },
+        "order": 3
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "juvenil-a",
+        "name": "Juvenil A",
+        "competition": "División de Honor Juvenil",
+        "group": "Grupo 4",
+        "provider": "RFEF",
+        "competitionId": "33836116",
+        "groupId": "33836120",
+        "teamCode": "206107",
+        "registeredName": "Córdoba CF",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
+          "table": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120",
+          "group": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=33836116&codgrupo=33836120",
+          "team": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=206107&codgrupo=33836120"
+        },
+        "order": 4
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "juvenil-b",
+        "name": "Juvenil B",
+        "competition": "Liga Nacional Juvenil",
+        "group": "Grupo 14",
+        "provider": "RFAF",
+        "competitionId": "48465911",
+        "groupId": "48908449",
+        "teamCode": "400118",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48465911&codgrupo=48908449&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48465911&codgrupo=48908449",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48465911&codgrupo=48908449",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449"
+        },
+        "order": 5
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "cadete-a",
+        "name": "Cadete A",
+        "competition": "División de Honor Cadete",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "48466083",
+        "groupId": "48466084",
+        "teamCode": "400120",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466083&codgrupo=48466084&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466083&codgrupo=48466084",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466083&codgrupo=48466084",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084"
+        },
+        "order": 6
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "cadete-b",
+        "name": "Cadete B",
+        "competition": "1ª Andaluza Cadete",
+        "group": "Grupo 1",
+        "provider": "RFAF",
+        "competitionId": "48466085",
+        "groupId": "48466086",
+        "teamCode": "400119",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466085&codgrupo=48466086&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466085&codgrupo=48466086",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466085&codgrupo=48466086",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400119&codgrupo=48466086"
+        },
+        "order": 7
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "cadete-femenino",
+        "name": "Cadete Femenino",
+        "competition": "1ª Andaluza Femenina Cadete",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "48466536",
+        "groupId": "48638475",
+        "teamCode": "12884113",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466536&codgrupo=48638475&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466536&codgrupo=48638475",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466536&codgrupo=48638475",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884113&codgrupo=48638475"
+        },
+        "order": 8
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "infantil-a",
+        "name": "Infantil A",
+        "competition": "División de Honor Infantil",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "48466088",
+        "groupId": "48466089",
+        "teamCode": "400121",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466088&codgrupo=48466089&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466088&codgrupo=48466089",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466088&codgrupo=48466089",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089"
+        },
+        "order": 9
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "infantil-b",
+        "name": "Infantil B",
+        "competition": "2ª Andaluza Infantil",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "48466114",
+        "groupId": "48466115",
+        "teamCode": "16592190",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466114&codgrupo=48466115&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466114&codgrupo=48466115",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466114&codgrupo=48466115",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115"
+        },
+        "order": 10
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "infantil-femenino",
+        "name": "Infantil Femenino",
+        "competition": "2ª Andaluza Femenina Cadete",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "49074901",
+        "groupId": "49074936",
+        "teamCode": "13028220",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=49074901&codgrupo=49074936&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49074901&codgrupo=49074936",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=49074901&codgrupo=49074936",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028220&codgrupo=49074936"
+        },
+        "order": 11
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "alevin-a",
+        "name": "Alevín A",
+        "competition": "1ª Andaluza Alevín",
+        "group": "Grupo 1",
+        "provider": "RFAF",
+        "competitionId": "48465914",
+        "groupId": "48465915",
+        "teamCode": "400122",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48465914&codgrupo=48465915&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48465914&codgrupo=48465915",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48465914&codgrupo=48465915",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915"
+        },
+        "order": 12
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "alevin-b",
+        "name": "Alevín B",
+        "competition": "2ª Andaluza Alevín",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "48466122",
+        "groupId": "48466123",
+        "teamCode": "400123",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466122&codgrupo=48466123&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466122&codgrupo=48466123",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466122&codgrupo=48466123",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123"
+        },
+        "order": 13
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "alevin-femenino",
+        "name": "Alevín Femenino",
+        "competition": "4ª Andaluza Alevín",
+        "group": "Grupo VI",
+        "provider": "RFAF",
+        "competitionId": "49595441",
+        "groupId": "49596779",
+        "teamCode": "13028226",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=49595441&codgrupo=49596779&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49595441&codgrupo=49596779",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=49595441&codgrupo=49596779",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028226&codgrupo=49596779"
+        },
+        "order": 14
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "benjamin-a",
+        "name": "Benjamín A",
+        "competition": "2ª Andaluza Benjamín",
+        "group": "Grupo único",
+        "provider": "RFAF",
+        "competitionId": "48466133",
+        "groupId": "48466134",
+        "teamCode": "400124",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466133&codgrupo=48466134&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466133&codgrupo=48466134",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466133&codgrupo=48466134",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134"
+        },
+        "order": 15
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "benjamin-b",
+        "name": "Benjamín B",
+        "competition": "3ª Andaluza Benjamín",
+        "group": "Grupo I",
+        "provider": "RFAF",
+        "competitionId": "48466288",
+        "groupId": "48466289",
+        "teamCode": "16921428",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=48466288&codgrupo=48466289&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466288&codgrupo=48466289",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=48466288&codgrupo=48466289",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289"
+        },
+        "order": 16
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "benjamin-femenino",
+        "name": "Benjamín Femenino",
+        "competition": "4ª Andaluza Benjamín",
+        "group": "Grupo V",
+        "provider": "RFAF",
+        "competitionId": "49689673",
+        "groupId": "50069414",
+        "teamCode": "14938362",
+        "registeredName": "CORDOBA C.F.",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=49689673&codgrupo=50069414&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49689673&codgrupo=50069414",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=49689673&codgrupo=50069414",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414"
+        },
+        "order": 17
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "prebenjamin-a",
+        "name": "Prebenjamín A",
+        "competition": "Prebenjamín Córdoba",
+        "group": "Grupo II",
+        "provider": "RFAF",
+        "competitionId": "49411514",
+        "groupId": "49640679",
+        "teamCode": "20954267",
+        "registeredName": "CORDOBA C.F. \"A\"",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=49411514&codgrupo=49640679",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679"
+        },
+        "order": 18
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    },
+    {
+      "team": {
+        "id": "prebenjamin-b",
+        "name": "Prebenjamín B",
+        "competition": "Prebenjamín Córdoba",
+        "group": "Grupo V",
+        "provider": "RFAF",
+        "competitionId": "49411514",
+        "groupId": "49641265",
+        "teamCode": "28563788",
+        "registeredName": "CORDOBA C.F. \"B\"",
+        "season": "2026-2027",
+        "urls": {
+          "calendar": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49641265&CDetalle=1",
+          "table": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49641265",
+          "group": "https://www.rfaf.es/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codcompeticion=49411514&codgrupo=49641265",
+          "team": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265"
+        },
+        "order": 19
+      },
+      "fixtures": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      },
+      "table": {
+        "value": null,
+        "updatedAt": null,
+        "error": null
+      }
+    }
+  ],
+  "lastAttempt": "2026-12-18T13:08:45.218Z",
+  "refreshing": false
+}
