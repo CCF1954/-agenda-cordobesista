@@ -151,6 +151,45 @@ async function federationPage(context,url,selector){
   return page;
  }catch(e){await page.close();throw e}
 }
+// Verificación cruzada: un marcador de la competición nacional solo se acepta
+// cuando el calendario completo reproduce los PJ, G/E/P y goles de su tabla oficial.
+function validateScoreTotals(matches, table){
+ const ownRows=Array.isArray(table)?table.filter(r=>r.own):[];
+ if(ownRows.length!==1)return {ok:false,detail:'No hay clasificación oficial inequívoca para contrastar'};
+ const row=ownRows[0], totals={played:0,won:0,drawn:0,lost:0,gf:0,ga:0};
+ for(const m of matches){
+  if(!m.score)continue;
+  const score=String(m.score).match(/^(\d+) - (\d+)$/);
+  if(!score||m.ownHome===m.ownAway)return {ok:false,detail:'Marcador sin identificación inequívoca'};
+  if(m.status!=='Resultado publicado')return {ok:false,detail:'Marcador sin estado de resultado publicado'};
+  const [a,b]=score.slice(1).map(Number),gf=m.ownHome?a:b,ga=m.ownHome?b:a;
+  totals.played++;totals.won+=Number(gf>ga);totals.drawn+=Number(gf===ga);totals.lost+=Number(gf<ga);totals.gf+=gf;totals.ga+=ga;
+ }
+ const keys=['played','won','drawn','lost','gf','ga'];
+ const differences=keys.filter(k=>!Number.isInteger(row[k])||row[k]!==totals[k]);
+ return {ok:differences.length===0,detail:differences.map(k=>k+': '+totals[k]+' / '+(row[k]??'sin dato')).join(', ')};
+}
+async function readVerifiedRfefCalendar(page,params,table){
+ if(!Array.isArray(table)||table.filter(r=>r.own).length!==1)throw Error('RFEF: clasificación oficial no disponible para validar marcadores');
+ // Dejar que el navegador termine el renderizado normal de la página pública.
+ await page.waitForLoadState('load',{timeout:25000});
+ await page.evaluate(()=>document.fonts?.ready.then(()=>true));
+ await page.waitForTimeout(8000);
+ const fingerprint=p=>JSON.stringify(p.matches.map(m=>[m.round,m.home,m.away,m.score,m.status,m.rawDate,m.time]));
+ let lastKey=null,stable=0,detail='Sin respuesta';
+ for(let attempt=0;attempt<12;attempt++){
+  const p=await page.evaluate(extractCalendar,params);
+  if(!p.validSeason||!p.recognized){stable=0;lastKey=null;detail='Formato o temporada no reconocidos'}
+  else{
+   const check=validateScoreTotals(p.matches,table);
+   const key=fingerprint(p);
+   if(check.ok){stable=key===lastKey?stable+1:1;lastKey=key;if(stable>=3)return p;detail='Esperando estabilidad de los marcadores'}
+   else{stable=0;lastKey=null;detail=check.detail}
+  }
+  if(attempt<11)await page.waitForTimeout(2000);
+ }
+ throw Error('RFEF: resultados no conciliados con la clasificación oficial ('+detail+'). Se conservan los últimos datos verificados.');
+}
 async function federation(t){
  let ctx;
  try{
@@ -178,24 +217,8 @@ async function federation(t){
    if(t.provider==='RFEF'){
     const extended=page.getByText('Versión Extendida',{exact:true});
     if(await extended.count())await extended.first().click({timeout:10000});
-    // Evitar leer resultados antes de que se hayan aplicado las hojas de estilo
-    // y completado el renderizado público de los marcadores.
-    await page.waitForLoadState('load',{timeout:25000});
-    await page.evaluate(()=>document.fonts?.ready.then(()=>true));
    }
-   let parsed=await page.evaluate(t.provider==='RFAF'?extractRfafTeam:extractCalendar,params);
-   if(t.provider==='RFEF'){
-    // Confirmar una lectura estable; si cambian las cifras, repetir una vez.
-    await page.waitForTimeout(1000);
-    const second=await page.evaluate(extractCalendar,params);
-    const fingerprint=p=>JSON.stringify(p.matches.map(m=>[m.round,m.home,m.away,m.score,m.rawDate,m.time]));
-    if(fingerprint(parsed)!==fingerprint(second)){
-     await page.waitForTimeout(1200);
-     const third=await page.evaluate(extractCalendar,params);
-     if(fingerprint(second)!==fingerprint(third))throw Error('Marcadores todavía no estabilizados en la fuente pública');
-     parsed=third;
-    }else parsed=second;
-   }
+   const parsed=t.provider==='RFEF'?await readVerifiedRfefCalendar(page,params,table.value):await page.evaluate(extractRfafTeam,params);
    if(!parsed.validSeason||parsed.recognized===0)throw Error('Formato o temporada del calendario no reconocido');
    const today=localDate(new Date());
    const ms=parsed.matches.map(m=>{const date=validDate(m.rawDate);return {...m,id:t.id+'-j'+m.round,date,dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista',status:!m.score&&date&&date<today&&m.status==='Programado'?'Resultado pendiente':m.status}});
@@ -209,4 +232,4 @@ async function federation(t){
  finally{if(ctx)await ctx.close()}
 }
 async function loadTeam(t){return t.provider==='LALIGA'?laliga(t):federation(t)}
-module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,validDate,localDate,localTime,sortMatches,normal,own};
+module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar};
