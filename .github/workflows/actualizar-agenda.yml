@@ -1,1 +1,59 @@
+name: Actualizar Agenda Cordobesista
 
+'on':
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar snapshot tras la revisión de las 19 fuentes"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda-cordobesista
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    if: github.event_name == 'workflow_dispatch' || vars.AGENDA_AUTOMATICA == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - name: Obtener proyecto
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Comprobar registro y extractores
+        run: npm test
+      - name: Consultar fuentes oficiales
+        run: npm run refresh
+      - name: Guardar diagnóstico para revisión
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-agenda-${{ github.run_id }}
+          path: |
+            data/auditoria.json
+            data/snapshot.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Publicar archivo JSON
+        if: github.event_name == 'schedule' || inputs.publicar == true
+        shell: bash
+        run: |
+          node -e "const a=require('./data/auditoria.json');if(a.equiposConAmbosDatos!==19){console.error('No existe una instantánea completa de los 19 equipos. No se publica.');process.exit(1)}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Actualizar datos deportivos de la agenda"
+          git push
