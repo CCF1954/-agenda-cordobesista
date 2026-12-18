@@ -10,8 +10,21 @@ async function persist(){await fs.mkdir(DATA,{recursive:true});const temp=FILE+'
 function merge(prev,next){return next&&Array.isArray(next.value)?{value:next.value,updatedAt:new Date().toISOString(),error:null}:{...prev,error:String(next?.error||'Sin respuesta').slice(0,350)}}
 async function refresh(){if(run)return run;snapshot.refreshing=true;snapshot.lastAttempt=new Date().toISOString();run=(async()=>{
  try{let nextIndex=0;
+ const consecutiveFailures=new Map();
+ const interrupted=new Set();
  const worker=async()=>{while(nextIndex<teams.length){const i=nextIndex++,team=teams[i],prev=snapshot.teams[i];let result;
- try{result=await loadTeam(team)}catch(e){result={fixtures:{error:e.message},table:{error:e.message}}}
+ if(interrupted.has(team.provider)){
+   const error='Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos.';
+   result={fixtures:{error},table:{error}};
+ }else{
+   try{result=await loadTeam(team,prev)}catch(e){result={fixtures:{error:e.message},table:{error:e.message}}}
+   if(team.provider!=='LALIGA'){
+    if(!Array.isArray(result.fixtures?.value)&&!Array.isArray(result.table?.value)){
+     const failures=(consecutiveFailures.get(team.provider)||0)+1;consecutiveFailures.set(team.provider,failures);
+     if(failures>=2)interrupted.add(team.provider);
+    }else if(!interrupted.has(team.provider))consecutiveFailures.set(team.provider,0);
+   }
+ }
  snapshot.teams[i]={team,fixtures:merge(prev.fixtures,result.fixtures),table:merge(prev.table,result.table)};
  console.log(team.name,':',result.fixtures.value?.length??'error calendario',result.table.value?.length??'error clasificación');
  }};

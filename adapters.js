@@ -169,28 +169,158 @@ function validateScoreTotals(matches, table){
  const differences=keys.filter(k=>!Number.isInteger(row[k])||row[k]!==totals[k]);
  return {ok:differences.length===0,detail:differences.map(k=>k+': '+totals[k]+' / '+(row[k]??'sin dato')).join(', ')};
 }
-async function readVerifiedRfefCalendar(page,params,table){
+// En RFEF las cifras visuales pueden diferir entre lecturas.
+// Conservamos los marcadores ya validados para los mismos enfrentamientos, siempre
+// que sigan constando como disputados y que el conjunto cuadre con la tabla actual.
+// Ningún resultado nuevo se deduce de la tabla: tiene que estar publicado.
+function reconcileRfefWithPrevious(parsed,previous,table){
+ if(!parsed?.validSeason||!parsed.recognized||!Array.isArray(previous?.value))return null;
+ const oldByRound=new Map(previous.value.map(m=>[m.round,m]));
+ let reused=0;
+ const matches=parsed.matches.map(m=>{
+  const old=oldByRound.get(m.round);
+  if(!old||!m.score||m.status!=='Resultado publicado'||old.status!=='Resultado publicado'||!/^\d+ - \d+$/.test(old.score||'')||
+   normal(m.home)!==normal(old.home)||normal(m.away)!==normal(old.away)||m.ownHome!==old.ownHome||m.ownAway!==old.ownAway||m.score===old.score)return {...m};
+  reused++;
+  return {...m,score:old.score,scoreValidation:'Marcador anterior contrastado con la clasificación oficial actual',scoreVerifiedAt:old.scoreVerifiedAt||previous.updatedAt||null};
+ });
+ if(!reused||!validateScoreTotals(matches,table).ok)return null;
+ return {...parsed,matches,reconciled:true,reused};
+}
+// Fuente secundaria de contraste (no sustituye la identificación, fechas, campos
+// ni clasificación de RFEF). Registro explícito de temporada y grupo; sin buscar por texto.
+const LP = {
+ 'cordoba-femenino': {
+  competition:'26763', rounds:26, url:'https://www.lapreferente.com/C26763-1/segunda-federacion--grupo-3/calendario.html',
+  aliases:[
+   ['EM Féminas Soliss Fuensalida','E.M.F. Fuensalida'],
+   ['Guiniguada Apolinario CD','CD Guiniguada'],
+   ['CF Pozuelo de Alarcón','C.F. Pozuelo'],
+   ['CDB FF Olympia Las Rozas','Olympia Las Rozas'],
+   ['Cacereño Femenino Atlético','Cacereño Femenino'],
+   ['CD Sporting Club','Sporting de Huelva'],
+   ['Sección Deportiva Fundación Real Betis Balompié','Fundación Real Betis'],
+   ['CD Getafe Femenino','Getafe Femenino'],
+   ['CD Femarguin Spar Gran Canaria','C.D. Femarguín']
+  ]
+ },
+ 'juvenil-a': {
+  competition:'26720', rounds:34, url:'https://www.lapreferente.com/C26720-1/division-de-honor-grupo-4/calendario.html',
+  aliases:[
+   ['Atlético Melilla CF','Atlético Melilla'],
+   ['Real Betis Balompié','Real Betis'],
+   ['Arenas de Armilla Cultura y Deporte CF','Arenas de Armilla'],
+   ['CF Alhendín Balompié','Alhendín Balompié']
+  ]
+ }
+};
+function extractLaPreferente({competition,rounds,season}){
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const text=e=>(e?.innerText||'').replace(/\s+/g,' ').trim();
+ const isOwn=s=>norm(s)==='cordobacf';
+ const seasonOk=[...document.querySelectorAll('select')].some(s=>text(s.selectedOptions?.[0])==='Temp. '+season.replace('-','/'));
+ const matches=new Map();
+ let issue=null;
+ for(const table of document.querySelectorAll('table[id^="panelResultados"]')){
+  const id=String(table.id).match(/^panelResultados(\d+)-(\d+)$/);
+  if(!id||id[1]!==competition)continue;
+  const round=Number(id[2]);
+  if(round<1||round>rounds||!new RegExp('JORNADA\\s+'+round+'\\s*-','i').test(text(table.rows[0])))continue;
+  const ownRows=[...table.rows].slice(1).map(row=>[...row.cells].map(text)).filter(c=>c.length===3&&isOwn(c[0])!==isOwn(c[2]));
+  if(ownRows.length!==1){issue='Jornada sin encuentro inequívoco: '+round;continue}
+  const [home,raw,away]=ownRows[0], hit=raw.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+  // Nunca se confunde D-12:00, guiones, datos pendientes o marcadores parciales con un resultado.
+  const candidate={round,home,away,ownHome:isOwn(home),ownAway:isOwn(away),score:hit?hit[1]+' - '+hit[2]:null};
+  const previous=matches.get(round);
+  if(previous&&JSON.stringify(candidate)!==JSON.stringify(previous)){issue='Lecturas duplicadas incompatibles: '+round;continue}
+  matches.set(round,candidate);
+ }
+ return {validSeason:seasonOk,recognized:matches.size,matches:[...matches.values()].sort((a,b)=>a.round-b.round),issue,source:location.href};
+}
+function reconcileRfefWithSecondary(parsed,secondary,table,teamId){
+ const cfg=LP[teamId];
+ if(!cfg||!parsed?.validSeason||parsed.recognized!==cfg.rounds||!secondary?.validSeason||secondary.issue||secondary.recognized!==cfg.rounds||parsed.matches.length!==cfg.rounds||secondary.matches.length!==cfg.rounds)return null;
+ const matchesByRound=new Map(secondary.matches.map(m=>[m.round,m]));
+ if(matchesByRound.size!==cfg.rounds||new Set(parsed.matches.map(m=>m.round)).size!==cfg.rounds)return null;
+ const canonical=new Map(cfg.aliases.map(([rfef,lp])=>[normal(lp),normal(rfef)]));
+ const same=(official,alternate)=>normal(official)===(canonical.get(normal(alternate))||normal(alternate));
+ const out=[];
+ let corrected=0;
+ for(const official of parsed.matches){
+  const alt=matchesByRound.get(official.round);
+  if(!alt||!same(official.home,alt.home)||!same(official.away,alt.away)||official.ownHome!==alt.ownHome||official.ownAway!==alt.ownAway)return null;
+  // Se requieren resultados publicados en ambos sitios. Si una fuente va
+  // adelantada o atrasada, se conserva la caché en vez de adivinar.
+  if(Boolean(official.score)!==Boolean(alt.score))return null;
+  if(official.score){
+   if(official.status!=='Resultado publicado'||!/^\d+ - \d+$/.test(alt.score))return null;
+   const changed=official.score!==alt.score;
+   if(changed)corrected++;
+   out.push({...official,score:alt.score,scoreValidation:'Contraste LaPreferente y clasificación RFEF',scoreContrast:cfg.url,scoreCheckedAt:new Date().toISOString()});
+  }else out.push({...official});
+ }
+ if(!validateScoreTotals(out,table).ok)return null;
+ return {...parsed,matches:out,contrast:'LaPreferente',corrected};
+}
+async function loadLaPreferente(ctx,teamId){
+ const cfg=LP[teamId];if(!cfg)throw Error('Sin fuente secundaria registrada');
+ const page=await ctx.newPage();
+ try{
+  // Una sola consulta pública por equipo y ejecución; no se reintenta ante una denegación.
+  const response=await page.goto(cfg.url,{waitUntil:'domcontentloaded',timeout:22000});
+  if(!response?.ok()||new URL(page.url()).origin!==new URL(cfg.url).origin||new URL(page.url()).pathname!==new URL(cfg.url).pathname)throw Error('LaPreferente no disponible');
+  await page.locator('table[id^="panelResultados'+cfg.competition+'-"]').first().waitFor({state:'visible',timeout:10000});
+  const result=await page.evaluate(extractLaPreferente,{competition:cfg.competition,rounds:cfg.rounds,season:SEASON});
+  if(!result.validSeason||result.issue||result.recognized!==cfg.rounds)throw Error('LaPreferente: calendario incompleto o temporada incorrecta');
+  return result;
+ }finally{await page.close()}
+}
+
+async function readVerifiedRfefCalendar(page,params,table,previous,contrast){
  if(!Array.isArray(table)||table.filter(r=>r.own).length!==1)throw Error('RFEF: clasificación oficial no disponible para validar marcadores');
- // Dejar que el navegador termine el renderizado normal de la página pública.
  await page.waitForLoadState('load',{timeout:25000});
  await page.evaluate(()=>document.fonts?.ready.then(()=>true));
  await page.waitForTimeout(8000);
  const fingerprint=p=>JSON.stringify(p.matches.map(m=>[m.round,m.home,m.away,m.score,m.status,m.rawDate,m.time]));
- let lastKey=null,stable=0,detail='Sin respuesta';
+ let lastKey=null,stable=0,detail='Sin respuesta',secondary=null,contrastAttempted=false,badReadings=0;
  for(let attempt=0;attempt<12;attempt++){
   const p=await page.evaluate(extractCalendar,params);
   if(!p.validSeason||!p.recognized){stable=0;lastKey=null;detail='Formato o temporada no reconocidos'}
   else{
-   const check=validateScoreTotals(p.matches,table);
-   const key=fingerprint(p);
-   if(check.ok){stable=key===lastKey?stable+1:1;lastKey=key;if(stable>=3)return p;detail='Esperando estabilidad de los marcadores'}
-   else{stable=0;lastKey=null;detail=check.detail}
+   const valid=validateScoreTotals(p.matches,table).ok;
+   const oldByRound=new Map((previous?.value||[]).map(m=>[m.round,m]));
+   const historicalMismatch=p.matches.some(m=>{
+    const old=oldByRound.get(m.round);
+    return old?.score&&m.score&&old.score!==m.score&&normal(old.home)===normal(m.home)&&normal(old.away)===normal(m.away);
+   });
+   const discrepancy=!valid||historicalMismatch;
+   if(discrepancy)badReadings++;
+   // Primero la fuente oficial. Si tres lecturas discrepan de la tabla o de
+   // marcadores anteriores, se realiza un único contraste secundario.
+   if(discrepancy&&badReadings>=3&&contrast&&!contrastAttempted){
+    contrastAttempted=true;
+    try{secondary=await contrast.load()}catch(e){console.warn('Contraste '+contrast.teamId+': '+e.message)}
+   }
+   const compared=secondary?reconcileRfefWithSecondary(p,secondary,table,contrast.teamId):null;
+   const reconciled=reconcileRfefWithPrevious(p,previous,table);
+   // Si ha fallado el contraste, no reemplazar un marcador histórico
+   // contradictorio sin confirmación. Se mantienen los últimos datos válidos.
+   const candidate=compared||(!contrast||!discrepancy?reconciled||(valid?p:null):contrastAttempted?reconciled||(valid&&!historicalMismatch?p:null):null);
+   if(candidate){
+    const key=fingerprint(candidate);
+    stable=key===lastKey?stable+1:1;lastKey=key;
+    if(stable>=3){
+     if(candidate.contrast)console.log('Contraste '+contrast.teamId+': '+candidate.corrected+' discrepancias conciliadas con RFEF');
+     return candidate;
+    }
+    detail='Esperando estabilidad de los marcadores';
+   }else{stable=0;lastKey=null;detail=validateScoreTotals(p.matches,table).detail}
   }
   if(attempt<11)await page.waitForTimeout(2000);
  }
  throw Error('RFEF: resultados no conciliados con la clasificación oficial ('+detail+'). Se conservan los últimos datos verificados.');
 }
-async function federation(t){
+async function federation(t,previous){
  let ctx;
  try{
  const browser=await getBrowser();ctx=await browser.newContext({locale:'es-ES',timezoneId:'Europe/Madrid'});
@@ -218,7 +348,8 @@ async function federation(t){
     const extended=page.getByText('Versión Extendida',{exact:true});
     if(await extended.count())await extended.first().click({timeout:10000});
    }
-   const parsed=t.provider==='RFEF'?await readVerifiedRfefCalendar(page,params,table.value):await page.evaluate(extractRfafTeam,params);
+   const contrast=process.env.AGENDA_CONTRASTE_LP==='1'&&LP[t.id]?{teamId:t.id,load:()=>loadLaPreferente(ctx,t.id)}:null;
+   const parsed=t.provider==='RFEF'?await readVerifiedRfefCalendar(page,params,table.value,previous?.fixtures,contrast):await page.evaluate(extractRfafTeam,params);
    if(!parsed.validSeason||parsed.recognized===0)throw Error('Formato o temporada del calendario no reconocido');
    const today=localDate(new Date());
    const ms=parsed.matches.map(m=>{const date=validDate(m.rawDate);return {...m,id:t.id+'-j'+m.round,date,dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista',status:!m.score&&date&&date<today&&m.status==='Programado'?'Resultado pendiente':m.status}});
@@ -231,5 +362,5 @@ async function federation(t){
  }catch(e){return {fixtures:{error:e.message},table:{error:e.message}}}
  finally{if(ctx)await ctx.close()}
 }
-async function loadTeam(t){return t.provider==='LALIGA'?laliga(t):federation(t)}
-module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar};
+async function loadTeam(t,previous){return t.provider==='LALIGA'?laliga(t):federation(t,previous)}
+module.exports={loadTeam,closeBrowser,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar,reconcileRfefWithPrevious,extractLaPreferente,reconcileRfefWithSecondary,LP};
