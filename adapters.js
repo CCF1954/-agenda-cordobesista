@@ -36,9 +36,12 @@ function extractCalendar({registeredName,season}){
  const text=e=>(e?.innerText||'').replace(/\u00a0/g,' ').trim();
  const isOwn=s=>norm(s)===norm(registeredName);
  const getDigit=e=>{
-  if(!e)return null;let txt=text(e).trim();if(/^\d+$/.test(txt))return +txt;
-  let vs=[...e.querySelectorAll('i,span')].map(i=>getComputedStyle(i,'::before').content?.replace(/^["']|["']$/g,'')).filter(x=>/^\d+$/.test(x||''));
-  return vs.length===1?+vs[0]:null;
+  if(!e)return null;
+  // RFEF oculta textos auxiliares; solo se leen los glifos numéricos realmente visibles.
+  const visible=el=>{for(let p=el;p&&p!==e.parentElement;p=p.parentElement){const cs=getComputedStyle(p);if(cs.display==='none'||cs.visibility==='hidden'||cs.visibility==='collapse'||cs.opacity==='0')return false}return true};
+  const vs=[e,...e.querySelectorAll('i,span')].filter(visible).flatMap(el=>['::before','::after'].map(p=>getComputedStyle(el,p).content?.replace(/^["']|["']$/g,''))).filter(x=>/^\d+$/.test(x||''));
+  if(vs.length){const value=vs.join('');return /^\d{1,3}$/.test(value)?Number(value):null}
+  const txt=text(e);return /^\d{1,3}$/.test(txt)&&visible(e)?Number(txt):null;
  };
  const getScore=c=>{let ss=[...c.querySelectorAll('strong')];if(ss.length===2){let a=getDigit(ss[0]),b=getDigit(ss[1]);return a!==null&&b!==null?a+' - '+b:null}
  let m=text(c).match(/^\s*(\d+)\s*[-–]\s*(\d+)\s*$/);if(m)return m[1]+' - '+m[2];return null};
@@ -71,11 +74,13 @@ function extractTable({registeredName,season}){
   if(header<0)continue;
   const head=[...rows[header].cells].map(txt);
   const detailed=head.filter(v=>/^J$|^PJ$/i.test(v)).length>=2;
+  // En grupos con distinto número de partidos, RFAF incluye un coeficiente Pts/PJ antes de Pts.
+  const extra=head.some(v=>/^Pts\s*\/\s*PJ$/i.test(v))?1:0;
   for(let row of rows.slice(header+1)){
    const c=[...row.cells].map(txt);
-   const p=c.findIndex((v,i)=>/^\d+$/.test(v)&&i<=2&&c[i+1]&&n(c[i+2])!==null);
+   const p=c.findIndex((v,i)=>/^\d+$/.test(v)&&i<=2&&c[i+1]&&n(c[i+2+extra])!==null);
    if(p<0)continue;
-   const team=c[p+1],position=n(c[p]),points=n(c[p+2]),vals=c.slice(p+3);
+   const team=c[p+1],position=n(c[p]),points=n(c[p+2+extra]),vals=c.slice(p+3+extra);
    const plus=(x,y)=>n(x)!==null&&n(y)!==null?n(x)+n(y):null;
    const played=detailed?plus(vals[0],vals[4]):n(vals[0]), won=detailed?plus(vals[1],vals[5]):n(vals[1]),drawn=detailed?plus(vals[2],vals[6]):n(vals[2]),lost=detailed?plus(vals[3],vals[7]):n(vals[3]);
    if(played===null||won===null||drawn===null||lost===null||played!==won+drawn+lost)continue;
@@ -98,7 +103,17 @@ function extractRfafTeam({registeredName,season}){
    const c=[...row.cells];if(c.length!==3)continue;
    const round=Number(text(c[0]));if(!Number.isInteger(round)||round<1)continue;
    const h5=[...c[1].querySelectorAll('h5')].map(text);if(h5.length<2)continue;
-   const [home,away,rawDate='']=h5;if(!isOwn(home)&&!isOwn(away))continue;
+   let [home,away,rawDate='']=h5;
+   // En descansos, RFAF escribe «Descansa» como texto fuera de h5.
+   // Reconstruir los tres campos desde las líneas visibles, sin tratar una fecha como rival.
+   if(h5.length===2&&/\bdescansa\b/i.test(text(c[1]))){
+    const lines=text(c[1]).split('\n').map(s=>s.trim()).filter(Boolean);
+    const rest=lines.findIndex(s=>/^descansa$/i.test(s)),team=lines.findIndex(isOwn);
+    if(rest<0||team<0||rest===team)continue;
+    rawDate=h5.find(s=>/\b\d{2}[-/]\d{2}[-/]\d{4}\b/.test(s))||'';
+    [home,away]=rest<team?['Descansa',registeredName]:[registeredName,'Descansa'];
+   }
+   if((!isOwn(home)&&!isOwn(away))||isOwn(home)===isOwn(away)||!home||!away||[home,away].some(s=>/\b\d{2}[-/]\d{2}[-/]\d{4}\b/.test(s)))continue;
    const sc=text(c[2]),m=sc.match(/^(\d+)\s*[-–]\s*(\d+)(?:\s+[GEP])?$/i);
    const score=m?m[1]+' - '+m[2]:null;
    const status=/aplazad|suspendid|cancelad/i.test(sc)?'Aplazado / suspendido':/descans[oa]|retirad/i.test(home+' '+away)?'Descanso':score?'Resultado publicado':'Programado';
@@ -163,10 +178,27 @@ async function federation(t){
    if(t.provider==='RFEF'){
     const extended=page.getByText('Versión Extendida',{exact:true});
     if(await extended.count())await extended.first().click({timeout:10000});
+    // Evitar leer resultados antes de que se hayan aplicado las hojas de estilo
+    // y completado el renderizado público de los marcadores.
+    await page.waitForLoadState('load',{timeout:25000});
+    await page.evaluate(()=>document.fonts?.ready.then(()=>true));
    }
-   const parsed=await page.evaluate(t.provider==='RFAF'?extractRfafTeam:extractCalendar,params);
+   let parsed=await page.evaluate(t.provider==='RFAF'?extractRfafTeam:extractCalendar,params);
+   if(t.provider==='RFEF'){
+    // Confirmar una lectura estable; si cambian las cifras, repetir una vez.
+    await page.waitForTimeout(1000);
+    const second=await page.evaluate(extractCalendar,params);
+    const fingerprint=p=>JSON.stringify(p.matches.map(m=>[m.round,m.home,m.away,m.score,m.rawDate,m.time]));
+    if(fingerprint(parsed)!==fingerprint(second)){
+     await page.waitForTimeout(1200);
+     const third=await page.evaluate(extractCalendar,params);
+     if(fingerprint(second)!==fingerprint(third))throw Error('Marcadores todavía no estabilizados en la fuente pública');
+     parsed=third;
+    }else parsed=second;
+   }
    if(!parsed.validSeason||parsed.recognized===0)throw Error('Formato o temporada del calendario no reconocido');
-   const ms=parsed.matches.map(m=>({...m,id:t.id+'-j'+m.round,date:validDate(m.rawDate),dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista'}));
+   const today=localDate(new Date());
+   const ms=parsed.matches.map(m=>{const date=validDate(m.rawDate);return {...m,id:t.id+'-j'+m.round,date,dateType:m.time?'confirmada':m.dateType==='jornada'?'jornada':'prevista',status:!m.score&&date&&date<today&&m.status==='Programado'?'Resultado pendiente':m.status}});
    if(!ms.length||new Set(ms.map(m=>m.round)).size!==ms.length)throw Error('Partidos no identificados de forma inequívoca');
    // Hay temporadas con jornada de descanso sin fecha. No fingimos un partido.
    fixtures={value:ms.sort(sortMatches)};
