@@ -7,6 +7,10 @@ name: Actualizar Agenda Cordobesista
         description: "Publicar snapshot tras la revisión de todos los equipos"
         type: boolean
         default: false
+      contrastar:
+        description: "Contrastar con LaPreferente (cuando exista autorización)"
+        type: boolean
+        default: false
   schedule:
     - cron: "17,47 * * * *"
 
@@ -36,6 +40,8 @@ jobs:
       - name: Comprobar registro y extractores
         run: npm test
       - name: Consultar fuentes oficiales
+        env:
+          AGENDA_CONTRASTE_LP: ${{ ((github.event_name == 'workflow_dispatch' && inputs.contrastar == true) || (github.event_name == 'schedule' && vars.AGENDA_CONTRASTE_LP == '1')) && '1' || '0' }}
         run: npm run refresh
       - name: Guardar diagnóstico para revisión
         uses: actions/upload-artifact@v4
