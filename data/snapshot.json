@@ -651,7 +651,7 @@
             "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
           }
         ],
-        "updatedAt": "2026-12-18T22:49:55.986Z",
+        "updatedAt": "2026-12-18T23:46:17.759Z",
         "error": null
       },
       "table": {
@@ -921,7 +921,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:49:55.986Z",
+        "updatedAt": "2026-12-18T23:46:17.759Z",
         "error": null
       }
     },
@@ -1492,7 +1492,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-18T22:49:56.171Z",
+        "updatedAt": "2026-12-18T23:46:18.834Z",
         "error": null
       },
       "table": {
@@ -1714,7 +1714,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:49:56.171Z",
+        "updatedAt": "2026-12-18T23:46:18.834Z",
         "error": null
       }
     },
@@ -2161,7 +2161,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:10.644Z",
+        "updatedAt": "2026-12-18T23:46:32.439Z",
         "error": null
       },
       "table": {
@@ -2335,7 +2335,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:10.644Z",
+        "updatedAt": "2026-12-18T23:46:32.439Z",
         "error": null
       }
     },
@@ -2778,7 +2778,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-18T22:49:58.383Z",
+        "updatedAt": "2026-12-18T23:46:21.340Z",
         "error": null
       },
       "table": {
@@ -2952,7 +2952,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:49:58.383Z",
+        "updatedAt": "2026-12-18T23:46:21.340Z",
         "error": null
       }
     },
@@ -3527,7 +3527,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:12.833Z",
+        "updatedAt": "2026-12-18T23:46:36.080Z",
         "error": null
       },
       "table": {
@@ -3749,7 +3749,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:12.834Z",
+        "updatedAt": "2026-12-18T23:46:36.080Z",
         "error": null
       }
     },
@@ -4256,7 +4256,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:12.789Z",
+        "updatedAt": "2026-12-18T23:46:35.220Z",
         "error": null
       },
       "table": {
@@ -4454,7 +4454,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:12.789Z",
+        "updatedAt": "2026-12-18T23:46:35.220Z",
         "error": null
       }
     },
@@ -4961,7 +4961,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:15.292Z",
+        "updatedAt": "2026-12-18T23:46:37.805Z",
         "error": null
       },
       "table": {
@@ -5159,7 +5159,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:15.292Z",
+        "updatedAt": "2026-12-18T23:46:37.805Z",
         "error": null
       }
     },
@@ -5666,7 +5666,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:15.149Z",
+        "updatedAt": "2026-12-18T23:46:38.569Z",
         "error": null
       },
       "table": {
@@ -5864,7 +5864,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:15.149Z",
+        "updatedAt": "2026-12-18T23:46:38.569Z",
         "error": null
       }
     },
@@ -6307,7 +6307,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:17.390Z",
+        "updatedAt": "2026-12-18T23:46:40.317Z",
         "error": null
       },
       "table": {
@@ -6481,7 +6481,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:17.390Z",
+        "updatedAt": "2026-12-18T23:46:40.317Z",
         "error": null
       }
     },
@@ -6988,7 +6988,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:17.525Z",
+        "updatedAt": "2026-12-18T23:46:41.149Z",
         "error": null
       },
       "table": {
@@ -7186,7 +7186,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:17.525Z",
+        "updatedAt": "2026-12-18T23:46:41.149Z",
         "error": null
       }
     },
@@ -7315,14 +7315,16 @@
             "ownHome": true,
             "ownAway": false,
             "score": null,
-            "status": "Resultado pendiente",
+            "status": "Descanso",
             "rawDate": "25-10-2026",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j7",
-            "date": "2026-10-25"
+            "date": "2026-10-25",
+            "retiredOpponent": "U.D. SALVADOR ALLENDE",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466114&codgrupo=48466115"
           },
           {
             "round": 8,
@@ -7555,14 +7557,16 @@
             "ownHome": false,
             "ownAway": true,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "21-02-2027",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j22",
-            "date": "2027-02-21"
+            "date": "2027-02-21",
+            "retiredOpponent": "U.D. SALVADOR ALLENDE",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466114&codgrupo=48466115"
           },
           {
             "round": 23,
@@ -7693,7 +7697,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:19.626Z",
+        "updatedAt": "2026-12-18T23:46:42.867Z",
         "error": null
       },
       "table": {
@@ -7879,7 +7883,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:19.626Z",
+        "updatedAt": "2026-12-18T23:46:42.867Z",
         "error": null
       }
     },
@@ -8386,7 +8390,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:19.826Z",
+        "updatedAt": "2026-12-18T23:46:43.670Z",
         "error": null
       },
       "table": {
@@ -8584,7 +8588,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:19.826Z",
+        "updatedAt": "2026-12-18T23:46:43.670Z",
         "error": null
       }
     },
@@ -8825,14 +8829,16 @@
             "ownHome": true,
             "ownAway": false,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "20-12-2026",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915",
             "id": "alevin-a-j14",
-            "date": "2026-12-20"
+            "date": "2026-12-20",
+            "retiredOpponent": "CASTILLEJA C.F.",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48465914&codgrupo=48465915"
           },
           {
             "round": 15,
@@ -9065,14 +9071,16 @@
             "ownHome": false,
             "ownAway": true,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "02-05-2027",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915",
             "id": "alevin-a-j29",
-            "date": "2027-05-02"
+            "date": "2027-05-02",
+            "retiredOpponent": "CASTILLEJA C.F.",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48465914&codgrupo=48465915"
           },
           {
             "round": 30,
@@ -9091,7 +9099,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:22.029Z",
+        "updatedAt": "2026-12-18T23:46:45.449Z",
         "error": null
       },
       "table": {
@@ -9277,7 +9285,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:22.029Z",
+        "updatedAt": "2026-12-18T23:46:45.449Z",
         "error": null
       }
     },
@@ -9326,14 +9334,16 @@
             "ownHome": true,
             "ownAway": false,
             "score": null,
-            "status": "Resultado pendiente",
+            "status": "Descanso",
             "rawDate": "20-09-2026  10:00",
-            "time": "10:00",
+            "time": null,
             "dateType": "confirmada",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j2",
-            "date": "2026-09-20"
+            "date": "2026-09-20",
+            "retiredOpponent": "CLUB ATLETICO SAN LORENZO",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466122&codgrupo=48466123"
           },
           {
             "round": 3,
@@ -9566,14 +9576,16 @@
             "ownHome": false,
             "ownAway": true,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "17-01-2027",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j17",
-            "date": "2027-01-17"
+            "date": "2027-01-17",
+            "retiredOpponent": "CLUB ATLETICO SAN LORENZO",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466122&codgrupo=48466123"
           },
           {
             "round": 18,
@@ -9784,7 +9796,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:22.254Z",
+        "updatedAt": "2026-12-18T23:46:46.317Z",
         "error": null
       },
       "table": {
@@ -9970,7 +9982,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:22.254Z",
+        "updatedAt": "2026-12-18T23:46:46.317Z",
         "error": null
       }
     },
@@ -10477,7 +10489,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:24.189Z",
+        "updatedAt": "2026-12-18T23:46:47.962Z",
         "error": null
       },
       "table": {
@@ -10675,7 +10687,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:24.189Z",
+        "updatedAt": "2026-12-18T23:46:47.962Z",
         "error": null
       }
     },
@@ -11182,7 +11194,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:24.413Z",
+        "updatedAt": "2026-12-18T23:46:48.852Z",
         "error": null
       },
       "table": {
@@ -11380,7 +11392,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:24.413Z",
+        "updatedAt": "2026-12-18T23:46:48.852Z",
         "error": null
       }
     },
@@ -11493,14 +11505,16 @@
             "ownHome": false,
             "ownAway": true,
             "score": null,
-            "status": "Resultado pendiente",
+            "status": "Descanso",
             "rawDate": "25-10-2026",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j6",
-            "date": "2026-10-25"
+            "date": "2026-10-25",
+            "retiredOpponent": "C. D. DIEGO DELGADO NUEVO ZOCO",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466288&codgrupo=48466289"
           },
           {
             "round": 7,
@@ -11733,14 +11747,16 @@
             "ownHome": true,
             "ownAway": false,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "21-02-2027",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j21",
-            "date": "2027-02-21"
+            "date": "2027-02-21",
+            "retiredOpponent": "C. D. DIEGO DELGADO NUEVO ZOCO",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466288&codgrupo=48466289"
           },
           {
             "round": 22,
@@ -11887,7 +11903,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:26.432Z",
+        "updatedAt": "2026-12-18T23:46:50.661Z",
         "error": null
       },
       "table": {
@@ -12061,7 +12077,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:26.432Z",
+        "updatedAt": "2026-12-18T23:46:50.661Z",
         "error": null
       }
     },
@@ -12504,7 +12520,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:26.596Z",
+        "updatedAt": "2026-12-18T23:46:51.398Z",
         "error": null
       },
       "table": {
@@ -12666,7 +12682,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:26.596Z",
+        "updatedAt": "2026-12-18T23:46:51.398Z",
         "error": null
       }
     },
@@ -12779,14 +12795,16 @@
             "ownHome": false,
             "ownAway": true,
             "score": null,
-            "status": "Resultado pendiente",
+            "status": "Descanso",
             "rawDate": "08-11-2026",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j6",
-            "date": "2026-11-08"
+            "date": "2026-11-08",
+            "retiredOpponent": "C.D. APEDEM \"B\"",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679"
           },
           {
             "round": 7,
@@ -12795,14 +12813,16 @@
             "ownHome": true,
             "ownAway": false,
             "score": null,
-            "status": "Resultado pendiente",
+            "status": "Descanso",
             "rawDate": "15-11-2026",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j7",
-            "date": "2026-11-15"
+            "date": "2026-11-15",
+            "retiredOpponent": "C.D. DE FUTBOL JUANIN Y DIEGO",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679"
           },
           {
             "round": 8,
@@ -13019,14 +13039,16 @@
             "ownHome": true,
             "ownAway": false,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "14-03-2027",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j21",
-            "date": "2027-03-14"
+            "date": "2027-03-14",
+            "retiredOpponent": "C.D. APEDEM \"B\"",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679"
           },
           {
             "round": 22,
@@ -13035,14 +13057,16 @@
             "ownHome": false,
             "ownAway": true,
             "score": null,
-            "status": "Programado",
+            "status": "Descanso",
             "rawDate": "04-04-2027",
             "time": null,
             "dateType": "prevista",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j22",
-            "date": "2027-04-04"
+            "date": "2027-04-04",
+            "retiredOpponent": "C.D. DE FUTBOL JUANIN Y DIEGO",
+            "withdrawalSource": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679"
           },
           {
             "round": 23,
@@ -13173,7 +13197,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:28.835Z",
+        "updatedAt": "2026-12-18T23:46:53.409Z",
         "error": null
       },
       "table": {
@@ -13347,7 +13371,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:28.835Z",
+        "updatedAt": "2026-12-18T23:46:53.409Z",
         "error": null
       }
     },
@@ -13854,7 +13878,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-18T22:50:28.917Z",
+        "updatedAt": "2026-12-18T23:46:54.011Z",
         "error": null
       },
       "table": {
@@ -14040,11 +14064,11 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-18T22:50:28.917Z",
+        "updatedAt": "2026-12-18T23:46:54.011Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-18T22:49:53.284Z",
+  "lastAttempt": "2026-12-18T23:46:15.480Z",
   "refreshing": false
 }
