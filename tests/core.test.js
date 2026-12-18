@@ -1,9 +1,10 @@
 const test=require('node:test'), assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs');
 const {teams}=require('../providers'), a=require('../adapters');
-test('19 equipos, nombres, orden y competiciones sin cruces',()=>{
- assert.deepEqual(teams.map(t=>t.name),['Córdoba CF','Córdoba B','Córdoba Femenino','Juvenil A','Juvenil B','Cadete A','Cadete B','Cadete Femenino','Infantil A','Infantil B','Infantil Femenino','Alevín A','Alevín B','Alevín Femenino','Benjamín A','Benjamín B','Benjamín Femenino','Prebenjamín A','Prebenjamín B']);
- assert.equal(new Set(teams.map(t=>t.id)).size,19);assert.equal(new Set(teams.filter(t=>t.provider!=='LALIGA').map(t=>t.groupId)).size,18);
- assert.equal(teams[3].groupId,'33836120');assert.equal(teams[4].provider,'RFAF');assert.equal(teams[2].groupId,'33836149');assert.equal(teams[7].competition,'1ª Andaluza Femenina Cadete');assert.equal(teams[10].competition,'2ª Andaluza Femenina Cadete');
+test('20 equipos, nombres, orden y competiciones sin cruces',()=>{
+ assert.deepEqual(teams.map(t=>t.name),['Córdoba CF','Córdoba B','Córdoba Femenino','Senior B Femenino','Juvenil A','Juvenil B','Cadete A','Cadete B','Cadete Femenino','Infantil A','Infantil B','Infantil Femenino','Alevín A','Alevín B','Alevín Femenino','Benjamín A','Benjamín B','Benjamín Femenino','Prebenjamín A','Prebenjamín B']);
+ assert.equal(new Set(teams.map(t=>t.id)).size,20);assert.equal(new Set(teams.filter(t=>t.provider!=='LALIGA').map(t=>t.groupId)).size,19);
+ assert.equal(teams[4].groupId,'33836120');assert.equal(teams[5].provider,'RFAF');assert.equal(teams[2].groupId,'33836149');assert.equal(teams[8].competition,'1ª Andaluza Femenina Cadete');assert.equal(teams[11].competition,'2ª Andaluza Femenina Cadete');
+ assert.equal(teams[3].teamCode,'12884112');assert.equal(teams[3].competitionId,'48466533');assert.equal(teams[3].groupId,'48621916');assert.equal(teams[3].provider,'RFAF');
  const c={window:{}};vm.runInNewContext(fs.readFileSync(require.resolve('../public/directory.js'),'utf8'),c);assert.equal(JSON.stringify(c.window.AgendaDirectory),JSON.stringify(teams));
 });
 test('zona horaria y fechas válidas',()=>{assert.equal(a.localDate('2026-07-18T22:30:00Z'),'2026-07-19');assert.equal(a.localTime('2026-07-18T22:30:00Z'),'00:30');assert.equal(a.validDate('14/12/2026 18:30'),'2026-12-14');assert.equal(a.validDate('31/02/2026'),null)});
@@ -19,8 +20,10 @@ test('rechaza competición o temporada erróneas',()=>{
  assert.equal(a.nextProps(html({season:2026,competition:'segunda-division'})).season,2026);
 });
 test('instantánea real inicial sin datos de demostración',()=>{
- const s=JSON.parse(fs.readFileSync(require.resolve('../data/snapshot.json'),'utf8'));assert.equal(s.teams.length,19);
+ const s=JSON.parse(fs.readFileSync(require.resolve('../data/snapshot.json'),'utf8'));assert.equal(s.teams.length,teams.length);
  for(const x of s.teams){assert.ok(teams.some(t=>t.id===x.team.id));for(const m of x.fixtures.value||[]){assert.notEqual(m.ownHome,m.ownAway);if(m.score)assert.match(m.score,/^\d+ - \d+$/)}}
+ assert.deepEqual(s.teams.map(x=>x.team),teams);
+ const b=s.teams.find(x=>x.team.id==='senior-b-femenino');assert.ok(Array.isArray(b.fixtures.value)&&b.fixtures.value.length>0);assert.ok(Array.isArray(b.table.value)&&b.table.value.filter(r=>r.own).length===1);
  assert.ok(s.teams[0].fixtures.value.length);assert.equal(s.teams[0].table.value.filter(r=>r.own).length,1);
 });
 test('lector RFAF: local/visitante, dato confirmado, sin inventar marcador',()=>{
