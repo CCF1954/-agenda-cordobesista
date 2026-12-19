@@ -1,0 +1,233 @@
+name: Auditar estadísticas Agenda Cordobesista
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Comparte el grupo con la actualización normal para no consultar a la vez.
+concurrency:
+  group: agenda-cordobesista
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Obtener proyecto (solo lectura)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Auditar actas oficiales sin publicar datos
+        env:
+          AGENDA_GOLEADORES_CANTERA: '0'
+        shell: bash
+        run: |
+          cat > .agenda-auditoria.cjs <<'AUDIT_JS'
+          'use strict';
+          // Auditoría técnica de lectura. No se modifica el snapshot, no se guarda ninguna
+          // alineación nominal, no se publican datos, ni se consultan fuentes secundarias.
+          const fs=require('node:fs/promises');
+          const {teams,SEASON,FED_SEASON}=require('./providers');
+          const g=require('./goleadores');
+          const a=require('./adapters');
+          const long=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino','juvenil-a','juvenil-b']);
+          const normal=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+          const compact=x=>String(x??'').replace(/\s+/g,' ').trim();
+          const delay=ms=>new Promise(r=>setTimeout(r,ms));
+          const idOf=u=>[...new URL(u).searchParams].find(([k])=>['codacta','cod_acta'].includes(k.toLowerCase()))?.[1];
+          function chooseSamples(snapshot){
+           if(snapshot.season!==SEASON||!Array.isArray(snapshot.teams))throw Error('Temporada del archivo incorrecta');
+           return teams.map(t=>{
+            const x=snapshot.teams.find(x=>x.team.id===t.id&&x.team.provider===t.provider&&x.team.competitionId===t.competitionId&&x.team.groupId===t.groupId&&String(x.team.teamCode)===String(t.teamCode));
+            const finished=(x?.fixtures?.value||[]).filter(m=>g.finished(m)&&((m.ownHome===true&&m.ownAway===false)||(m.ownHome===false&&m.ownAway===true))&&Number.isInteger(Number(m.round))&&m.round>0&&/^\d{4}-\d{2}-\d{2}$/.test(m.date||'')).sort((p,q)=>q.date.localeCompare(p.date)||q.round-p.round);
+            const preferred=side=>finished.find(m=>m.ownHome===side&&g.safeDetailURL(m.goalDetails?.source,t))||finished.find(m=>m.ownHome===side);
+            const first=finished.find(m=>g.safeDetailURL(m.goalDetails?.source,t))||finished[0];
+            const second=first&&long.has(t.id)?preferred(!first.ownHome)||finished.find(m=>m.id!==first.id):null;
+            return {t,fixtures:[first,second].filter(Boolean)};
+           });
+          }
+          function verifyFedIdentity(p,m){
+           const tag=compact(p?.heading).match(/Temporada\s+(\d{4}-\d{4})\s+Jornada\s+(\d+)\s+(\d{2})[-/](\d{2})[-/](\d{4})/i);
+           if(!tag||tag[1]!==SEASON||Number(tag[2])!==Number(m.round)||tag[5]+'-'+tag[4]+'-'+tag[3]!==m.date||normal(p.home)!==normal(m.home)||normal(p.away)!==normal(m.away)||!Array.isArray(p.score)||p.score.join(' - ')!==m.score)throw Error('IDENTIDAD_ACTA');
+          }
+          // La función se evalúa dentro de la ficha oficial visible. Se reemplaza todo texto
+          // no reconocido por códigos locales. No se devuelven nombres, dorsales de personas,
+          // URLs, identificadores personales, imágenes ni HTML bruto.
+          function fedStructure({home,away}){
+           const normal=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+           const text=e=>(e?.innerText||'').replace(/\u00a0/g,' ').trim();
+           const wanted=new Map([['titulares','Titulares'],['suplentes','Suplentes'],['sustituciones','Sustituciones'],['tarjetas','Tarjetas']]);
+           const sections=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6,.number')].filter(e=>wanted.has(normal(text(e))));
+           const aliases=new Map();
+           const safeTerms=/^(?:titulares?|suplentes?|sustituciones?|tarjetas?|entra|sale|entrante|saliente|jugador|futbolista|sustituye|sustituido|sustituto|amarilla|roja|doble amarilla|tarjeta amarilla|tarjeta roja|segunda amarilla|expulsión|sin tarjetas|sin sustituciones|no presenta|minuto|min|cambio|descanso|goles|gol|penalti|en propia puerta)$/i;
+           const mask=(raw)=>{
+            let s=String(raw??'').replace(/\s+/g,' ').trim().slice(0,250);
+            if(!s)return '';
+            // Conservar minutos y símbolos, pero no números largos ni nombres.
+            return s.replace(/[\p{L}\p{M}][\p{L}\p{M}\s,.'’\-]*/gu,part=>{
+             const term=part.trim();if(safeTerms.test(term))return term;
+             if(!term)return '';const key=normal(term);if(!key)return '';
+             if(!aliases.has(key))aliases.set(key,'T'+(aliases.size+1));return '['+aliases.get(key)+']';
+            }).replace(/\d{4,}/g,'[n]');
+           };
+           const safeClass=e=>[...e.classList].filter(x=>/^(?:fa(?:-[a-z-]+)?|font-[a-z-]+|text-[a-z-]+|number|ntype|table(?:-[a-z-]+)?|row|col(?:-[a-z0-9-]+)?|icon(?:-[a-z-]+)?|card(?:-[a-z-]+)?|badge|pull-[a-z-]+|float-[a-z-]+|glyphicon(?:-[a-z-]+)?|btn(?:-[a-z-]+)?|team(?:-name|-logo|-header|-lineup)?|player(?:-name|-number|-row|-icon|-photo)?)$/i.test(x)).slice(0,6);
+           const shape=e=>({tag:e.tagName.toLowerCase(),classes:safeClass(e)});
+           const visible=e=>{for(let p=e;p;p=p.parentElement){let s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.opacity==='0')return false}return true};
+           const position=e=>{const out=[];for(let p=e;p&&out.length<5;p=p.parentElement)out.push(shape(p));return out};
+           const beforeTeam=e=>{let side=null;for(const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6,.number')){if(!(h.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING))continue;const n=normal(text(h));if(n===normal(home))side='home';if(n===normal(away))side='away'}return side};
+           const rowShape=row=>{
+            return [...row.cells].map(c=>({
+             text:mask(text(c)),
+             elements:[...c.querySelectorAll('img,i,a,span,strong,small,b,div')].filter(visible).slice(0,10).map(e=>({...shape(e),...(e.getAttribute('title')?{title:mask(e.getAttribute('title'))}:{}),...(e.getAttribute('alt')?{alt:mask(e.getAttribute('alt'))}:{}),...(e.tagName==='A'?{link:true}:{}),...(e.tagName==='IMG'?{image:true}:{})}))
+            }));
+           };
+           const report=[];
+           for(const h of sections){
+            let region=null;
+            for(let p=h.parentElement,depth=0;p&&depth<6;p=p.parentElement,depth++){
+             // No invadir otra sección o equipo. Una sección vacía también interesa.
+             if(sections.some(other=>other!==h&&p.contains(other)))break;
+             region=p;
+             if(p.querySelector('table'))break;
+            }
+            const rows=region?[...region.querySelectorAll('tr')].filter(visible):[];
+            // En ciertas páginas la tabla es hermana del encabezado.
+            let found=rows,mode='ancestor';
+            if(!rows.length&&h.nextElementSibling&&!sections.some(other=>h.nextElementSibling.contains(other)||other===h.nextElementSibling)){
+             const sibling=h.nextElementSibling;found=[...sibling.querySelectorAll('tr')].filter(visible);mode='sibling';
+            }
+            const label=wanted.get(normal(text(h)));
+            report.push({section:label,sideHint:beforeTeam(h),path:position(h),mode,rowCount:found.length,examples:found.slice(0,label==='Sustituciones'?12:label==='Tarjetas'?8:4).map(rowShape)});
+           }
+           return {sections:report,headingCounts:Object.fromEntries([...wanted.values()].map(s=>[s,report.filter(r=>r.section===s).length]))};
+          }
+          // Solo estructura y valores enumerados. Nunca se copian valores personales del JSON de LALIGA.
+          const technicalWords=new Set(('a abs accumulated active actual added additional against all assists attacking average away back bench best birth blocked body captain cards card career clock code color competition coordinates count country created current data date day decision defence defensive defender description detail details display dorsal edition end ended event events expected extra first formation forward full game gameweek goal goals goalkeeper group half height home id in information injury is jersey kind label last left league length line lineup lineups list locale match matches minute minutes month name nickname number offsides on order original out own pass passes penalty penalties period person persons photo player players points position positions published reason received red regular replacement result role round save saves score scores second season shirt shorts shot shots short side slug sort squad stages start started starter starters starting state stat stats statistic statistics status sub substituted substitutes substitute substitution substitutions surname team teams technical text time timestamp title total type updated valid value values venue visible won year yellow age country nationality playing played field pitch fielding ranking gender fullname boundname p possession provider external resource headshot image url images positionname historic history participation participations conceded entered exited inout key identifier flags attributes items rows startinglineup startingeleven squadlist').split(' '));
+          const keyOK=k=>/^[a-zA-Z_][a-zA-Z0-9_]{0,70}$/.test(k)&&k.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase().split('_').filter(Boolean).every(w=>technicalWords.has(w));
+          const enumKeys=new Set(['status','collection','type','kind','position','role','is_starter','starter','is_substitute','substitute','minute','minutes','clock','time','minutes_played','period','is_home','is_away']);
+          const safeEnums=/^(?:FullTime|Finished|AfterExtraTime|AfterPenalties|goal|penalty|own[- ]?goal|substitution|substitute|lineup|starter|starting|bench|yellow[- ]?card|red[- ]?card|second[- ]?yellow[- ]?card|card|booking|home|away|first[- ]?half|second[- ]?half|normal|goalkeeper|defender|midfielder|forward|[0-9]{1,3}(?:\+[0-9]{1,2})?)$/i;
+          function schema(v,depth=0,budget={left:1800},key=''){
+           if(--budget.left<0)return '[límite]';
+           if(v===null)return 'null';
+           if(Array.isArray(v)){
+            if(depth>=6)return {type:'array',length:v.length};
+            // Hasta 3 muestras, nunca objetos ni cadenas sin sanitizar.
+            return {type:'array',length:v.length,items:v.slice(0,3).map(x=>schema(x,depth+1,budget,key))};
+           }
+           if(typeof v==='object'){
+            const keys=Object.keys(v).filter(keyOK).slice(0,65);
+            if(depth>=6)return {type:'object',keys};
+            return Object.fromEntries(keys.map(k=>[k,schema(v[k],depth+1,budget,k)]));
+           }
+           if(enumKeys.has(key)&&typeof v==='boolean')return {type:'boolean',example:v};
+           if(enumKeys.has(key)&&typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=180)return {type:'number',example:v};
+           if(enumKeys.has(key)&&typeof v==='string'&&safeEnums.test(v))return {type:'string',example:v};
+           return typeof v;
+          }
+          function laligaStructure(p){
+           const budget={left:5000},kinds={};
+           for(const e of Array.isArray(p.events)?p.events:[]){
+            const c=compact(e?.match_event_kind?.collection),n=compact(e?.match_event_kind?.name);
+            // Solo se exponen etiquetas deportivas conocidas, no texto libre ni nombres.
+            const allowed=x=>/^(?:goal|penalty|own[- ]?goal|substitution|substitute|change|lineup|yellow(?:[- _]card)?|red(?:[- _]card)?|second[- _]yellow(?:[- _]card)?|card|booking|foul|match|period|start|end|kick[- _]?off|half[- _]?time|full[- _]?time)$/i.test(x)?x:'otro';
+            const group=allowed(c)+' / '+allowed(n);
+            if(!kinds[group])kinds[group]={count:0,sample:schema(e,0,{left:950})};
+            kinds[group].count++;
+           }
+           const fields=Object.keys(p).filter(keyOK);
+           const relevant=fields.filter(k=>/line|player|squad|stat|team|match|substitut|card|booking|formation/i.test(k)&&k!=='events').slice(0,15);
+           return {pagePropsKeys:fields,omittedTopLevelKeys:Object.keys(p).length-fields.length,fields:Object.fromEntries(relevant.map(k=>[k,schema(p[k],0,budget,k)])),events:kinds};
+          }
+          async function loadFederation(t,m,ctx){
+           let page;
+           try{
+            // Si el acta está ya verificada por el proceso de goleadores, se reutiliza su enlace.
+            let url=g.safeDetailURL(m.goalDetails?.source,t);
+            if(!url){
+             const journey=new URL('NFG_CmpJornada',t.urls.calendar);
+             journey.search=new URLSearchParams({cod_primaria:'1000120',CodTemporada:FED_SEASON,CodGrupo:t.groupId,CodCompeticion:t.competitionId,CodJornada:String(m.round)}).toString();
+             page=await a.federationPage(ctx,journey.href,'table');
+             const actual=new URL(page.url()),keys=['codtemporada','codgrupo','codcompeticion','codjornada'];
+             const params=u=>new Map([...u.searchParams].map(([k,v])=>[k.toLowerCase(),v]));
+             if(actual.pathname!==journey.pathname||!keys.every(k=>params(actual).get(k)===params(journey).get(k)))throw Error('IDENTIDAD_JORNADA');
+             url=g.safeDetailURL(await page.evaluate(g.findActa,{home:m.home,away:m.away,ownHome:m.ownHome,teamCode:t.teamCode,season:SEASON,round:m.round}),t);
+             if(!url)throw Error('ACTA_NO_ENLAZADA');
+             await page.close();page=null;
+            }
+            page=await a.federationPage(ctx,url,'h2.ntype');
+            const actual=g.safeDetailURL(page.url(),t);if(!actual||idOf(actual)!==idOf(url))throw Error('IDENTIDAD_ACTA');
+            await page.waitForLoadState('load',{timeout:12000});
+            await page.evaluate(()=>document.fonts?.ready.then(()=>true));await page.waitForTimeout(800);
+            const identity=await page.evaluate(g.readFederationActa);verifyFedIdentity(identity,m);
+            const before=await page.evaluate(fedStructure,{home:m.home,away:m.away});
+            await page.waitForTimeout(400);
+            const after=await page.evaluate(fedStructure,{home:m.home,away:m.away});
+            if(JSON.stringify(before)!==JSON.stringify(after))throw Error('ACTA_INESTABLE');
+            return after;
+           }finally{if(page)await page.close().catch(()=>{})}
+          }
+          async function loadLaliga(t,m){
+           const url=g.safeDetailURL(m.matchUrl,t);if(!url)throw Error('ACTA_NO_ENLAZADA');
+           const html=await a.requestText(url),raw=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+           if(!raw)throw Error('ESTRUCTURA_LALIGA_AUSENTE');
+           const p=JSON.parse(raw[1]).props?.pageProps;
+           // Reutilizar la comprobación de temporada, identidad, marcador y goles del extractor ya validado.
+           try{g.parseLaligaDetails(p,m,t,url)}catch{throw Error('IDENTIDAD_LALIGA_NO_VALIDADA')}
+           return laligaStructure(p);
+          }
+          function diagnostic(e){
+           const s=String(e?.message||'');
+           if(/^[A-Z_]{4,60}$/.test(s))return s;
+           if(/HTTP\s+\d{3}|timeout|timed out|fuente no disponible|fuente sin contenido|redirecci/i.test(s))return 'FUENTE_NO_DISPONIBLE';
+           return 'ESTRUCTURA_NO_RECONOCIDA';
+          }
+          async function main(){
+           const snapshot=JSON.parse(await fs.readFile('data/snapshot.json','utf8')),plan=chooseSamples(snapshot);
+           const out={season:SEASON,mode:'solo auditoría estructural, sin nombres ni publicación',samples:[],teams:plan.map(({t,fixtures})=>({team:t.name,provider:t.provider,minutesRequested:long.has(t.id),planned:fixtures.length}))};
+           const filename='data/auditoria-estadisticas.json';
+           const flush=()=>fs.writeFile(filename,JSON.stringify(out,null,2));
+           await flush();
+           const deadline=Date.now()+12*60000,failures=new Map();let ctx;
+           try{
+            for(const {t,fixtures} of plan){
+             for(const m of fixtures){
+              const row={team:t.name,provider:t.provider,round:Number(m.round),ownSide:m.ownHome?'home':'away'};
+              if(Date.now()>deadline-90000||(failures.get(t.provider)||0)>=2){row.status='APLAZADA';out.samples.push(row);continue}
+              try{
+               if(t.provider!=='LALIGA'&&!ctx)ctx=await (await a.getBrowser()).newContext({locale:'es-ES',timezoneId:'Europe/Madrid'});
+               row.structure=t.provider==='LALIGA'?await loadLaliga(t,m):await loadFederation(t,m,ctx);
+               row.status='OK';failures.set(t.provider,0);
+              }catch(e){row.status=diagnostic(e);if(row.status==='FUENTE_NO_DISPONIBLE')failures.set(t.provider,(failures.get(t.provider)||0)+1)}
+              out.samples.push(row);await flush();
+              console.log(t.name+' · J'+row.round+': '+row.status);await delay(600);
+             }
+            }
+           }finally{if(ctx)await ctx.close().catch(()=>{});await a.closeBrowser();await flush()}
+           const ok=out.samples.filter(s=>s.status==='OK');
+           const lines=['## Auditoría de estadísticas de La Agenda Cordobesista','', 'Muestras técnicas validadas: **'+ok.length+'/'+out.samples.length+'**.', 'No se han guardado nombres de futbolistas, ni datos brutos, ni se ha actualizado la web.', '', '| Equipo | Fuente | Muestras analizadas | Estado |','|---|---|---:|---|',...out.teams.map(t=>{const s=out.samples.filter(x=>x.team===t.team);return '| '+t.team+' | '+t.provider+' | '+s.filter(x=>x.status==='OK').length+'/'+t.planned+' | '+(s.map(x=>'J'+x.round+' '+x.status).join(' · ')||'Sin partido disponible')+' |'}),'','Descargar el artefacto **auditoria-estadisticas** para revisar la estructura de las actas. Una muestra OK confirma identidad, no que todos los datos sean completos.'];
+           if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+          }
+          module.exports={chooseSamples,verifyFedIdentity,fedStructure,schema,laligaStructure,diagnostic};
+          if(require.main===module)main().catch(e=>{console.error('Auditoría interrumpida: '+diagnostic(e));process.exitCode=1});
+          AUDIT_JS
+          node --check .agenda-auditoria.cjs
+          node .agenda-auditoria.cjs
+      - name: Guardar diagnóstico técnico
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-estadisticas
+          path: data/auditoria-estadisticas.json
+          retention-days: 7
+          if-no-files-found: warn
