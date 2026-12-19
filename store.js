@@ -1,7 +1,9 @@
 'use strict';
 const fs=require('node:fs/promises'),path=require('node:path');
 const {teams,SEASON}=require('./providers');
-const {loadTeam,closeBrowser}=require('./adapters');
+const adapters=require('./adapters');
+const {loadTeam,closeBrowser}=adapters;
+const {restoreDetails,refreshDetails}=require('./goleadores');
 const DATA=process.env.DATA_DIR||path.join(__dirname,'data'),FILE=path.join(DATA,'snapshot.json');
 const empty=()=>({season:SEASON,teams:teams.map(team=>({team,fixtures:{value:null,updatedAt:null,error:null},table:{value:null,updatedAt:null,error:null}})),lastAttempt:null,refreshing:false});
 let snapshot=empty(),run;
@@ -9,7 +11,7 @@ async function init(){try{const old=JSON.parse(await fs.readFile(FILE,'utf8'));i
 async function persist(){await fs.mkdir(DATA,{recursive:true});const temp=FILE+'.tmp';await fs.writeFile(temp,JSON.stringify({...snapshot,refreshing:false},null,2));await fs.rename(temp,FILE)}
 function merge(prev,next){return next&&Array.isArray(next.value)?{value:next.value,updatedAt:new Date().toISOString(),error:null}:{...prev,error:String(next?.error||'Sin respuesta').slice(0,350)}}
 async function refresh(){if(run)return run;snapshot.refreshing=true;snapshot.lastAttempt=new Date().toISOString();run=(async()=>{
- try{let nextIndex=0;
+ try{const refreshStarted=Date.now();let nextIndex=0;
  const consecutiveFailures=new Map();
  const interrupted=new Set();
  const worker=async()=>{while(nextIndex<teams.length){const i=nextIndex++,team=teams[i],prev=snapshot.teams[i];let result;
@@ -25,11 +27,15 @@ async function refresh(){if(run)return run;snapshot.refreshing=true;snapshot.las
     }else if(!interrupted.has(team.provider))consecutiveFailures.set(team.provider,0);
    }
  }
- snapshot.teams[i]={team,fixtures:merge(prev.fixtures,result.fixtures),table:merge(prev.table,result.table)};
+ const fixtures=merge(prev.fixtures,result.fixtures);
+ if(Array.isArray(fixtures.value))fixtures.value=restoreDetails(team,fixtures.value,prev.fixtures.value);
+ snapshot.teams[i]={team,fixtures,table:merge(prev.table,result.table)};
  console.log(team.name,':',result.fixtures.value?.length??'error calendario',result.table.value?.length??'error clasificación');
  }};
  // Máximo dos equipos simultáneos para no saturar fuentes federativas.
  await Promise.all([worker(),worker()]);
+ // El enriquecimiento nunca condiciona la publicación de los resultados.
+ try{snapshot.goleadores=await refreshDetails(snapshot.teams,adapters,{budgetMs:Math.min(120000,Math.max(0,22*60000-(Date.now()-refreshStarted)))})}catch(e){console.warn('Fichas pendientes:',e.message)}
  }finally{snapshot.refreshing=false;await closeBrowser();await persist();run=null}
  return snapshot;})();return run}
 function get(){return {...snapshot,teams:snapshot.teams.map(x=>({...x,fixtures:{...x.fixtures,stale:!!x.fixtures.error||!!x.fixtures.updatedAt&&Date.now()-Date.parse(x.fixtures.updatedAt)>2*3600000},table:{...x.table,stale:!!x.table.error||!!x.table.updatedAt&&Date.now()-Date.parse(x.table.updatedAt)>2*3600000}}))}}

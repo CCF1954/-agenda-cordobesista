@@ -12,16 +12,18 @@ async function main(){
   const c=x.fixtures, t=x.table;
   return {equipo:x.team.name,fuente:x.team.provider,partidos:Array.isArray(c.value)?c.value.length:null,clasificacion:Array.isArray(t.value)?t.value.length:null,
    calendarioActualizado:!c.error&&!!c.updatedAt,clasificacionActualizada:!t.error&&!!t.updatedAt,
-   calendarioError:c.error||null,clasificacionError:t.error||null };
+   calendarioError:c.error||null,clasificacionError:t.error||null,
+   partidosFinalizados:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&m.score).length,
+   fichasVerificadas:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&m.goalDetails?.verifiedAt).length };
  });
  const complete=rows.filter(x=>x.calendarioActualizado&&x.clasificacionActualizada).length;
  const known=rows.filter(x=>x.partidos!==null&&x.clasificacion!==null).length;
- const audit={temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows};
+ const audit={temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null};
  await fs.writeFile(path.join(dataDir,'auditoria.json'),JSON.stringify(audit,null,2));
  const md=['## La Agenda Cordobesista','', 'Equipos actualizados en esta ejecución: **'+complete+'/'+teams.length+'**.',
   'Equipos con datos deportivos disponibles (incluidos datos anteriores): **'+known+'/'+teams.length+'**.','',
-  '| Equipo | Fuente | Calendario | Clasificación |','|---|---|---|---|',
-  ...rows.map(x=>'| '+x.equipo+' | '+x.fuente+' | '+(x.calendarioActualizado?'OK · '+x.partidos:'Pendiente')+' | '+(x.clasificacionActualizada?'OK · '+x.clasificacion:'Pendiente')+' |'),
+  'Fichas de goleadores validadas: **'+rows.reduce((n,r)=>n+r.fichasVerificadas,0)+'/'+rows.reduce((n,r)=>n+r.partidosFinalizados,0)+'**. (Las pendientes no impiden publicar resultados.)','', '| Equipo | Fuente | Calendario | Clasificación | Fichas verificadas |','|---|---|---|---|---|',
+  ...rows.map(x=>'| '+x.equipo+' | '+x.fuente+' | '+(x.calendarioActualizado?'OK · '+x.partidos:'Pendiente')+' | '+(x.clasificacionActualizada?'OK · '+x.clasificacion:'Pendiente')+' | '+x.fichasVerificadas+'/'+x.partidosFinalizados+' |'),
   '',complete===teams.length?'Las '+teams.length+' conexiones han respondido. Comparar los datos con sus fuentes oficiales antes de habilitar la publicación.':'No se han validado las '+teams.length+' conexiones en esta ejecución. Revisar auditoria.json; ninguna ausencia se sustituye por marcadores ficticios.',''];
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');
  console.log('Cobertura actualizada:',complete+'/'+teams.length,'| Cobertura disponible:',known+'/'+teams.length);
