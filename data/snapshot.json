@@ -1159,7 +1159,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:11.310Z",
+        "updatedAt": "2026-12-19T15:47:41.325Z",
         "error": null
       },
       "table": {
@@ -1429,7 +1429,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:11.312Z",
+        "updatedAt": "2026-12-19T15:47:41.326Z",
         "error": null
       }
     },
@@ -1629,7 +1629,33 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j12",
-            "date": "2026-11-22"
+            "date": "2026-11-22",
+            "goalAttemptAt": "2026-12-19T15:48:16.646Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639781&cod_acta=2639781",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639781&cod_acta=2639781",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "14",
+                  "name": "OLSSON, JENS HUGO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "24"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "49",
+                  "name": "MUÑOZ RODRIGUEZ, PABLO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:19.896Z"
+            }
           },
           {
             "round": 7,
@@ -1645,7 +1671,33 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j7",
-            "date": "2026-11-25"
+            "date": "2026-11-25",
+            "goalAttemptAt": "2026-12-19T15:48:10.428Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2816609&cod_acta=2816609",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2816609&cod_acta=2816609",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "11",
+                  "name": "OLSSON, JENS HUGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "80",
+                  "name": "OLSSON, JENS HUGO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "87"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:16.236Z"
+            }
           },
           {
             "round": 13,
@@ -1787,8 +1839,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j17",
             "date": "2026-12-19",
-            "goalAttemptAt": "2026-12-19T15:41:55.270Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
@@ -1806,7 +1856,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:41:59.883Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:41:55.270Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 18,
@@ -2081,7 +2133,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:11.771Z",
+        "updatedAt": "2026-12-19T15:47:40.985Z",
         "error": null
       },
       "table": {
@@ -2303,7 +2355,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:11.772Z",
+        "updatedAt": "2026-12-19T15:47:40.986Z",
         "error": null
       }
     },
@@ -3073,7 +3125,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:30.919Z",
+        "updatedAt": "2026-12-19T15:47:54.848Z",
         "error": null
       },
       "table": {
@@ -3247,7 +3299,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:30.920Z",
+        "updatedAt": "2026-12-19T15:47:54.848Z",
         "error": null
       }
     },
@@ -3447,7 +3499,42 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884112&codgrupo=48621916",
             "id": "senior-b-femenino-j11",
-            "date": "2026-11-22"
+            "date": "2026-11-22",
+            "goalAttemptAt": "2026-12-19T15:48:20.303Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648930&cod_acta=2648930",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648930&cod_acta=2648930",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "25"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "27"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "38"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "50",
+                  "name": "BLANCO ROJANO, NATALIA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "57"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:23.606Z"
+            }
           },
           {
             "round": 12,
@@ -3727,7 +3814,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:14.806Z",
+        "updatedAt": "2026-12-19T15:47:43.291Z",
         "error": null
       },
       "table": {
@@ -3901,7 +3988,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:14.806Z",
+        "updatedAt": "2026-12-19T15:47:43.292Z",
         "error": null
       }
     },
@@ -4948,7 +5035,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:34.369Z",
+        "updatedAt": "2026-12-19T15:47:57.713Z",
         "error": null
       },
       "table": {
@@ -5170,7 +5257,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:34.370Z",
+        "updatedAt": "2026-12-19T15:47:57.714Z",
         "error": null
       }
     },
@@ -5370,7 +5457,56 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449",
             "id": "juvenil-b-j11",
-            "date": "2026-11-22"
+            "date": "2026-11-22",
+            "goalAttemptAt": "2026-12-19T15:48:24.013Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649543&cod_acta=2649543",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649543&cod_acta=2649543",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "7"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "9",
+                  "name": "MENGUAL GARCIA, GUILLERMO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "37"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "41",
+                  "name": "AGUILERA ORTIZ, RAFAEL"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "59",
+                  "name": "BARON CHICLANA, JOSE MIGUEL"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "62",
+                  "name": "SOLANO MORENO, RUBEN"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "79",
+                  "name": "GARCIA VERA, FERNANDO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:27.478Z"
+            }
           },
           {
             "round": 12,
@@ -5726,7 +5862,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:33.944Z",
+        "updatedAt": "2026-12-19T15:47:56.483Z",
         "error": null
       },
       "table": {
@@ -5924,7 +6060,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:33.944Z",
+        "updatedAt": "2026-12-19T15:47:56.483Z",
         "error": null
       }
     },
@@ -6124,7 +6260,39 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j11",
-            "date": "2026-11-21"
+            "date": "2026-11-21",
+            "goalAttemptAt": "2026-12-19T15:48:40.333Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650264&cod_acta=2650264",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650264&cod_acta=2650264",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "penalty",
+                  "minute": "12",
+                  "name": "CRISTINO CASTRO, ALEJANDRO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "16",
+                  "name": "CRISTINO CASTRO, ALEJANDRO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "20",
+                  "name": "ESCUDERO REY, FRANCISCO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "84"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:43.109Z"
+            }
           },
           {
             "round": 12,
@@ -6141,8 +6309,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j12",
             "date": "2026-11-28",
-            "goalAttemptAt": "2026-12-19T15:42:19.236Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650273&cod_acta=2650273",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650273&cod_acta=2650273",
@@ -6161,7 +6327,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:24.770Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:19.236Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 13,
@@ -6261,8 +6429,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j15",
             "date": "2026-12-19",
-            "goalAttemptAt": "2026-12-19T15:42:00.294Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
@@ -6296,7 +6462,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:04.059Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:00.294Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 16,
@@ -6539,7 +6707,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:36.812Z",
+        "updatedAt": "2026-12-19T15:47:58.249Z",
         "error": null
       },
       "table": {
@@ -6643,13 +6811,13 @@
           {
             "position": 9,
             "team": "PTO.MALAGUEÑO CDAD.JARDIN G.I.",
-            "points": 18,
-            "played": 14,
+            "points": 19,
+            "played": 15,
             "won": 5,
-            "drawn": 3,
+            "drawn": 4,
             "lost": 6,
-            "gf": 27,
-            "ga": 32,
+            "gf": 28,
+            "ga": 33,
             "own": false
           },
           {
@@ -6678,6 +6846,18 @@
           },
           {
             "position": 12,
+            "team": "C.D. CULTURAL NUEVO MOLINO",
+            "points": 13,
+            "played": 15,
+            "won": 3,
+            "drawn": 4,
+            "lost": 8,
+            "gf": 20,
+            "ga": 45,
+            "own": false
+          },
+          {
+            "position": 13,
             "team": "A.D. MALAKA C.F.",
             "points": 13,
             "played": 14,
@@ -6686,18 +6866,6 @@
             "lost": 7,
             "gf": 11,
             "ga": 33,
-            "own": false
-          },
-          {
-            "position": 13,
-            "team": "C.D. CULTURAL NUEVO MOLINO",
-            "points": 12,
-            "played": 14,
-            "won": 3,
-            "drawn": 3,
-            "lost": 8,
-            "gf": 19,
-            "ga": 44,
             "own": false
           },
           {
@@ -6737,7 +6905,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:36.813Z",
+        "updatedAt": "2026-12-19T15:47:58.249Z",
         "error": null
       }
     },
@@ -6937,7 +7105,27 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400119&codgrupo=48466086",
             "id": "cadete-b-j11",
-            "date": "2026-11-21"
+            "date": "2026-11-21",
+            "goalAttemptAt": "2026-12-19T15:48:43.519Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650741&cod_acta=2650741",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650741&cod_acta=2650741",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "18"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "26",
+                  "name": "PAÑOS PULIDO, SERGIO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:47.119Z"
+            }
           },
           {
             "round": 12,
@@ -7309,7 +7497,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:37.491Z",
+        "updatedAt": "2026-12-19T15:47:59.358Z",
         "error": null
       },
       "table": {
@@ -7507,7 +7695,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:37.491Z",
+        "updatedAt": "2026-12-19T15:47:59.358Z",
         "error": null
       }
     },
@@ -7659,7 +7847,32 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884113&codgrupo=48638475",
             "id": "cadete-femenino-j8",
-            "date": "2026-11-21"
+            "date": "2026-11-21",
+            "goalAttemptAt": "2026-12-19T15:48:47.529Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657979&cod_acta=2657979",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657979&cod_acta=2657979",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "9"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "16",
+                  "name": "MARTINEZ PEREZ, DANIELA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "58"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:51.109Z"
+            }
           },
           {
             "round": 9,
@@ -8030,7 +8243,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:39.798Z",
+        "updatedAt": "2026-12-19T15:47:59.913Z",
         "error": null
       },
       "table": {
@@ -8204,7 +8417,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:39.798Z",
+        "updatedAt": "2026-12-19T15:47:59.913Z",
         "error": null
       }
     },
@@ -8404,7 +8617,22 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j11",
-            "date": "2026-11-21"
+            "date": "2026-11-21",
+            "goalAttemptAt": "2026-12-19T15:48:51.519Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652424&cod_acta=2652424",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652424&cod_acta=2652424",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "89",
+                  "name": "ARBOLEDAS UREÑA, ABRAHAM"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:54.630Z"
+            }
           },
           {
             "round": 12,
@@ -8421,8 +8649,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j12",
             "date": "2026-11-28",
-            "goalAttemptAt": "2026-12-19T15:42:25.182Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652433&cod_acta=2652433",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652433&cod_acta=2652433",
@@ -8441,7 +8667,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:28.774Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:25.182Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 13,
@@ -8524,8 +8752,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j15",
             "date": "2026-12-19",
-            "goalAttemptAt": "2026-12-19T15:42:04.469Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
@@ -8542,7 +8768,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:07.930Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:04.469Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 16,
@@ -8785,7 +9013,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:40.455Z",
+        "updatedAt": "2026-12-19T15:48:01.143Z",
         "error": null
       },
       "table": {
@@ -8983,7 +9211,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:40.455Z",
+        "updatedAt": "2026-12-19T15:48:01.144Z",
         "error": null
       }
     },
@@ -9185,7 +9413,22 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j11",
-            "date": "2026-11-22"
+            "date": "2026-11-22",
+            "goalAttemptAt": "2026-12-19T15:48:27.887Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2678615&cod_acta=2678615",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2678615&cod_acta=2678615",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "50",
+                  "name": "ATALAYA ARENAS, ENZO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:32.092Z"
+            }
           },
           {
             "round": 12,
@@ -9577,7 +9820,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:42.715Z",
+        "updatedAt": "2026-12-19T15:48:01.591Z",
         "error": null
       },
       "table": {
@@ -9763,7 +10006,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:42.716Z",
+        "updatedAt": "2026-12-19T15:48:01.591Z",
         "error": null
       }
     },
@@ -9915,7 +10158,57 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028220&codgrupo=49074936",
             "id": "infantil-femenino-j8",
-            "date": "2026-11-22"
+            "date": "2026-11-22",
+            "goalAttemptAt": "2026-12-19T15:48:32.503Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748165&cod_acta=2748165",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748165&cod_acta=2748165",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "16",
+                  "name": "CASTRO GUISADO, ADRIANA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "18"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "27",
+                  "name": "CASTRO GUISADO, ADRIANA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "61",
+                  "name": "LINARES RODRIGUEZ, LUISA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "64",
+                  "name": "LINARES RODRIGUEZ, LUISA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "79",
+                  "name": "RODRIGUEZ BARRAGAN, CAYETANA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "88",
+                  "name": "CASTRO GUISADO, ADRIANA"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:36.008Z"
+            }
           },
           {
             "round": 9,
@@ -10403,7 +10696,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:43.296Z",
+        "updatedAt": "2026-12-19T15:48:02.991Z",
         "error": null
       },
       "table": {
@@ -10601,7 +10894,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:43.296Z",
+        "updatedAt": "2026-12-19T15:48:02.992Z",
         "error": null
       }
     },
@@ -10785,7 +11078,38 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915",
             "id": "alevin-a-j10",
-            "date": "2026-11-21"
+            "date": "2026-11-21",
+            "goalAttemptAt": "2026-12-19T15:48:55.039Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652658&cod_acta=2652658",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652658&cod_acta=2652658",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "6",
+                  "name": "GAGO OSTOS, CARLOS"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "18"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "47",
+                  "name": "GARCIA HIDALGO GARCIA, JAVIER"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "65"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:58.764Z"
+            }
           },
           {
             "round": 11,
@@ -11231,7 +11555,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:45.601Z",
+        "updatedAt": "2026-12-19T15:48:03.356Z",
         "error": null
       },
       "table": {
@@ -11417,7 +11741,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:45.601Z",
+        "updatedAt": "2026-12-19T15:48:03.356Z",
         "error": null
       }
     },
@@ -12046,7 +12370,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:46.447Z",
+        "updatedAt": "2026-12-19T15:48:04.866Z",
         "error": null
       },
       "table": {
@@ -12232,7 +12556,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:46.447Z",
+        "updatedAt": "2026-12-19T15:48:04.866Z",
         "error": null
       }
     },
@@ -12870,7 +13194,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:48.480Z",
+        "updatedAt": "2026-12-19T15:48:05.574Z",
         "error": null
       },
       "table": {
@@ -13068,7 +13392,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:48.481Z",
+        "updatedAt": "2026-12-19T15:48:05.574Z",
         "error": null
       }
     },
@@ -13285,8 +13609,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j12",
             "date": "2026-11-28",
-            "goalAttemptAt": "2026-12-19T15:42:29.186Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668687&cod_acta=2668687",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668687&cod_acta=2668687",
@@ -13323,7 +13645,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:33.003Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:29.186Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 13,
@@ -13690,7 +14014,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:49.316Z",
+        "updatedAt": "2026-12-19T15:48:06.986Z",
         "error": null
       },
       "table": {
@@ -13888,7 +14212,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:49.316Z",
+        "updatedAt": "2026-12-19T15:48:06.986Z",
         "error": null
       }
     },
@@ -14091,8 +14415,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j11",
             "date": "2026-11-28",
-            "goalAttemptAt": "2026-12-19T15:42:33.415Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708340&cod_acta=2708340",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708340&cod_acta=2708340",
@@ -14142,7 +14464,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:38.868Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:33.415Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 12,
@@ -14561,7 +14885,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:51.292Z",
+        "updatedAt": "2026-12-19T15:48:08.061Z",
         "error": null
       },
       "table": {
@@ -14735,7 +15059,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:51.293Z",
+        "updatedAt": "2026-12-19T15:48:08.061Z",
         "error": null
       }
     },
@@ -14888,8 +15212,6 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414",
             "id": "benjamin-femenino-j8",
             "date": "2026-11-27",
-            "goalAttemptAt": "2026-12-19T15:42:43.918Z",
-            "goalAttemptVersion": 2,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767434&cod_acta=2767434",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767434&cod_acta=2767434",
@@ -14951,7 +15273,9 @@
                 }
               ],
               "verifiedAt": "2026-12-19T15:42:49.347Z"
-            }
+            },
+            "goalAttemptAt": "2026-12-19T15:42:43.918Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 9,
@@ -15299,7 +15623,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:52.378Z",
+        "updatedAt": "2026-12-19T15:48:08.819Z",
         "error": null
       },
       "table": {
@@ -15461,7 +15785,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:52.378Z",
+        "updatedAt": "2026-12-19T15:48:08.819Z",
         "error": null
       }
     },
@@ -15634,9 +15958,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j9",
             "date": "2026-11-28",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2793980&cod_acta=2793980",
             "goalAttemptAt": "2026-12-19T15:42:39.280Z",
             "goalAttemptVersion": 2,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2793980&cod_acta=2793980",
             "goalError": "Goleadores pendientes de verificación"
           },
           {
@@ -16068,7 +16392,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:54.042Z",
+        "updatedAt": "2026-12-19T15:48:09.688Z",
         "error": null
       },
       "table": {
@@ -16242,7 +16566,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:54.042Z",
+        "updatedAt": "2026-12-19T15:48:09.689Z",
         "error": null
       }
     },
@@ -16394,7 +16718,70 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j8",
-            "date": "2026-11-22"
+            "date": "2026-11-22",
+            "goalAttemptAt": "2026-12-19T15:48:36.420Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740823&cod_acta=2740823",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740823&cod_acta=2740823",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "4",
+                  "name": "HERRERA REYES, RODRIGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "6",
+                  "name": "DÍAZ ÁLVAREZ, LUCAS"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "9",
+                  "name": "VILLENA ROJAS, DAVID"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "13",
+                  "name": "HERRERA REYES, RODRIGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "17",
+                  "name": "DÍAZ ÁLVAREZ, LUCAS"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "20",
+                  "name": "VILLENA ROJAS, DAVID"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "33",
+                  "name": "HERRERA REYES, RODRIGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "40",
+                  "name": "VILLENA ROJAS, DAVID"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "45",
+                  "name": "HERRERA REYES, RODRIGO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:48:39.924Z"
+            }
           },
           {
             "round": 9,
@@ -16834,7 +17221,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T15:41:55.264Z",
+        "updatedAt": "2026-12-19T15:48:10.424Z",
         "error": null
       },
       "table": {
@@ -17020,39 +17407,18 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T15:41:55.264Z",
+        "updatedAt": "2026-12-19T15:48:10.425Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-19T15:41:08.252Z",
+  "lastAttempt": "2026-12-19T15:47:38.794Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 12,
-    "validados": 8,
-    "pendientes": 4,
+    "validados": 12,
+    "pendientes": 0,
     "fuentesAplazadas": [],
-    "diagnostico": [
-      {
-        "equipo": "Córdoba CF",
-        "jornada": 7,
-        "motivo": "Tipo de gol no confirmado"
-      },
-      {
-        "equipo": "Prebenjamín A",
-        "jornada": 12,
-        "motivo": "Acta no coincide con el partido"
-      },
-      {
-        "equipo": "Prebenjamín B",
-        "jornada": 12,
-        "motivo": "Secuencia de goles incompatible"
-      },
-      {
-        "equipo": "Prebenjamín A",
-        "jornada": 9,
-        "motivo": "Acta no coincide con el partido"
-      }
-    ]
+    "diagnostico": []
   }
 }
