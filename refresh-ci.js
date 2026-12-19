@@ -2,6 +2,7 @@
 const fs=require('node:fs/promises');
 const store=require('./store');
 const {teams,SEASON}=require('./providers');
+const stats=require('./estadisticas');
 const path=require('node:path');
 const dataDir=process.env.DATA_DIR||path.join(__dirname,'data');
 async function main(){
@@ -14,11 +15,16 @@ async function main(){
    calendarioActualizado:!c.error&&!!c.updatedAt,clasificacionActualizada:!t.error&&!!t.updatedAt,
    calendarioError:c.error||null,clasificacionError:t.error||null,
    partidosFinalizados:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&m.score).length,
-   fichasVerificadas:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&m.goalDetails?.verifiedAt).length };
+   fichasVerificadas:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&m.goalDetails?.verifiedAt).length,
+   minutosSolicitados:stats.wantsMinutes(x.team),
+   alineacionesVerificadas:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&stats.validStats(m.statsDetails,x.team,m)).length,
+   tarjetasVerificadas:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&stats.validStats(m.statsDetails,x.team,m)&&m.statsDetails.cards).length,
+   participacionCompleta:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&stats.validStats(m.statsDetails,x.team,m)&&m.statsDetails.participation).length,
+   minutosVerificados:(c.value||[]).filter(m=>m.status==='Resultado publicado'&&stats.validStats(m.statsDetails,x.team,m)&&m.statsDetails.minutes).length };
  });
  const complete=rows.filter(x=>x.calendarioActualizado&&x.clasificacionActualizada).length;
  const known=rows.filter(x=>x.partidos!==null&&x.clasificacion!==null).length;
- const audit={temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null};
+ const audit={temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null,estadisticas:result.goleadores?.estadisticas||null};
  await fs.writeFile(path.join(dataDir,'auditoria.json'),JSON.stringify(audit,null,2));
  const g=result.goleadores||{};
  const details=['Consultadas en esta ejecución: **'+(g.consultados||0)+'** · validadas: **'+(g.validados||0)+'** · pendientes tras consulta: **'+(g.pendientes||0)+'**.',...(g.fuentesAplazadas?.length?['Actas aplazadas por disponibilidad de fuente: '+g.fuentesAplazadas.join(', ')+'.']:[]),...(g.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo)];
@@ -27,6 +33,15 @@ async function main(){
   'Fichas de goleadores validadas: **'+rows.reduce((n,r)=>n+r.fichasVerificadas,0)+'/'+rows.reduce((n,r)=>n+r.partidosFinalizados,0)+'**. (Las pendientes no impiden publicar resultados.)','',...details,'', '| Equipo | Fuente | Calendario | Clasificación | Fichas verificadas |','|---|---|---|---|---|',
   ...rows.map(x=>'| '+x.equipo+' | '+x.fuente+' | '+(x.calendarioActualizado?'OK · '+x.partidos:'Pendiente')+' | '+(x.clasificacionActualizada?'OK · '+x.clasificacion:'Pendiente')+' | '+x.fichasVerificadas+'/'+x.partidosFinalizados+' |'),
   '',complete===teams.length?'Las '+teams.length+' conexiones han respondido. Comparar los datos con sus fuentes oficiales antes de habilitar la publicación.':'No se han validado las '+teams.length+' conexiones en esta ejecución. Revisar auditoria.json; ninguna ausencia se sustituye por marcadores ficticios.',''];
+ const est=g.estadisticas||{};
+ if(rows.some(r=>r.alineacionesVerificadas)||est.consultados){
+  md.push('','### Estadísticas individuales','',
+   'Consultadas: **'+(est.consultados||0)+'** · alineaciones validadas: **'+(est.alineaciones||0)+'** · tarjetas validadas: **'+(est.tarjetas||0)+'** · minutos validados: **'+(est.minutos||0)+'**.',
+   'Cobertura acumulada (los minutos solo se calculan para seis equipos):','',
+   '| Equipo | Alineaciones | Tarjetas | Participación completa | Minutos |','|---|---:|---:|---:|---:|',
+   ...rows.map(r=>'| '+r.equipo+' | '+r.alineacionesVerificadas+'/'+r.partidosFinalizados+' | '+r.tarjetasVerificadas+'/'+r.partidosFinalizados+' | '+r.participacionCompleta+'/'+r.partidosFinalizados+' | '+(r.minutosSolicitados?r.minutosVerificados+'/'+r.partidosFinalizados:'—')+' |'),
+   '',...(est.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo));
+ }
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');
  console.log('Cobertura actualizada:',complete+'/'+teams.length,'| Cobertura disponible:',known+'/'+teams.length);
 }
