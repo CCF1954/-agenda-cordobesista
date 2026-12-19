@@ -298,7 +298,7 @@
             "dateType": "confirmada",
             "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7",
-            "goalAttemptAt": "2026-12-19T09:20:09.239Z",
+            "goalAttemptAt": "2026-12-19T15:41:55.266Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -1159,7 +1159,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-19T14:48:37.306Z",
+        "updatedAt": "2026-12-19T15:41:11.310Z",
         "error": null
       },
       "table": {
@@ -1190,6 +1190,18 @@
           },
           {
             "position": 3,
+            "team": "SD Eibar",
+            "points": 32,
+            "played": 19,
+            "won": 9,
+            "drawn": 5,
+            "lost": 5,
+            "gf": 27,
+            "ga": 19,
+            "own": false
+          },
+          {
+            "position": 4,
             "team": "Granada CF",
             "points": 32,
             "played": 18,
@@ -1201,7 +1213,7 @@
             "own": false
           },
           {
-            "position": 4,
+            "position": 5,
             "team": "Girona FC",
             "points": 31,
             "played": 18,
@@ -1213,7 +1225,7 @@
             "own": false
           },
           {
-            "position": 5,
+            "position": 6,
             "team": "RCD Mallorca",
             "points": 31,
             "played": 18,
@@ -1225,7 +1237,7 @@
             "own": false
           },
           {
-            "position": 6,
+            "position": 7,
             "team": "Burgos CF",
             "points": 30,
             "played": 18,
@@ -1234,18 +1246,6 @@
             "lost": 6,
             "gf": 25,
             "ga": 24,
-            "own": false
-          },
-          {
-            "position": 7,
-            "team": "SD Eibar",
-            "points": 29,
-            "played": 18,
-            "won": 8,
-            "drawn": 5,
-            "lost": 5,
-            "gf": 26,
-            "ga": 19,
             "own": false
           },
           {
@@ -1420,16 +1420,16 @@
             "position": 22,
             "team": "AD Ceuta FC",
             "points": 7,
-            "played": 18,
+            "played": 19,
             "won": 1,
             "drawn": 4,
-            "lost": 13,
+            "lost": 14,
             "gf": 16,
-            "ga": 41,
+            "ga": 42,
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T14:48:37.307Z",
+        "updatedAt": "2026-12-19T15:41:11.312Z",
         "error": null
       }
     },
@@ -1778,15 +1778,35 @@
             "away": "SAN ROQUE DE LEPE C.D., S.A.D.",
             "ownHome": true,
             "ownAway": false,
-            "score": null,
-            "status": "Programado",
+            "score": "1 - 1",
+            "status": "Resultado publicado",
             "rawDate": "19-12-2026  12:30",
             "time": "12:30",
             "dateType": "confirmada",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j17",
-            "date": "2026-12-19"
+            "date": "2026-12-19",
+            "goalAttemptAt": "2026-12-19T15:41:55.270Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "36",
+                  "name": "ANTRAS SANTOS, JAVIER"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "89"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:41:59.883Z"
+            }
           },
           {
             "round": 18,
@@ -2061,8 +2081,8 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:12.587Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCompeticiones_Grupo, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:11.771Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -2117,12 +2137,12 @@
           {
             "position": 5,
             "team": "SAN ROQUE DE LEPE C.D., S.A.D.",
-            "points": 30,
+            "points": 31,
             "played": 17,
             "won": 9,
-            "drawn": 3,
-            "lost": 5,
-            "gf": 29,
+            "drawn": 4,
+            "lost": 4,
+            "gf": 30,
             "ga": 16,
             "own": false
           },
@@ -2176,30 +2196,6 @@
           },
           {
             "position": 10,
-            "team": "C.D. EGABRENSE",
-            "points": 19,
-            "played": 16,
-            "won": 5,
-            "drawn": 4,
-            "lost": 7,
-            "gf": 28,
-            "ga": 29,
-            "own": false
-          },
-          {
-            "position": 11,
-            "team": "CORDOBA C.F.",
-            "points": 19,
-            "played": 17,
-            "won": 5,
-            "drawn": 4,
-            "lost": 8,
-            "gf": 16,
-            "ga": 20,
-            "own": true
-          },
-          {
-            "position": 12,
             "team": "CONIL C.F.",
             "points": 19,
             "played": 17,
@@ -2211,7 +2207,19 @@
             "own": false
           },
           {
-            "position": 13,
+            "position": 11,
+            "team": "C.D. EGABRENSE",
+            "points": 19,
+            "played": 16,
+            "won": 5,
+            "drawn": 4,
+            "lost": 7,
+            "gf": 28,
+            "ga": 29,
+            "own": false
+          },
+          {
+            "position": 12,
             "team": "REAL BALOMPEDICA LINENSE",
             "points": 18,
             "played": 16,
@@ -2223,7 +2231,7 @@
             "own": false
           },
           {
-            "position": 14,
+            "position": 13,
             "team": "C.D. POZOBLANCO",
             "points": 18,
             "played": 16,
@@ -2235,7 +2243,7 @@
             "own": false
           },
           {
-            "position": 15,
+            "position": 14,
             "team": "CHICLANA C.F.",
             "points": 18,
             "played": 16,
@@ -2247,7 +2255,7 @@
             "own": false
           },
           {
-            "position": 16,
+            "position": 15,
             "team": "CADIZ C.F., S.A.D.",
             "points": 17,
             "played": 16,
@@ -2257,6 +2265,18 @@
             "gf": 16,
             "ga": 19,
             "own": false
+          },
+          {
+            "position": 16,
+            "team": "CORDOBA C.F.",
+            "points": 17,
+            "played": 17,
+            "won": 4,
+            "drawn": 5,
+            "lost": 8,
+            "gf": 16,
+            "ga": 21,
+            "own": true
           },
           {
             "position": 17,
@@ -2283,8 +2303,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:12.588Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:11.772Z",
+        "error": null
       }
     },
     {
@@ -2494,6 +2514,8 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
+            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
+            "scoreVerifiedAt": "2026-12-19T13:52:26.103Z",
             "id": "cordoba-femenino-j5",
             "date": "2026-10-04",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
@@ -2571,8 +2593,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T11:48:06.555Z",
             "id": "cordoba-femenino-j7",
             "date": "2026-10-25",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699919&cod_acta=70699919",
@@ -2704,8 +2724,6 @@
             "dateType": "confirmada",
             "venue": "Alfonso Silva (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T11:48:06.555Z",
             "id": "cordoba-femenino-j10",
             "date": "2026-11-22",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699941&cod_acta=70699941",
@@ -3055,8 +3073,8 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:26.103Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCalendario_Vis, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:30.919Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -3075,12 +3093,12 @@
           {
             "position": 2,
             "team": "Sección Deportiva Fundación Real Betis Balompié",
-            "points": 30,
-            "played": 12,
-            "won": 9,
+            "points": 33,
+            "played": 13,
+            "won": 10,
             "drawn": 3,
             "lost": 0,
-            "gf": 33,
+            "gf": 34,
             "ga": 10,
             "own": false
           },
@@ -3100,12 +3118,12 @@
             "position": 4,
             "team": "Málaga CF",
             "points": 25,
-            "played": 12,
+            "played": 13,
             "won": 7,
             "drawn": 4,
-            "lost": 1,
+            "lost": 2,
             "gf": 24,
-            "ga": 11,
+            "ga": 12,
             "own": false
           },
           {
@@ -3229,8 +3247,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:26.103Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:30.920Z",
+        "error": null
       }
     },
     {
@@ -3709,8 +3727,8 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:14.822Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCompeticiones_Grupo, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:14.806Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -3883,8 +3901,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:14.823Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:14.806Z",
+        "error": null
       }
     },
     {
@@ -4121,6 +4139,8 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
+            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
+            "scoreVerifiedAt": "2026-12-19T13:52:29.327Z",
             "id": "juvenil-a-j7",
             "date": "2026-10-17",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
@@ -4186,8 +4206,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T11:48:10.279Z",
             "id": "juvenil-a-j10",
             "date": "2026-11-01",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693299&cod_acta=70693299",
@@ -4493,8 +4511,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T11:48:10.279Z",
             "id": "juvenil-a-j14",
             "date": "2026-12-06",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693333&cod_acta=70693333",
@@ -4613,6 +4629,8 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
+            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
+            "scoreVerifiedAt": "2026-12-19T13:52:29.327Z",
             "id": "juvenil-a-j16",
             "date": "2026-12-16",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
@@ -4930,8 +4948,8 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:29.327Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCalendario_Vis, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:34.369Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -5152,8 +5170,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:29.328Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
+        "updatedAt": "2026-12-19T15:41:34.370Z",
+        "error": null
       }
     },
     {
@@ -5708,8 +5726,8 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:28.292Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:33.944Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -5739,6 +5757,18 @@
           },
           {
             "position": 3,
+            "team": "CADIZ C.F., S.A.D.",
+            "points": 26,
+            "played": 14,
+            "won": 8,
+            "drawn": 2,
+            "lost": 4,
+            "gf": 21,
+            "ga": 13,
+            "own": false
+          },
+          {
+            "position": 4,
             "team": "C.D. DE FUTBOL JUANIN Y DIEGO",
             "points": 26,
             "played": 13,
@@ -5750,7 +5780,7 @@
             "own": false
           },
           {
-            "position": 4,
+            "position": 5,
             "team": "R.C.R. HUELVA, S.A.D.",
             "points": 23,
             "played": 13,
@@ -5759,18 +5789,6 @@
             "lost": 4,
             "gf": 26,
             "ga": 16,
-            "own": false
-          },
-          {
-            "position": 5,
-            "team": "CADIZ C.F., S.A.D.",
-            "points": 23,
-            "played": 13,
-            "won": 7,
-            "drawn": 2,
-            "lost": 4,
-            "gf": 16,
-            "ga": 11,
             "own": false
           },
           {
@@ -5849,12 +5867,12 @@
             "position": 12,
             "team": "XEREZ DEPORTIVO F.C.",
             "points": 13,
-            "played": 13,
+            "played": 14,
             "won": 3,
             "drawn": 4,
-            "lost": 6,
-            "gf": 15,
-            "ga": 29,
+            "lost": 7,
+            "gf": 17,
+            "ga": 34,
             "own": false
           },
           {
@@ -5906,8 +5924,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:28.292Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:33.944Z",
+        "error": null
       }
     },
     {
@@ -6122,7 +6140,28 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j12",
-            "date": "2026-11-28"
+            "date": "2026-11-28",
+            "goalAttemptAt": "2026-12-19T15:42:19.236Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650273&cod_acta=2650273",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650273&cod_acta=2650273",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "10",
+                  "name": "LOPEZ MORENO, JUAN"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "44",
+                  "name": "LOPEZ MORENO, JUAN"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:24.770Z"
+            }
           },
           {
             "round": 13,
@@ -6213,15 +6252,51 @@
             "away": "U.D. ALMERIA S.A.D.",
             "ownHome": true,
             "ownAway": false,
-            "score": null,
-            "status": "Programado",
+            "score": "2 - 3",
+            "status": "Resultado publicado",
             "rawDate": "19-12-2026  12:30",
             "time": "12:30",
             "dateType": "confirmada",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j15",
-            "date": "2026-12-19"
+            "date": "2026-12-19",
+            "goalAttemptAt": "2026-12-19T15:42:00.294Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "4"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "16",
+                  "name": "CRISTINO CASTRO, ALEJANDRO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "21"
+                },
+                {
+                  "side": "away",
+                  "type": "own-goal",
+                  "minute": "47"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "63",
+                  "name": "PALACIOS VILCHES, AITOR"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:04.059Z"
+            }
           },
           {
             "round": 16,
@@ -6464,25 +6539,37 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:30.498Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:36.812Z",
+        "error": null
       },
       "table": {
         "value": [
           {
             "position": 1,
             "team": "REAL BETIS BALOMPIE S.A.D.",
-            "points": 36,
-            "played": 14,
-            "won": 11,
+            "points": 39,
+            "played": 15,
+            "won": 12,
             "drawn": 3,
             "lost": 0,
-            "gf": 60,
+            "gf": 70,
             "ga": 11,
             "own": false
           },
           {
             "position": 2,
+            "team": "U.D. ALMERIA S.A.D.",
+            "points": 34,
+            "played": 15,
+            "won": 10,
+            "drawn": 4,
+            "lost": 1,
+            "gf": 32,
+            "ga": 16,
+            "own": false
+          },
+          {
+            "position": 3,
             "team": "MALAGA C.F. S.A.D.",
             "points": 33,
             "played": 15,
@@ -6494,7 +6581,7 @@
             "own": false
           },
           {
-            "position": 3,
+            "position": 4,
             "team": "SEVILLA F.C., S.A.D.",
             "points": 31,
             "played": 14,
@@ -6503,18 +6590,6 @@
             "lost": 3,
             "gf": 33,
             "ga": 10,
-            "own": false
-          },
-          {
-            "position": 4,
-            "team": "U.D. ALMERIA S.A.D.",
-            "points": 31,
-            "played": 14,
-            "won": 9,
-            "drawn": 4,
-            "lost": 1,
-            "gf": 29,
-            "ga": 14,
             "own": false
           },
           {
@@ -6545,12 +6620,12 @@
             "position": 7,
             "team": "CORDOBA C.F.",
             "points": 22,
-            "played": 14,
+            "played": 15,
             "won": 7,
             "drawn": 1,
-            "lost": 6,
-            "gf": 23,
-            "ga": 26,
+            "lost": 7,
+            "gf": 25,
+            "ga": 29,
             "own": true
           },
           {
@@ -6653,17 +6728,17 @@
             "position": 16,
             "team": "SENECA C.F.",
             "points": 4,
-            "played": 14,
+            "played": 15,
             "won": 0,
             "drawn": 4,
-            "lost": 10,
+            "lost": 11,
             "gf": 9,
-            "ga": 32,
+            "ga": 42,
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:30.498Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:36.813Z",
+        "error": null
       }
     },
     {
@@ -7234,8 +7309,8 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:31.452Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:37.491Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -7253,18 +7328,6 @@
           },
           {
             "position": 2,
-            "team": "U.D. TOMARES",
-            "points": 32,
-            "played": 15,
-            "won": 9,
-            "drawn": 5,
-            "lost": 1,
-            "gf": 28,
-            "ga": 13,
-            "own": false
-          },
-          {
-            "position": 3,
             "team": "SEVILLA F.C., S.A.D.",
             "points": 30,
             "played": 14,
@@ -7273,6 +7336,18 @@
             "lost": 2,
             "gf": 30,
             "ga": 18,
+            "own": false
+          },
+          {
+            "position": 3,
+            "team": "U.D. TOMARES",
+            "points": 29,
+            "played": 15,
+            "won": 8,
+            "drawn": 5,
+            "lost": 2,
+            "gf": 28,
+            "ga": 15,
             "own": false
           },
           {
@@ -7301,6 +7376,18 @@
           },
           {
             "position": 6,
+            "team": "CADIZ C.F., S.A.D.",
+            "points": 22,
+            "played": 15,
+            "won": 6,
+            "drawn": 4,
+            "lost": 5,
+            "gf": 22,
+            "ga": 23,
+            "own": false
+          },
+          {
+            "position": 7,
             "team": "SAN ROQUE BALOMPIE",
             "points": 21,
             "played": 14,
@@ -7312,7 +7399,7 @@
             "own": false
           },
           {
-            "position": 7,
+            "position": 8,
             "team": "PELOTEROS SIERRA SUR SEVILLA",
             "points": 21,
             "played": 14,
@@ -7324,7 +7411,7 @@
             "own": false
           },
           {
-            "position": 8,
+            "position": 9,
             "team": "ALGECIRAS C.F., S.A.D.",
             "points": 19,
             "played": 14,
@@ -7336,7 +7423,7 @@
             "own": false
           },
           {
-            "position": 9,
+            "position": 10,
             "team": "ATCO. SANLUQUEÑO C.F.",
             "points": 19,
             "played": 14,
@@ -7345,18 +7432,6 @@
             "lost": 5,
             "gf": 25,
             "ga": 24,
-            "own": false
-          },
-          {
-            "position": 10,
-            "team": "CADIZ C.F., S.A.D.",
-            "points": 19,
-            "played": 15,
-            "won": 5,
-            "drawn": 4,
-            "lost": 6,
-            "gf": 20,
-            "ga": 23,
             "own": false
           },
           {
@@ -7432,8 +7507,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:31.452Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:37.491Z",
+        "error": null
       }
     },
     {
@@ -7955,21 +8030,21 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:32.858Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:39.798Z",
+        "error": null
       },
       "table": {
         "value": [
           {
             "position": 1,
             "team": "SECCION DEPORTIVA FUNDACION REAL BETIS BALOMPIE",
-            "points": 33,
+            "points": 31,
             "played": 11,
-            "won": 11,
-            "drawn": 0,
+            "won": 10,
+            "drawn": 1,
             "lost": 0,
             "gf": 33,
-            "ga": 2,
+            "ga": 3,
             "own": false
           },
           {
@@ -7999,24 +8074,24 @@
           {
             "position": 4,
             "team": "MALAGA CF S.A.D.",
-            "points": 24,
+            "points": 21,
             "played": 11,
-            "won": 7,
+            "won": 6,
             "drawn": 3,
-            "lost": 1,
+            "lost": 2,
             "gf": 30,
-            "ga": 8,
+            "ga": 10,
             "own": false
           },
           {
             "position": 5,
             "team": "GRANADA C.F. S.A.D.",
-            "points": 19,
+            "points": 20,
             "played": 11,
             "won": 6,
-            "drawn": 1,
-            "lost": 4,
-            "gf": 19,
+            "drawn": 2,
+            "lost": 3,
+            "gf": 20,
             "ga": 14,
             "own": false
           },
@@ -8060,12 +8135,12 @@
             "position": 9,
             "team": "ARENAS DE ARMILLA CULTURA Y DEPORTE C.F. \"A\"",
             "points": 10,
-            "played": 10,
+            "played": 11,
             "won": 3,
             "drawn": 1,
-            "lost": 6,
-            "gf": 7,
-            "ga": 33,
+            "lost": 7,
+            "gf": 10,
+            "ga": 38,
             "own": false
           },
           {
@@ -8107,30 +8182,30 @@
           {
             "position": 13,
             "team": "C.D. SPORTING CLUB",
-            "points": 3,
-            "played": 10,
-            "won": 1,
+            "points": 6,
+            "played": 11,
+            "won": 2,
             "drawn": 0,
             "lost": 9,
-            "gf": 10,
-            "ga": 33,
+            "gf": 15,
+            "ga": 36,
             "own": false
           },
           {
             "position": 14,
             "team": "CLUB DE FÚTBOL FEMENINO MVRGI",
-            "points": 2,
+            "points": 5,
             "played": 11,
-            "won": 0,
+            "won": 1,
             "drawn": 2,
-            "lost": 9,
-            "gf": 3,
+            "lost": 8,
+            "gf": 5,
             "ga": 15,
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:32.858Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:39.798Z",
+        "error": null
       }
     },
     {
@@ -8345,7 +8420,28 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j12",
-            "date": "2026-11-28"
+            "date": "2026-11-28",
+            "goalAttemptAt": "2026-12-19T15:42:25.182Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652433&cod_acta=2652433",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652433&cod_acta=2652433",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "penalty",
+                  "minute": "46",
+                  "name": "LEONES LOPEZ, FRANCISCO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "78",
+                  "name": "IGLESIAS BLANCO, BERNARDO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:28.774Z"
+            }
           },
           {
             "round": 13,
@@ -8419,15 +8515,34 @@
             "away": "U.D. ALMERIA S.A.D.",
             "ownHome": true,
             "ownAway": false,
-            "score": null,
-            "status": "Programado",
+            "score": "0 - 2",
+            "status": "Resultado publicado",
             "rawDate": "19-12-2026  13:00",
             "time": "13:00",
             "dateType": "confirmada",
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j15",
-            "date": "2026-12-19"
+            "date": "2026-12-19",
+            "goalAttemptAt": "2026-12-19T15:42:04.469Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "46"
+                },
+                {
+                  "side": "away",
+                  "type": "own-goal",
+                  "minute": "77"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:07.930Z"
+            }
           },
           {
             "round": 16,
@@ -8670,20 +8785,20 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:33.892Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:40.455Z",
+        "error": null
       },
       "table": {
         "value": [
           {
             "position": 1,
             "team": "MALAGA C.F. S.A.D.",
-            "points": 39,
-            "played": 14,
-            "won": 13,
+            "points": 42,
+            "played": 15,
+            "won": 14,
             "drawn": 0,
             "lost": 1,
-            "gf": 43,
+            "gf": 44,
             "ga": 16,
             "own": false
           },
@@ -8702,13 +8817,13 @@
           {
             "position": 3,
             "team": "REAL BETIS BALOMPIE S.A.D.",
-            "points": 33,
-            "played": 14,
-            "won": 11,
+            "points": 36,
+            "played": 15,
+            "won": 12,
             "drawn": 0,
             "lost": 3,
-            "gf": 43,
-            "ga": 14,
+            "gf": 47,
+            "ga": 15,
             "own": false
           },
           {
@@ -8739,23 +8854,23 @@
             "position": 6,
             "team": "U.D. TOMARES",
             "points": 28,
-            "played": 14,
+            "played": 15,
             "won": 9,
             "drawn": 1,
-            "lost": 4,
-            "gf": 36,
-            "ga": 20,
+            "lost": 5,
+            "gf": 37,
+            "ga": 24,
             "own": false
           },
           {
             "position": 7,
             "team": "U.D. ALMERIA S.A.D.",
-            "points": 25,
+            "points": 27,
             "played": 15,
-            "won": 8,
-            "drawn": 1,
+            "won": 9,
+            "drawn": 0,
             "lost": 6,
-            "gf": 25,
+            "gf": 27,
             "ga": 21,
             "own": false
           },
@@ -8775,24 +8890,24 @@
             "position": 9,
             "team": "CADIZ C.F., S.A.D.",
             "points": 20,
-            "played": 14,
+            "played": 15,
             "won": 6,
             "drawn": 2,
-            "lost": 6,
+            "lost": 7,
             "gf": 27,
-            "ga": 18,
+            "ga": 19,
             "own": false
           },
           {
             "position": 10,
             "team": "CORDOBA C.F.",
-            "points": 15,
+            "points": 14,
             "played": 15,
             "won": 4,
-            "drawn": 3,
-            "lost": 8,
+            "drawn": 2,
+            "lost": 9,
             "gf": 17,
-            "ga": 35,
+            "ga": 37,
             "own": true
           },
           {
@@ -8868,8 +8983,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:33.892Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:40.455Z",
+        "error": null
       }
     },
     {
@@ -9462,8 +9577,8 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:35.029Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:42.715Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -9505,14 +9620,14 @@
           },
           {
             "position": 4,
-            "team": "ATLETICO CORDOBES C.F.",
+            "team": "PALMA DEL RIO ATLETICO C.F..",
             "points": 26,
-            "played": 13,
+            "played": 14,
             "won": 8,
             "drawn": 2,
-            "lost": 3,
-            "gf": 24,
-            "ga": 13,
+            "lost": 4,
+            "gf": 38,
+            "ga": 22,
             "own": false
           },
           {
@@ -9529,26 +9644,26 @@
           },
           {
             "position": 6,
-            "team": "C.D. ATLÉTICO MONTOREÑO",
-            "points": 25,
+            "team": "ATLETICO CORDOBES C.F.",
+            "points": 26,
             "played": 13,
             "won": 8,
-            "drawn": 1,
-            "lost": 4,
-            "gf": 31,
-            "ga": 25,
+            "drawn": 2,
+            "lost": 3,
+            "gf": 24,
+            "ga": 13,
             "own": false
           },
           {
             "position": 7,
-            "team": "PALMA DEL RIO ATLETICO C.F..",
-            "points": 23,
-            "played": 13,
-            "won": 7,
-            "drawn": 2,
-            "lost": 4,
-            "gf": 36,
-            "ga": 22,
+            "team": "C.D. ATLÉTICO MONTOREÑO",
+            "points": 25,
+            "played": 14,
+            "won": 8,
+            "drawn": 1,
+            "lost": 5,
+            "gf": 31,
+            "ga": 27,
             "own": false
           },
           {
@@ -9648,8 +9763,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:35.030Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:42.716Z",
+        "error": null
       }
     },
     {
@@ -10288,8 +10403,8 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:36.226Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:43.296Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -10486,8 +10601,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:36.226Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:43.296Z",
+        "error": null
       }
     },
     {
@@ -11116,8 +11231,8 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:37.127Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:45.601Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -11171,6 +11286,30 @@
           },
           {
             "position": 5,
+            "team": "C.D. SIEMPRE ALEGRES",
+            "points": 20,
+            "played": 13,
+            "won": 6,
+            "drawn": 2,
+            "lost": 5,
+            "gf": 32,
+            "ga": 32,
+            "own": false
+          },
+          {
+            "position": 6,
+            "team": "R.C.R. HUELVA S.A.D.",
+            "points": 20,
+            "played": 13,
+            "won": 6,
+            "drawn": 2,
+            "lost": 5,
+            "gf": 30,
+            "ga": 30,
+            "own": false
+          },
+          {
+            "position": 7,
             "team": "U.D. TOMARES",
             "points": 20,
             "played": 12,
@@ -11182,19 +11321,7 @@
             "own": false
           },
           {
-            "position": 6,
-            "team": "C.D. SIEMPRE ALEGRES",
-            "points": 20,
-            "played": 12,
-            "won": 6,
-            "drawn": 2,
-            "lost": 4,
-            "gf": 29,
-            "ga": 28,
-            "own": false
-          },
-          {
-            "position": 7,
+            "position": 8,
             "team": "ATCO. SANLUQUEÑO C.F.",
             "points": 19,
             "played": 12,
@@ -11203,18 +11330,6 @@
             "lost": 5,
             "gf": 32,
             "ga": 33,
-            "own": false
-          },
-          {
-            "position": 8,
-            "team": "R.C.R. HUELVA S.A.D.",
-            "points": 17,
-            "played": 12,
-            "won": 5,
-            "drawn": 2,
-            "lost": 5,
-            "gf": 23,
-            "ga": 30,
             "own": false
           },
           {
@@ -11267,6 +11382,18 @@
           },
           {
             "position": 13,
+            "team": "ESTRELLA PORTUENSE F.C. C.D.",
+            "points": 8,
+            "played": 14,
+            "won": 2,
+            "drawn": 2,
+            "lost": 10,
+            "gf": 22,
+            "ga": 46,
+            "own": false
+          },
+          {
+            "position": 14,
             "team": "ATLETICO SENECA",
             "points": 6,
             "played": 12,
@@ -11278,32 +11405,20 @@
             "own": false
           },
           {
-            "position": 14,
-            "team": "ESTRELLA PORTUENSE F.C. C.D.",
-            "points": 5,
-            "played": 13,
-            "won": 1,
-            "drawn": 2,
-            "lost": 10,
-            "gf": 18,
-            "ga": 43,
-            "own": false
-          },
-          {
             "position": 15,
             "team": "C.D. MARISMAS DEL POLVORIN",
             "points": 3,
-            "played": 12,
+            "played": 13,
             "won": 1,
             "drawn": 0,
-            "lost": 11,
+            "lost": 12,
             "gf": 10,
-            "ga": 41,
+            "ga": 48,
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:37.128Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:45.601Z",
+        "error": null
       }
     },
     {
@@ -11931,8 +12046,8 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:38.403Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:46.447Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -12022,6 +12137,18 @@
           },
           {
             "position": 8,
+            "team": "APADEMAR",
+            "points": 17,
+            "played": 14,
+            "won": 5,
+            "drawn": 2,
+            "lost": 7,
+            "gf": 35,
+            "ga": 35,
+            "own": false
+          },
+          {
+            "position": 9,
             "team": "CALVARIO-PRIEGO C.F. \"A\"",
             "points": 15,
             "played": 14,
@@ -12033,7 +12160,7 @@
             "own": false
           },
           {
-            "position": 9,
+            "position": 10,
             "team": "LUCECOR F.S.",
             "points": 15,
             "played": 14,
@@ -12042,18 +12169,6 @@
             "lost": 9,
             "gf": 49,
             "ga": 69,
-            "own": false
-          },
-          {
-            "position": 10,
-            "team": "APADEMAR",
-            "points": 14,
-            "played": 13,
-            "won": 4,
-            "drawn": 2,
-            "lost": 7,
-            "gf": 32,
-            "ga": 33,
             "own": false
           },
           {
@@ -12096,12 +12211,12 @@
             "position": 14,
             "team": "U.D. SALVADOR ALLENDE",
             "points": 10,
-            "played": 13,
+            "played": 14,
             "won": 3,
             "drawn": 1,
-            "lost": 9,
-            "gf": 27,
-            "ga": 61,
+            "lost": 10,
+            "gf": 29,
+            "ga": 64,
             "own": false
           },
           {
@@ -12117,8 +12232,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:38.403Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:46.447Z",
+        "error": null
       }
     },
     {
@@ -12755,8 +12870,8 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:39.378Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:48.480Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -12953,8 +13068,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:39.379Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:48.481Z",
+        "error": null
       }
     },
     {
@@ -13169,7 +13284,46 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j12",
-            "date": "2026-11-28"
+            "date": "2026-11-28",
+            "goalAttemptAt": "2026-12-19T15:42:29.186Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668687&cod_acta=2668687",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668687&cod_acta=2668687",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "19",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "29",
+                  "name": "CANSINO LARA, ALFONSO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "34",
+                  "name": "JIMENEZ PAREJA, FRAN"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "41",
+                  "name": "MARTÍNEZ CABRERA, HUGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "59",
+                  "name": "TOSCANO CASTELLANO, ANTONIO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:33.003Z"
+            }
           },
           {
             "round": 13,
@@ -13536,8 +13690,8 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:40.598Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:49.316Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -13580,12 +13734,12 @@
           {
             "position": 4,
             "team": "ATLETICO SENECA",
-            "points": 29,
-            "played": 14,
-            "won": 9,
+            "points": 32,
+            "played": 15,
+            "won": 10,
             "drawn": 2,
             "lost": 3,
-            "gf": 59,
+            "gf": 63,
             "ga": 39,
             "own": false
           },
@@ -13701,12 +13855,12 @@
             "position": 14,
             "team": "SALERM COSMETICS PUENTE GENIL F.C.",
             "points": 6,
-            "played": 14,
+            "played": 15,
             "won": 2,
             "drawn": 0,
-            "lost": 12,
+            "lost": 13,
             "gf": 31,
-            "ga": 78,
+            "ga": 82,
             "own": false
           },
           {
@@ -13734,8 +13888,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:40.598Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:49.316Z",
+        "error": null
       }
     },
     {
@@ -13936,7 +14090,59 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j11",
-            "date": "2026-11-28"
+            "date": "2026-11-28",
+            "goalAttemptAt": "2026-12-19T15:42:33.415Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708340&cod_acta=2708340",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708340&cod_acta=2708340",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "1",
+                  "name": "RAYO EXPOSITO, MARCO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "12"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "21",
+                  "name": "ORTIZ PEDROSA, CAYETANO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "34",
+                  "name": "RAYO EXPOSITO, MARCO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "38"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "46"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "52"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "56"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:38.868Z"
+            }
           },
           {
             "round": 12,
@@ -14355,8 +14561,8 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:41.479Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:51.292Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -14529,8 +14735,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:41.479Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:51.293Z",
+        "error": null
       }
     },
     {
@@ -14681,7 +14887,71 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414",
             "id": "benjamin-femenino-j8",
-            "date": "2026-11-27"
+            "date": "2026-11-27",
+            "goalAttemptAt": "2026-12-19T15:42:43.918Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767434&cod_acta=2767434",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767434&cod_acta=2767434",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "9"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "12",
+                  "name": "SERRANO MORENO, PILAR"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "12",
+                  "name": "ARENAS PÉREZ, DANIELA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "20",
+                  "name": "REYES PEREZ, CANDELA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "21"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "33"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "36"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "37",
+                  "name": "SERRANO MORENO, PILAR"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "41"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "48",
+                  "name": "SANTOS COSANO, CARLA"
+                }
+              ],
+              "verifiedAt": "2026-12-19T15:42:49.347Z"
+            }
           },
           {
             "round": 9,
@@ -15029,8 +15299,8 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:43.047Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:52.378Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -15114,8 +15384,8 @@
             "won": 4,
             "drawn": 1,
             "lost": 5,
-            "gf": 44,
-            "ga": 46,
+            "gf": 46,
+            "ga": 47,
             "own": false
           },
           {
@@ -15126,8 +15396,8 @@
             "won": 4,
             "drawn": 0,
             "lost": 5,
-            "gf": 39,
-            "ga": 42,
+            "gf": 40,
+            "ga": 44,
             "own": false
           },
           {
@@ -15191,8 +15461,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:43.047Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:52.378Z",
+        "error": null
       }
     },
     {
@@ -15363,7 +15633,11 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j9",
-            "date": "2026-11-28"
+            "date": "2026-11-28",
+            "goalAttemptAt": "2026-12-19T15:42:39.280Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2793980&cod_acta=2793980",
+            "goalError": "Goleadores pendientes de verificación"
           },
           {
             "round": 10,
@@ -15497,7 +15771,7 @@
             "id": "prebenjamin-a-j12",
             "date": "2026-12-19",
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739603&cod_acta=2739603",
-            "goalAttemptAt": "2026-12-19T13:52:45.411Z",
+            "goalAttemptAt": "2026-12-19T15:42:08.342Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -15794,8 +16068,8 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:43.629Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:54.042Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -15968,8 +16242,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:43.629Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:54.042Z",
+        "error": null
       }
     },
     {
@@ -16267,7 +16541,7 @@
             "id": "prebenjamin-b-j12",
             "date": "2026-12-19",
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740856&cod_acta=2740856",
-            "goalAttemptAt": "2026-12-19T13:52:49.946Z",
+            "goalAttemptAt": "2026-12-19T15:42:15.442Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -16560,8 +16834,8 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T13:52:45.407Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:55.264Z",
+        "error": null
       },
       "table": {
         "value": [
@@ -16591,6 +16865,18 @@
           },
           {
             "position": 3,
+            "team": "C.D. GRANADAL FIGUEROA \"C\"",
+            "points": 27,
+            "played": 11,
+            "won": 9,
+            "drawn": 0,
+            "lost": 2,
+            "gf": 48,
+            "ga": 16,
+            "own": false
+          },
+          {
+            "position": 4,
             "team": "APADEMAR \"B\"",
             "points": 26,
             "played": 11,
@@ -16599,18 +16885,6 @@
             "lost": 1,
             "gf": 41,
             "ga": 28,
-            "own": false
-          },
-          {
-            "position": 4,
-            "team": "C.D. GRANADAL FIGUEROA \"C\"",
-            "points": 24,
-            "played": 10,
-            "won": 8,
-            "drawn": 0,
-            "lost": 2,
-            "gf": 44,
-            "ga": 15,
             "own": false
           },
           {
@@ -16713,12 +16987,12 @@
             "position": 13,
             "team": "C.D. LOS CALIFAS BALOMPIE \"B\"",
             "points": 4,
-            "played": 10,
+            "played": 11,
             "won": 0,
             "drawn": 4,
-            "lost": 6,
-            "gf": 15,
-            "ga": 46,
+            "lost": 7,
+            "gf": 16,
+            "ga": 50,
             "own": false
           },
           {
@@ -16746,25 +17020,38 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T13:52:45.407Z",
-        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
+        "updatedAt": "2026-12-19T15:41:55.264Z",
+        "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-19T14:48:35.409Z",
+  "lastAttempt": "2026-12-19T15:41:08.252Z",
   "refreshing": false,
   "goleadores": {
-    "consultados": 1,
-    "validados": 0,
-    "pendientes": 1,
-    "fuentesAplazadas": [
-      "RFAF"
-    ],
+    "consultados": 12,
+    "validados": 8,
+    "pendientes": 4,
+    "fuentesAplazadas": [],
     "diagnostico": [
       {
         "equipo": "Córdoba CF",
-        "jornada": 13,
+        "jornada": 7,
         "motivo": "Tipo de gol no confirmado"
+      },
+      {
+        "equipo": "Prebenjamín A",
+        "jornada": 12,
+        "motivo": "Acta no coincide con el partido"
+      },
+      {
+        "equipo": "Prebenjamín B",
+        "jornada": 12,
+        "motivo": "Secuencia de goles incompatible"
+      },
+      {
+        "equipo": "Prebenjamín A",
+        "jornada": 9,
+        "motivo": "Acta no coincide con el partido"
       }
     ]
   }
