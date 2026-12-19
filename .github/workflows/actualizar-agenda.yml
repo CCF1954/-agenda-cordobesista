@@ -11,8 +11,11 @@ name: Actualizar Agenda Cordobesista
         description: "Contrastar con LaPreferente (cuando exista autorización)"
         type: boolean
         default: false
-  schedule:
+    schedule:
     - cron: "17,47 * * * *"
+      timezone: "Europe/Madrid"
+    - cron: "2,32 8-23 * * 0,6"
+      timezone: "Europe/Madrid"
 
 permissions:
   contents: write
