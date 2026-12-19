@@ -20,9 +20,11 @@ async function main(){
  const known=rows.filter(x=>x.partidos!==null&&x.clasificacion!==null).length;
  const audit={temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null};
  await fs.writeFile(path.join(dataDir,'auditoria.json'),JSON.stringify(audit,null,2));
+ const g=result.goleadores||{};
+ const details=['Consultadas en esta ejecución: **'+(g.consultados||0)+'** · validadas: **'+(g.validados||0)+'** · pendientes tras consulta: **'+(g.pendientes||0)+'**.',...(g.fuentesAplazadas?.length?['Actas aplazadas por disponibilidad de fuente: '+g.fuentesAplazadas.join(', ')+'.']:[]),...(g.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo)];
  const md=['## La Agenda Cordobesista','', 'Equipos actualizados en esta ejecución: **'+complete+'/'+teams.length+'**.',
   'Equipos con datos deportivos disponibles (incluidos datos anteriores): **'+known+'/'+teams.length+'**.','',
-  'Fichas de goleadores validadas: **'+rows.reduce((n,r)=>n+r.fichasVerificadas,0)+'/'+rows.reduce((n,r)=>n+r.partidosFinalizados,0)+'**. (Las pendientes no impiden publicar resultados.)','', '| Equipo | Fuente | Calendario | Clasificación | Fichas verificadas |','|---|---|---|---|---|',
+  'Fichas de goleadores validadas: **'+rows.reduce((n,r)=>n+r.fichasVerificadas,0)+'/'+rows.reduce((n,r)=>n+r.partidosFinalizados,0)+'**. (Las pendientes no impiden publicar resultados.)','',...details,'', '| Equipo | Fuente | Calendario | Clasificación | Fichas verificadas |','|---|---|---|---|---|',
   ...rows.map(x=>'| '+x.equipo+' | '+x.fuente+' | '+(x.calendarioActualizado?'OK · '+x.partidos:'Pendiente')+' | '+(x.clasificacionActualizada?'OK · '+x.clasificacion:'Pendiente')+' | '+x.fichasVerificadas+'/'+x.partidosFinalizados+' |'),
   '',complete===teams.length?'Las '+teams.length+' conexiones han respondido. Comparar los datos con sus fuentes oficiales antes de habilitar la publicación.':'No se han validado las '+teams.length+' conexiones en esta ejecución. Revisar auditoria.json; ninguna ausencia se sustituye por marcadores ficticios.',''];
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');

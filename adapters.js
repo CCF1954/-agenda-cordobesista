@@ -176,8 +176,12 @@ async function federationPage(context,url,selector){
    if(await reject.count()&&await reject.first().isVisible())await reject.first().click();
    response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
   }
-  if(!response||!response.ok()||/\/NLogin/i.test(page.url()))throw Error('Fuente no disponible sin sesión pública');
-  await page.locator(selector).first().waitFor({state:'attached',timeout:12000});
+  if(!response||!response.ok()||/\/NLogin/i.test(page.url()))throw Error('Fuente no disponible sin sesión pública (HTTP '+(response?.status()??'sin respuesta')+')');
+  try{await page.locator(selector).first().waitFor({state:'attached',timeout:20000})}catch(e){
+   if(!/timeout/i.test(String(e.message)))throw e;
+   const path=new URL(page.url()).pathname;const login=/\/NLogin/i.test(path);
+   throw Error('Fuente sin contenido esperado tras 20 s (HTTP '+response.status()+', ruta '+path+', sesión '+(login?'solicitada':'no solicitada')+')');
+  }
   const expected=new URL(url),seen=new URL(page.url());
   if(expected.hostname!==seen.hostname&&expected.hostname.replace(/^www\./,'')!==seen.hostname.replace(/^www\./,''))throw Error('Redirección fuera de la fuente');
   for(const key of ['codcompeticion','codgrupo','codequipo']){
