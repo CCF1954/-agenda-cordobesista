@@ -33,7 +33,8 @@
             "venue": "El Plantío",
             "round": 1,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-burgos-cf-cordoba-cf-1"
           },
           {
             "id": "102644",
@@ -48,7 +49,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 2,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-girona-fc-2"
           },
           {
             "id": "102656",
@@ -63,7 +65,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 3,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-granada-cf-3"
           },
           {
             "id": "102670",
@@ -78,7 +81,8 @@
             "venue": "Estadio Nova Creu Alta",
             "round": 4,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-ce-sabadell-cordoba-cf-4"
           },
           {
             "id": "102677",
@@ -93,7 +97,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 5,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ud-almeria-5"
           },
           {
             "id": "102684",
@@ -108,7 +113,8 @@
             "venue": "Carlos Belmonte",
             "round": 6,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-albacete-bp-cordoba-cf-6"
           },
           {
             "id": "102705",
@@ -123,7 +129,8 @@
             "venue": "Estadio Municipal José Zorrilla",
             "round": 7,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7"
           },
           {
             "id": "102710",
@@ -138,7 +145,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 8,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-cd-tenerife-8"
           },
           {
             "id": "102723",
@@ -153,7 +161,8 @@
             "venue": "Estadio Municipal Nuevo Pepico Amat",
             "round": 9,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-eldense-cordoba-cf-9"
           },
           {
             "id": "102734",
@@ -168,7 +177,8 @@
             "venue": "Estadio Ontime Butarque",
             "round": 10,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-cordoba-cf-10"
           },
           {
             "id": "102744",
@@ -183,7 +193,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 11,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-sd-eibar-11"
           },
           {
             "id": "102752",
@@ -198,7 +209,8 @@
             "venue": "Estadio ABANCA Balaídos",
             "round": 12,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-cordoba-cf-12"
           },
           {
             "id": "102765",
@@ -213,7 +225,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 13,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13"
           },
           {
             "id": "102778",
@@ -228,7 +241,8 @@
             "venue": "Estadi Mallorca Son Moix",
             "round": 14,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rcd-mallorca-cordoba-cf-14"
           },
           {
             "id": "102788",
@@ -243,7 +257,34 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 15,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-oviedo-15",
+            "goalAttemptAt": "2026-12-19T08:25:50.880Z",
+            "goalAttemptVersion": 2,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-oviedo-15",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "13",
+                  "name": "Budesca"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "59",
+                  "name": "Diego Bri"
+                },
+                {
+                  "side": "home",
+                  "type": "penalty",
+                  "minute": "90",
+                  "name": "Kevin Medina"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:53.210Z"
+            }
           },
           {
             "id": "102796",
@@ -258,7 +299,39 @@
             "venue": "JP Financial Estadio",
             "round": 16,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cadiz-cf-cordoba-cf-16",
+            "goalAttemptAt": "2026-12-19T08:25:47.907Z",
+            "goalAttemptVersion": 2,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cadiz-cf-cordoba-cf-16",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "22"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "45+4",
+                  "name": "A. Ghailan"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "51",
+                  "name": "Diego Bri"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "67",
+                  "name": "Rubén Alves"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:50.479Z"
+            }
           },
           {
             "id": "102810",
@@ -273,7 +346,45 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 17,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ud-las-palmas-17",
+            "goalAttemptAt": "2026-12-19T08:25:44.624Z",
+            "goalAttemptVersion": 2,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ud-las-palmas-17",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "54",
+                  "name": "Percan"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "64",
+                  "name": "Percan"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "66"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "69",
+                  "name": "Kevin Medina"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "90+8",
+                  "name": "Carracedo"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:47.507Z"
+            }
           },
           {
             "id": "102818",
@@ -288,7 +399,42 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 18,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-cd-castellon-18",
+            "goalAttemptAt": "2026-12-19T08:25:41.534Z",
+            "goalAttemptVersion": 2,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-cd-castellon-18",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "43",
+                  "name": "Percan"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "45+2"
+                },
+                {
+                  "side": "away",
+                  "type": "penalty",
+                  "minute": "52"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "71"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "86"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:44.223Z"
+            }
           },
           {
             "id": "102834",
@@ -303,7 +449,8 @@
             "venue": "Estadio Javier Expósito",
             "round": 19,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-r-sociedad-b-cordoba-cf-19"
           },
           {
             "id": "102839",
@@ -318,7 +465,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 20,
             "dateType": "confirmada",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-fc-andorra-20"
           },
           {
             "id": "102858",
@@ -333,7 +481,8 @@
             "venue": "El Molinón-Enrique Castro \"Quini\"",
             "round": 21,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-sporting-cordoba-cf-21"
           },
           {
             "id": "102864",
@@ -348,7 +497,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 22,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ce-sabadell-22"
           },
           {
             "id": "102872",
@@ -363,7 +513,8 @@
             "venue": "UD Almería Stadium",
             "round": 23,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-ud-almeria-cordoba-cf-23"
           },
           {
             "id": "102885",
@@ -378,7 +529,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 24,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-rcd-mallorca-24"
           },
           {
             "id": "102897",
@@ -393,7 +545,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 25,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-cadiz-cf-25"
           },
           {
             "id": "102910",
@@ -408,7 +561,8 @@
             "venue": "Estadio Municipal de Montilivi",
             "round": 26,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-girona-fc-cordoba-cf-26"
           },
           {
             "id": "102918",
@@ -423,7 +577,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 27,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-burgos-cf-27"
           },
           {
             "id": "102932",
@@ -438,7 +593,8 @@
             "venue": "Nuevo Los Cármenes",
             "round": 28,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-granada-cf-cordoba-cf-28"
           },
           {
             "id": "102941",
@@ -453,7 +609,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 29,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-valladolid-cf-29"
           },
           {
             "id": "102955",
@@ -468,7 +625,8 @@
             "venue": "Estadio Carlos Tartiere",
             "round": 30,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-oviedo-cordoba-cf-30"
           },
           {
             "id": "102962",
@@ -483,7 +641,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 31,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-cd-eldense-31"
           },
           {
             "id": "102971",
@@ -498,7 +657,8 @@
             "venue": "Estadio SkyFi Castalia",
             "round": 32,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-castellon-cordoba-cf-32"
           },
           {
             "id": "102984",
@@ -513,7 +673,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 33,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-rc-celta-fortuna-33"
           },
           {
             "id": "102997",
@@ -528,7 +689,8 @@
             "venue": "Municipal de Ipurua",
             "round": 34,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-sd-eibar-cordoba-cf-34"
           },
           {
             "id": "103006",
@@ -543,7 +705,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 35,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-albacete-bp-35"
           },
           {
             "id": "103016",
@@ -558,7 +721,8 @@
             "venue": "Estadi d'Encamp",
             "round": 36,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-fc-andorra-cordoba-cf-36"
           },
           {
             "id": "103028",
@@ -573,7 +737,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 37,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-r-sociedad-b-37"
           },
           {
             "id": "103046",
@@ -588,7 +753,8 @@
             "venue": "Estadio Heliodoro Rodríguez López",
             "round": 38,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-tenerife-cordoba-cf-38"
           },
           {
             "id": "103051",
@@ -603,7 +769,8 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 39,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-cd-leganes-39"
           },
           {
             "id": "103061",
@@ -618,7 +785,8 @@
             "venue": "Alfonso Murube",
             "round": 40,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-ad-ceuta-fc-cordoba-cf-40"
           },
           {
             "id": "103076",
@@ -633,7 +801,8 @@
             "venue": "Estadio Gran Canaria",
             "round": 41,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-ud-las-palmas-cordoba-cf-41"
           },
           {
             "id": "103083",
@@ -648,10 +817,11 @@
             "venue": "Estadio Bahrain Victorious Nuevo Arcángel de Córdoba",
             "round": 42,
             "dateType": "prevista",
-            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos"
+            "source": "https://www.laliga.com/clubes/cordoba-cf/proximos-partidos",
+            "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:20.245Z",
+        "updatedAt": "2026-12-19T08:25:04.991Z",
         "error": null
       },
       "table": {
@@ -921,7 +1091,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:20.245Z",
+        "updatedAt": "2026-12-19T08:25:04.992Z",
         "error": null
       }
     },
@@ -1201,7 +1371,21 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j16",
-            "date": "2026-12-13"
+            "date": "2026-12-13",
+            "goalAttemptAt": "2026-12-19T08:25:57.812Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639819&cod_acta=2639819",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639819&cod_acta=2639819",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "71"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:26:01.355Z"
+            }
           },
           {
             "round": 17,
@@ -1492,7 +1676,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:21.320Z",
+        "updatedAt": "2026-12-19T08:25:06.929Z",
         "error": null
       },
       "table": {
@@ -1714,7 +1898,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:21.320Z",
+        "updatedAt": "2026-12-19T08:25:06.929Z",
         "error": null
       }
     },
@@ -1785,8 +1969,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-18T17:34:32.983Z",
             "id": "cordoba-femenino-j3",
             "date": "2026-09-20"
           },
@@ -1835,8 +2017,6 @@
             "dateType": "confirmada",
             "venue": "Campos Federativos Manuel Sánchez Delgado (HN)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-18T17:34:32.983Z",
             "id": "cordoba-femenino-j6",
             "date": "2026-10-10"
           },
@@ -1918,7 +2098,33 @@
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j11",
-            "date": "2026-12-06"
+            "date": "2026-12-06",
+            "goalAttemptAt": "2026-12-19T08:26:08.898Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699947&cod_acta=70699947",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699947&cod_acta=70699947",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "12",
+                  "name": "GOMEZ ORZAEZ, MAR"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "22",
+                  "name": "GUILLEN VALLEJO, LORENA"
+                },
+                {
+                  "side": "home",
+                  "type": "own-goal",
+                  "minute": "28"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:26:12.056Z"
+            }
           },
           {
             "round": 12,
@@ -1934,7 +2140,38 @@
             "venue": "Municipal Arguineguin (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j12",
-            "date": "2026-12-13"
+            "date": "2026-12-13",
+            "goalAttemptAt": "2026-12-19T08:25:54.469Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699956&cod_acta=70699956",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699956&cod_acta=70699956",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "19",
+                  "name": "MUÑOZ MARIN, FATIMA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "30"
+                },
+                {
+                  "side": "home",
+                  "type": "penalty",
+                  "minute": "45+2"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "66",
+                  "name": "ARIAS MOLINA, MARTA"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:57.405Z"
+            }
           },
           {
             "round": 13,
@@ -2161,7 +2398,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:34.704Z",
+        "updatedAt": "2026-12-19T08:25:19.616Z",
         "error": null
       },
       "table": {
@@ -2335,7 +2572,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:34.704Z",
+        "updatedAt": "2026-12-19T08:25:19.616Z",
         "error": null
       }
     },
@@ -2778,7 +3015,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:23.503Z",
+        "updatedAt": "2026-12-19T08:25:09.348Z",
         "error": null
       },
       "table": {
@@ -2952,7 +3189,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:23.503Z",
+        "updatedAt": "2026-12-19T08:25:09.348Z",
         "error": null
       }
     },
@@ -3023,8 +3260,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-18T17:34:35.885Z",
             "id": "juvenil-a-j3",
             "date": "2026-09-16"
           },
@@ -3153,6 +3388,8 @@
             "dateType": "confirmada",
             "venue": "Municipal San Sebastián de Tomares (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
+            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
+            "scoreVerifiedAt": "2026-12-19T07:34:37.971Z",
             "id": "juvenil-a-j9",
             "date": "2026-11-18"
           },
@@ -3201,8 +3438,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-18T17:34:35.885Z",
             "id": "juvenil-a-j14",
             "date": "2026-12-06"
           },
@@ -3220,7 +3455,38 @@
             "venue": "Polideportivo Municipal Alhendín (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j15",
-            "date": "2026-12-12"
+            "date": "2026-12-12",
+            "goalAttemptAt": "2026-12-19T08:26:01.772Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693341&cod_acta=70693341",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693341&cod_acta=70693341",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "6"
+                },
+                {
+                  "side": "away",
+                  "type": "penalty",
+                  "minute": "18",
+                  "name": "LOPEZ FERNANDEZ, ALVARO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "32"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "93",
+                  "name": "MARTINEZ SOTO, ANTONIO BORJA"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:26:04.737Z"
+            }
           },
           {
             "round": 16,
@@ -3236,7 +3502,32 @@
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j16",
-            "date": "2026-12-16"
+            "date": "2026-12-16",
+            "goalAttemptAt": "2026-12-19T08:25:46.121Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "35"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "65",
+                  "name": "SANCHEZ CRUZ, AARON"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "90+2"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:50.231Z"
+            }
           },
           {
             "round": 17,
@@ -3527,7 +3818,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:37.971Z",
+        "updatedAt": "2026-12-19T08:25:23.914Z",
         "error": null
       },
       "table": {
@@ -3749,7 +4040,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:37.971Z",
+        "updatedAt": "2026-12-19T08:25:23.915Z",
         "error": null
       }
     },
@@ -3981,7 +4272,21 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449",
             "id": "juvenil-b-j13",
-            "date": "2026-12-13"
+            "date": "2026-12-13",
+            "goalAttemptAt": "2026-12-19T08:26:05.146Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649560&cod_acta=2649560",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649560&cod_acta=2649560",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "89"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:26:08.483Z"
+            }
           },
           {
             "round": 14,
@@ -4256,7 +4561,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:36.869Z",
+        "updatedAt": "2026-12-19T08:25:22.132Z",
         "error": null
       },
       "table": {
@@ -4454,7 +4759,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:36.869Z",
+        "updatedAt": "2026-12-19T08:25:22.133Z",
         "error": null
       }
     },
@@ -4961,7 +5266,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:39.113Z",
+        "updatedAt": "2026-12-19T08:25:24.546Z",
         "error": null
       },
       "table": {
@@ -5159,7 +5464,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:39.113Z",
+        "updatedAt": "2026-12-19T08:25:24.546Z",
         "error": null
       }
     },
@@ -5666,7 +5971,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:40.051Z",
+        "updatedAt": "2026-12-19T08:25:26.474Z",
         "error": null
       },
       "table": {
@@ -5864,7 +6169,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:40.051Z",
+        "updatedAt": "2026-12-19T08:25:26.475Z",
         "error": null
       }
     },
@@ -6307,7 +6612,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:41.439Z",
+        "updatedAt": "2026-12-19T08:25:27.215Z",
         "error": null
       },
       "table": {
@@ -6481,7 +6786,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:41.439Z",
+        "updatedAt": "2026-12-19T08:25:27.215Z",
         "error": null
       }
     },
@@ -6988,7 +7293,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:42.177Z",
+        "updatedAt": "2026-12-19T08:25:29.249Z",
         "error": null
       },
       "table": {
@@ -7186,7 +7491,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:42.177Z",
+        "updatedAt": "2026-12-19T08:25:29.249Z",
         "error": null
       }
     },
@@ -7697,7 +8002,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:43.707Z",
+        "updatedAt": "2026-12-19T08:25:30.259Z",
         "error": null
       },
       "table": {
@@ -7883,7 +8188,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:43.707Z",
+        "updatedAt": "2026-12-19T08:25:30.259Z",
         "error": null
       }
     },
@@ -8390,7 +8695,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:44.278Z",
+        "updatedAt": "2026-12-19T08:25:31.751Z",
         "error": null
       },
       "table": {
@@ -8588,7 +8893,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:44.278Z",
+        "updatedAt": "2026-12-19T08:25:31.752Z",
         "error": null
       }
     },
@@ -9099,7 +9404,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:45.871Z",
+        "updatedAt": "2026-12-19T08:25:32.525Z",
         "error": null
       },
       "table": {
@@ -9285,7 +9590,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:45.871Z",
+        "updatedAt": "2026-12-19T08:25:32.525Z",
         "error": null
       }
     },
@@ -9551,7 +9856,43 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j15",
-            "date": "2026-12-18"
+            "date": "2026-12-18",
+            "goalAttemptAt": "2026-12-19T08:25:41.539Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668472&cod_acta=2668472",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668472&cod_acta=2668472",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "6",
+                  "name": "CORDOBA ROLDAN, GONZALO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "13"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "20"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "34",
+                  "name": "MOLERO ROLDAN, ISAIAS"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "47"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:45.709Z"
+            }
           },
           {
             "round": 16,
@@ -9796,7 +10137,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:46.359Z",
+        "updatedAt": "2026-12-19T08:25:34.175Z",
         "error": null
       },
       "table": {
@@ -9982,7 +10323,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:46.359Z",
+        "updatedAt": "2026-12-19T08:25:34.176Z",
         "error": null
       }
     },
@@ -10489,7 +10830,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:47.949Z",
+        "updatedAt": "2026-12-19T08:25:35.881Z",
         "error": null
       },
       "table": {
@@ -10687,7 +11028,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:47.949Z",
+        "updatedAt": "2026-12-19T08:25:35.882Z",
         "error": null
       }
     },
@@ -10951,7 +11292,75 @@
             "venue": "",
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j15",
-            "date": "2026-12-18"
+            "date": "2026-12-18",
+            "goalAttemptAt": "2026-12-19T08:25:50.638Z",
+            "goalAttemptVersion": 2,
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668712&cod_acta=2668712",
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668712&cod_acta=2668712",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "11",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "16",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "21",
+                  "name": "Gamito Moreno , Daniel"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "24"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "25",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "30",
+                  "name": "JIMENEZ GUTIERREZ, ERICK"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "42",
+                  "name": "MARTÍNEZ CABRERA, HUGO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "45",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "55",
+                  "name": "JIMENEZ GUTIERREZ, ERICK"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "60",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                }
+              ],
+              "verifiedAt": "2026-12-19T08:25:54.056Z"
+            }
           },
           {
             "round": 16,
@@ -11194,7 +11603,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:48.539Z",
+        "updatedAt": "2026-12-19T08:25:36.391Z",
         "error": null
       },
       "table": {
@@ -11392,7 +11801,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:48.539Z",
+        "updatedAt": "2026-12-19T08:25:36.392Z",
         "error": null
       }
     },
@@ -11903,7 +12312,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:50.059Z",
+        "updatedAt": "2026-12-19T08:25:38.301Z",
         "error": null
       },
       "table": {
@@ -12077,7 +12486,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:50.059Z",
+        "updatedAt": "2026-12-19T08:25:38.301Z",
         "error": null
       }
     },
@@ -12520,7 +12929,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:50.614Z",
+        "updatedAt": "2026-12-19T08:25:38.826Z",
         "error": null
       },
       "table": {
@@ -12682,7 +13091,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:50.614Z",
+        "updatedAt": "2026-12-19T08:25:38.826Z",
         "error": null
       }
     },
@@ -13197,7 +13606,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:52.305Z",
+        "updatedAt": "2026-12-19T08:25:41.261Z",
         "error": null
       },
       "table": {
@@ -13371,7 +13780,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:52.305Z",
+        "updatedAt": "2026-12-19T08:25:41.262Z",
         "error": null
       }
     },
@@ -13878,7 +14287,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-19T07:34:52.759Z",
+        "updatedAt": "2026-12-19T08:25:41.531Z",
         "error": null
       },
       "table": {
@@ -14064,11 +14473,18 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-19T07:34:52.759Z",
+        "updatedAt": "2026-12-19T08:25:41.531Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-19T07:34:18.524Z",
-  "refreshing": false
+  "lastAttempt": "2026-12-19T08:25:03.844Z",
+  "refreshing": false,
+  "goleadores": {
+    "consultados": 12,
+    "validados": 12,
+    "pendientes": 0,
+    "fuentesAplazadas": [],
+    "diagnostico": []
+  }
 }
