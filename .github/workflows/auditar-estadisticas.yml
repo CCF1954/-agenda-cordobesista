@@ -48,12 +48,12 @@ jobs:
           const idOf=u=>[...new URL(u).searchParams].find(([k])=>['codacta','cod_acta'].includes(k.toLowerCase()))?.[1];
           function chooseSamples(snapshot){
            if(snapshot.season!==SEASON||!Array.isArray(snapshot.teams))throw Error('Temporada del archivo incorrecta');
-           return teams.map(t=>{
+           return teams.filter(t=>long.has(t.id)||['cadete-a','infantil-b'].includes(t.id)).map(t=>{
             const x=snapshot.teams.find(x=>x.team.id===t.id&&x.team.provider===t.provider&&x.team.competitionId===t.competitionId&&x.team.groupId===t.groupId&&String(x.team.teamCode)===String(t.teamCode));
             const finished=(x?.fixtures?.value||[]).filter(m=>g.finished(m)&&((m.ownHome===true&&m.ownAway===false)||(m.ownHome===false&&m.ownAway===true))&&Number.isInteger(Number(m.round))&&m.round>0&&/^\d{4}-\d{2}-\d{2}$/.test(m.date||'')).sort((p,q)=>q.date.localeCompare(p.date)||q.round-p.round);
             const preferred=side=>finished.find(m=>m.ownHome===side&&g.safeDetailURL(m.goalDetails?.source,t))||finished.find(m=>m.ownHome===side);
             const first=finished.find(m=>g.safeDetailURL(m.goalDetails?.source,t))||finished[0];
-            const second=first&&long.has(t.id)?preferred(!first.ownHome)||finished.find(m=>m.id!==first.id):null;
+            const second=first&&t.id==='cordoba-cf'?preferred(!first.ownHome)||finished.find(m=>m.id!==first.id):null;
             return {t,fixtures:[first,second].filter(Boolean)};
            });
           }
@@ -64,56 +64,143 @@ jobs:
           // La función se evalúa dentro de la ficha oficial visible. Se reemplaza todo texto
           // no reconocido por códigos locales. No se devuelven nombres, dorsales de personas,
           // URLs, identificadores personales, imágenes ni HTML bruto.
+          // Lector del DOM basado en las 26 actas auditadas. Solo alias locales en la salida de prueba.
           function fedStructure({home,away}){
-           const normal=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+           const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
            const text=e=>(e?.innerText||'').replace(/\u00a0/g,' ').trim();
            const wanted=new Map([['titulares','Titulares'],['suplentes','Suplentes'],['sustituciones','Sustituciones'],['tarjetas','Tarjetas']]);
-           const sections=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6,.number')].filter(e=>wanted.has(normal(text(e))));
+           const headings=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6,.number')];
+           const sections=headings.filter(e=>wanted.has(norm(text(e))));
            const aliases=new Map();
-           const safeTerms=/^(?:titulares?|suplentes?|sustituciones?|tarjetas?|entra|sale|entrante|saliente|jugador|futbolista|sustituye|sustituido|sustituto|amarilla|roja|doble amarilla|tarjeta amarilla|tarjeta roja|segunda amarilla|expulsión|sin tarjetas|sin sustituciones|no presenta|minuto|min|cambio|descanso|goles|gol|penalti|en propia puerta)$/i;
-           const mask=(raw)=>{
-            let s=String(raw??'').replace(/\s+/g,' ').trim().slice(0,250);
-            if(!s)return '';
-            // Conservar minutos y símbolos, pero no números largos ni nombres.
-            return s.replace(/[\p{L}\p{M}][\p{L}\p{M}\s,.'’\-]*/gu,part=>{
-             const term=part.trim();if(safeTerms.test(term))return term;
-             if(!term)return '';const key=normal(term);if(!key)return '';
-             if(!aliases.has(key))aliases.set(key,'T'+(aliases.size+1));return '['+aliases.get(key)+']';
-            }).replace(/\d{4,}/g,'[n]');
-           };
-           const safeClass=e=>[...e.classList].filter(x=>/^(?:fa(?:-[a-z-]+)?|font-[a-z-]+|text-[a-z-]+|number|ntype|table(?:-[a-z-]+)?|row|col(?:-[a-z0-9-]+)?|icon(?:-[a-z-]+)?|card(?:-[a-z-]+)?|badge|pull-[a-z-]+|float-[a-z-]+|glyphicon(?:-[a-z-]+)?|btn(?:-[a-z-]+)?|team(?:-name|-logo|-header|-lineup)?|player(?:-name|-number|-row|-icon|-photo)?)$/i.test(x)).slice(0,6);
-           const shape=e=>({tag:e.tagName.toLowerCase(),classes:safeClass(e)});
+           function alias(value){const key=norm(value);if(!key)return null;if(!aliases.has(key))aliases.set(key,'J'+(aliases.size+1));return aliases.get(key)}
            const visible=e=>{for(let p=e;p;p=p.parentElement){let s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.opacity==='0')return false}return true};
-           const position=e=>{const out=[];for(let p=e;p&&out.length<5;p=p.parentElement)out.push(shape(p));return out};
-           const beforeTeam=e=>{let side=null;for(const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6,.number')){if(!(h.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING))continue;const n=normal(text(h));if(n===normal(home))side='home';if(n===normal(away))side='away'}return side};
-           const rowShape=row=>{
-            return [...row.cells].map(c=>({
-             text:mask(text(c)),
-             elements:[...c.querySelectorAll('img,i,a,span,strong,small,b,div')].filter(visible).slice(0,10).map(e=>({...shape(e),...(e.getAttribute('title')?{title:mask(e.getAttribute('title'))}:{}),...(e.getAttribute('alt')?{alt:mask(e.getAttribute('alt'))}:{}),...(e.tagName==='A'?{link:true}:{}),...(e.tagName==='IMG'?{image:true}:{})}))
-            }));
+           const preceding=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
+           const afterHeading=(h,row)=>preceding(h,row)&&!h.contains(row)&&!row.contains(h);
+           const minute=(raw)=>{const s=String(raw||'').replace(/\s+/g,'');const m=s.match(/^\(?(\d{1,3})(?:['’](?:\+(\d{1,2}))?|\+(\d{1,2})['’]?)\)?$/);return m?m[1]+((m[2]||m[3])?'+'+(m[2]||m[3]):''):null};
+           const roster=(r)=>{
+            const cells=[...r.cells],num=text(cells[0]);
+            if(![2,3].includes(cells.length)||!/^\d{1,3}$/.test(num))return null;
+            const name=text(cells.at(-1));if(!name)return null;
+            return {number:Number(num),person:alias(name)};
            };
-           const report=[];
-           for(const h of sections){
-            let region=null;
-            for(let p=h.parentElement,depth=0;p&&depth<6;p=p.parentElement,depth++){
-             // No invadir otra sección o equipo. Una sección vacía también interesa.
-             if(sections.some(other=>other!==h&&p.contains(other)))break;
-             region=p;
-             if(p.querySelector('table'))break;
+           const substitution=(r)=>{
+            const c=[...r.cells],icon=c.at(-1)?.querySelector('i');if(!icon)return null;
+            const classes=[...icon.classList];
+            const entry=classes.some(x=>['fa-arrow-left','fa-arrow-up-long','font-green-meadow'].includes(x));
+            const exit=classes.some(x=>['fa-arrow-right','fa-arrow-down-long','font-red'].includes(x));
+            if(entry===exit)return null;
+            if(c.length===4||c.length===3&&/^\d{1,3}$/.test(text(c[0].querySelector('strong')))&&c[1].querySelector('strong')===null){
+             // La RFEF imprime el minuto en una celda adicional de la primera fila.
+             const shift=c.length===4?1:0;const num=text(c[shift]),name=text(c[shift+1]);
+             if(!/^\d{1,3}$/.test(num)||!name)return null;
+             const stamp=shift?minute(text(c[0])):null;if(shift&&!stamp)return null;
+             return {direction:entry?'in':'out',number:Number(num),person:alias(name),minute:stamp,layout:'rfef'};
             }
-            const rows=region?[...region.querySelectorAll('tr')].filter(visible):[];
-            // En ciertas páginas la tabla es hermana del encabezado.
-            let found=rows,mode='ancestor';
-            if(!rows.length&&h.nextElementSibling&&!sections.some(other=>h.nextElementSibling.contains(other)||other===h.nextElementSibling)){
-             const sibling=h.nextElementSibling;found=[...sibling.querySelectorAll('tr')].filter(visible);mode='sibling';
-            }
-            const label=wanted.get(normal(text(h)));
-            report.push({section:label,sideHint:beforeTeam(h),path:position(h),mode,rowCount:found.length,examples:found.slice(0,label==='Sustituciones'?12:label==='Tarjetas'?8:4).map(rowShape)});
+            // La RFAF imprime el minuto en un span de la fila de salida.
+            if(c.length!==3||!/^\d{1,3}$/.test(text(c[0])))return null;
+            const stampText=text(c[1].querySelector('.font-blue'));const stamp=stampText?minute(stampText):null;
+            if(stampText&&!stamp)return null;
+            const name=text(c[1]).replace(stampText,'').trim();if(!name)return null;
+            return {direction:entry?'in':'out',number:Number(text(c[0])),person:alias(name),minute:stamp,layout:'rfaf'};
+           };
+           function card(r){
+            const c=[...r.cells];if(c.length!==2)return null;const image=c[0].querySelector('img');if(!image)return null;
+            const stampText=text(c[1].querySelector('.font-blue')),stamp=minute(stampText);const name=text(c[1]).replace(stampText,'').trim();
+            if(!stamp||!name)return null;
+            // El archivo iconográfico se guarda solo como nombre del icono, no una URL.
+            let icon='desconocido';try{const u=new URL(image.getAttribute('src'),location.href);const b=u.pathname.split('/').pop();if(/^[a-zA-Z0-9_.-]{1,60}\.(?:png|gif|jpe?g|svg|webp)$/i.test(b))icon=b}catch{}
+            let palette=null;
+            try{if(image.complete&&image.naturalWidth&&image.naturalHeight){const canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,32,32);const pixels=ctx.getImageData(0,0,32,32).data;let red=0,yellow=0,opaque=0;for(let i=0;i<pixels.length;i+=4){const [R,G,B,A]=pixels.slice(i,i+4);if(A<100)continue;opaque++;if(R>130&&R>G*1.5&&R>B*1.5)red++;if(R>140&&G>120&&B<100&&R>1.3*B&&G>1.3*B)yellow++}palette={red,yellow,opaque}}}catch{}
+            return {person:alias(name),minute:stamp,icon,palette};
            }
-           return {sections:report,headingCounts:Object.fromEntries([...wanted.values()].map(s=>[s,report.filter(r=>r.section===s).length]))};
+           const records=[];
+           for(const h of sections){
+            const label=wanted.get(norm(text(h))),idx=headings.indexOf(h);
+            // Todas las filas posteriores al encabezado y anteriores al siguiente encabezado.
+            // El antiguo lector se limitaba a la primera tabla hermana.
+            const next=headings.slice(idx+1).find(x=>visible(x));
+            const rows=[...document.querySelectorAll('tr')].filter(r=>visible(r)&&afterHeading(h,r)&&(!next||preceding(r,next)&&!r.contains(next))&&![...r.cells].some(c=>c.querySelector('table')));
+            const parse=label==='Titulares'||label==='Suplentes'?roster:label==='Sustituciones'?substitution:card;
+            const data=rows.map(parse);let sideHint=null;
+            for(const x of headings.slice(0,idx)){const n=norm(text(x));if(n===norm(home))sideHint='home';if(n===norm(away))sideHint='away'}
+            records.push({section:label,sideHint,rowCount:rows.length,unrecognized:data.filter(x=>!x).length,rows:data.filter(Boolean)});
+           }
+           return {sections:records,headingCounts:Object.fromEntries([...wanted.values()].map(s=>[s,records.filter(r=>r.section===s).length]))};
           }
+          // Comprueba las sustituciones y calcula minutos sobre 90, solo si todas las parejas
+          // e identidades están completas. Es una validación de la muestra, no publica minutos.
+          function validateFederationSample(structure,ownSide,wantsMinutes){
+           const all=structure.sections||[],lineups={home:[],away:[]};
+           for(const label of ['Titulares','Suplentes']){
+            const sections=all.filter(s=>s.section===label);
+            if(sections.length!==2)return {lineup:'PENDIENTE',reason:'SECCIONES_INCOMPLETAS'};
+            for(let i=0;i<2;i++){
+             const h=i?'away':'home',s=sections[i];
+             if(s.unrecognized||s.sideHint!==h)return {lineup:'PENDIENTE',reason:'IDENTIDAD_ALINEACION'};
+             lineups[h].push(...s.rows.map(r=>({...r,starter:label==='Titulares'})));
+            }
+           }
+           for(const side of ['home','away']){
+            const list=lineups[side],n=list.filter(p=>p.starter).length;
+            if(![7,11].includes(n)||new Set(list.map(p=>p.number)).size!==list.length||new Set(list.map(p=>p.person)).size!==list.length)return {lineup:'PENDIENTE',reason:'ALINEACION_NO_INEQUIVOCA'};
+           }
+           const own=lineups[ownSide],rosters=Object.fromEntries(['home','away'].map(side=>[side,new Map(lineups[side].map(p=>[p.person,p]))]));
+           const sidesFor=p=>['home','away'].filter(s=>{const r=rosters[s].get(p.person);return r&&(p.number===undefined||r.number===p.number)});
+           const out={lineup:'OK',starters:own.filter(p=>p.starter).length,bench:own.filter(p=>!p.starter).length,substitutionBlocks:[],cardBlocks:[],cards:'PENDIENTE',minutes:wantsMinutes?'PENDIENTE':'NO_SOLICITADOS',confirmedAppearances:own.filter(p=>p.starter).length};
+           const subs=[],cards=[];let subOK=true,cardOK=true;
+           for(const block of all.filter(s=>s.section==='Sustituciones')){
+            const sides=new Set(block.rows.flatMap(sidesFor));const side=sides.size===1?[...sides][0]:null;
+            if(block.unrecognized||!side||block.rows.some(r=>sidesFor(r).length!==1)||block.rows.length%2)subOK=false;
+            const pairs=[];for(let i=0;i+1<block.rows.length;i+=2){const u=block.rows[i],v=block.rows[i+1];const stamps=[u.minute,v.minute].filter(Boolean);if(u.direction!=='in'||v.direction!=='out'||!stamps.length||new Set(stamps).size!==1){subOK=false;continue}pairs.push({in:u.person,out:v.person,minute:stamps[0],side})}
+            out.substitutionBlocks.push({side,rows:block.rowCount,pairs:pairs.length,unrecognized:block.unrecognized});subs.push(...pairs);
+           }
+           // Solo aceptamos iconos explícitamente identificados y no ambiguos.
+           const cardKind=icon=>{
+            const s=String(icon).toLowerCase();if(/(?:doble|segunda|second|double).*(?:amarill|yellow)|(?:amarill|yellow).*(?:doble|segunda|second|double)/.test(s))return 'second-yellow';
+            const y=/amarill|yellow/.test(s),r=/roj[oa]|red/.test(s);
+            return y!==r?(y?'yellow':'red'):null;
+           };
+           for(const block of all.filter(s=>s.section==='Tarjetas')){
+            const sides=new Set(block.rows.flatMap(sidesFor));const side=sides.size===1?[...sides][0]:null;
+            if(block.unrecognized||!side||block.rows.some(r=>sidesFor(r).length!==1))cardOK=false;
+            const recognized=block.rows.filter(r=>cardKind(r.icon)).length;
+            if(recognized!==block.rows.length)cardOK=false;
+            out.cardBlocks.push({side,rows:block.rowCount,recognized,unrecognized:block.unrecognized});
+            if(side===ownSide)cards.push(...block.rows.map(r=>({...r,kind:cardKind(r.icon)})));
+           }
+           if(cardOK)out.cards='OK';
+           const entered=new Set(own.filter(p=>p.starter).map(p=>p.person));
+           for(const x of subs.filter(s=>s.side===ownSide))entered.add(x.in);
+           out.confirmedAppearances=entered.size;
+           if(!wantsMinutes)return out;
+           // Incluso con once titulares, no se puede asumir cero sustituciones cuando hay suplentes
+           // y la fuente no muestra ninguna sección de cambios para ese lado.
+           if(!subOK||!cardOK||!out.substitutionBlocks.some(b=>b.side===ownSide))return out;
+           const regulatory=x=>Math.min(90,Number(String(x).split('+')[0]));
+           const active=new Map(own.filter(p=>p.starter).map(p=>[p.person,0]));
+           const mins=new Map(own.map(p=>[p.person,0]));
+           const everPlayed=new Set(active.keys());
+           const timeline=[...subs.filter(x=>x.side===ownSide).map(x=>({...x,kind:'sub'})),...cards.filter(x=>x.kind==='red'||x.kind==='second-yellow').map(x=>({...x,kind:'red'}))];
+           if(timeline.some(x=>!/^\d{1,3}(?:\+\d{1,2})?$/.test(x.minute)||regulatory(x.minute)<0||Number(x.minute.split('+')[0])>90))return out;
+           timeline.sort((a,b)=>regulatory(a.minute)-regulatory(b.minute));
+           for(const e of timeline){
+            const minute=regulatory(e.minute);
+            if(e.kind==='sub'){
+             if(!active.has(e.out)||active.has(e.in)||!rosters[ownSide].has(e.in)||everPlayed.has(e.in))return out;
+             mins.set(e.out,mins.get(e.out)+minute-active.get(e.out));active.delete(e.out);active.set(e.in,minute);everPlayed.add(e.in);
+            }else if(active.has(e.person)){
+             const start=active.get(e.person);mins.set(e.person,mins.get(e.person)+minute-start);active.delete(e.person);
+            }
+           }
+           for(const [person,start] of active)mins.set(person,mins.get(person)+90-start);
+           const total=[...mins.values()].reduce((a,b)=>a+b,0);
+           if(total>90*out.starters||total<0)return out;
+           out.minutes='OK_MUESTRA';out.sampleTotalRegulatoryMinutes=total;
+           return out;
+          }
+          
           // Solo estructura y valores enumerados. Nunca se copian valores personales del JSON de LALIGA.
-          const technicalWords=new Set(('a abs accumulated active actual added additional against all assists attacking average away back bench best birth blocked body captain cards card career clock code color competition coordinates count country created current data date day decision defence defensive defender description detail details display dorsal edition end ended event events expected extra first formation forward full game gameweek goal goals goalkeeper group half height home id in information injury is jersey kind label last left league length line lineup lineups list locale match matches minute minutes month name nickname number offsides on order original out own pass passes penalty penalties period person persons photo player players points position positions published reason received red regular replacement result role round save saves score scores second season shirt shorts shot shots short side slug sort squad stages start started starter starters starting state stat stats statistic statistics status sub substituted substitutes substitute substitution substitutions surname team teams technical text time timestamp title total type updated valid value values venue visible won year yellow age country nationality playing played field pitch fielding ranking gender fullname boundname p possession provider external resource headshot image url images positionname historic history participation participations conceded entered exited inout key identifier flags attributes items rows startinglineup startingeleven squadlist').split(' '));
+          const technicalWords=new Set(('a abs accumulated active actual added additional against all assists attacking average away back bench best birth block blocked body captain cards card career clock code color collection competition coordinates count country created current data date day decision defence defensive defender description detail details display dorsal edition end ended event events expected extra first formation forward full game gameweek goal goals goalkeeper group half height home id in information injury is jersey kind label last left league length line lineup lineups list locale match matches minute minutes month name nickname number offsides on order original out own pass passes penalty penalties period person persons photo player players points position positions published reason received red regular replacement result role round save saves score scores second season shirt shorts shot shots short side slug sort squad stages start started starter starters starting state stat stats statistic statistics status sub substituted substitutes substitute substitution substitutions surname team teams technical text time timestamp title total type updated valid value values venue visible won year yellow age country nationality playing played field pitch fielding ranking gender fullname boundname p possession provider external resource headshot image url images positionname historic history participation participations conceded entered exited inout key identifier flags attributes items rows startinglineup startingeleven squadlist lineupstats teamstats playerstats matchstats lineupdata livedata content payload response element elements member members athlete athletes participant participants starting11 reserve reserves change changes on off substitution substituted replace replaced replacee replacer replacing incoming outgoing enter exit lineup_id formation formations initial official lineuphome lineupaway home_lineup away_lineup substitute_players started_on_bench is_starting has_played played_minutes lineups_data starting_players bench_players squad_players data_home data_away metric metrics information performance performances game data statlineup sport football player_stat statistic_type stat_type stats_type statistics_type dictionary details title label names substitute_in substitute_out related action actions event_kind type_id week round phase formation_player player_position positions main list lists goalkeepers defenders midfielders forwards').split(' '));
           const keyOK=k=>/^[a-zA-Z_][a-zA-Z0-9_]{0,70}$/.test(k)&&k.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase().split('_').filter(Boolean).every(w=>technicalWords.has(w));
           const enumKeys=new Set(['status','collection','type','kind','position','role','is_starter','starter','is_substitute','substitute','minute','minutes','clock','time','minutes_played','period','is_home','is_away']);
           const safeEnums=/^(?:FullTime|Finished|AfterExtraTime|AfterPenalties|goal|penalty|own[- ]?goal|substitution|substitute|lineup|starter|starting|bench|yellow[- ]?card|red[- ]?card|second[- ]?yellow[- ]?card|card|booking|home|away|first[- ]?half|second[- ]?half|normal|goalkeeper|defender|midfielder|forward|[0-9]{1,3}(?:\+[0-9]{1,2})?)$/i;
@@ -121,13 +208,13 @@ jobs:
            if(--budget.left<0)return '[límite]';
            if(v===null)return 'null';
            if(Array.isArray(v)){
-            if(depth>=6)return {type:'array',length:v.length};
+            if(depth>=9)return {type:'array',length:v.length};
             // Hasta 3 muestras, nunca objetos ni cadenas sin sanitizar.
-            return {type:'array',length:v.length,items:v.slice(0,3).map(x=>schema(x,depth+1,budget,key))};
+            return {type:'array',length:v.length,items:v.slice(0,2).map(x=>schema(x,depth+1,budget,key))};
            }
            if(typeof v==='object'){
             const keys=Object.keys(v).filter(keyOK).slice(0,65);
-            if(depth>=6)return {type:'object',keys};
+            if(depth>=9)return {type:'object',keys};
             return Object.fromEntries(keys.map(k=>[k,schema(v[k],depth+1,budget,k)]));
            }
            if(enumKeys.has(key)&&typeof v==='boolean')return {type:'boolean',example:v};
@@ -136,18 +223,22 @@ jobs:
            return typeof v;
           }
           function laligaStructure(p){
-           const budget={left:5000},kinds={};
+           const kinds={},timeline=[];
+           const allowed=s=>{const tokens=String(s).toLowerCase().split(/[^a-z]+/).filter(Boolean);const ok=new Set('goal penalty own substitution substitute substituted change in out on off incoming outgoing enter exit leave player booking booked yellow red second double card cards foul normal match period start end kickoff kick half full time var decision cancelled'.split(' '));return tokens.length&&tokens.every(x=>ok.has(x))?String(s).slice(0,70):'otro'};
            for(const e of Array.isArray(p.events)?p.events:[]){
             const c=compact(e?.match_event_kind?.collection),n=compact(e?.match_event_kind?.name);
-            // Solo se exponen etiquetas deportivas conocidas, no texto libre ni nombres.
-            const allowed=x=>/^(?:goal|penalty|own[- ]?goal|substitution|substitute|change|lineup|yellow(?:[- _]card)?|red(?:[- _]card)?|second[- _]yellow(?:[- _]card)?|card|booking|foul|match|period|start|end|kick[- _]?off|half[- _]?time|full[- _]?time)$/i.test(x)?x:'otro';
-            const group=allowed(c)+' / '+allowed(n);
-            if(!kinds[group])kinds[group]={count:0,sample:schema(e,0,{left:950})};
-            kinds[group].count++;
+            const group=allowed(c)+' / '+allowed(n)+' / tipo '+(Number.isSafeInteger(e?.match_event_kind?.id)?e.match_event_kind.id:'?');
+            if(!kinds[group])kinds[group]={count:0,sample:schema(e,0,{left:1200})};kinds[group].count++;
+            // No nombres, dorsales, ID de jugadores ni equipos rivales. Solo tipo, lado y reloj.
+            if(/substitut|booking|card/i.test(c+' '+n)){
+             const team=String(e?.lineup?.team?.id);const side=team===String(p.match?.home_team?.id)?'home':team===String(p.match?.away_team?.id)?'away':null;
+             const clock=String(e.clock??e.time??'');
+             timeline.push({kind:group,side,clock:/^\d{1,3}(?:\+\d{1,2})?$/.test(clock)?clock:null});
+            }
            }
            const fields=Object.keys(p).filter(keyOK);
-           const relevant=fields.filter(k=>/line|player|squad|stat|team|match|substitut|card|booking|formation/i.test(k)&&k!=='events').slice(0,15);
-           return {pagePropsKeys:fields,omittedTopLevelKeys:Object.keys(p).length-fields.length,fields:Object.fromEntries(relevant.map(k=>[k,schema(p[k],0,budget,k)])),events:kinds};
+           const relevant=fields.filter(k=>/data|line|player|squad|stat|team|match|substitut|card|booking|formation/i.test(k)&&k!=='events').slice(0,18);
+           return {pagePropsKeys:fields,omittedTopLevelKeys:Object.keys(p).length-fields.length,fields:Object.fromEntries(relevant.map(k=>[k,schema(p[k],0,{left:10000},k)])),events:kinds,timeline};
           }
           async function loadFederation(t,m,ctx){
            let page;
@@ -174,7 +265,7 @@ jobs:
             await page.waitForTimeout(400);
             const after=await page.evaluate(fedStructure,{home:m.home,away:m.away});
             if(JSON.stringify(before)!==JSON.stringify(after))throw Error('ACTA_INESTABLE');
-            return after;
+            return {...after,prevalidation:validateFederationSample(after,m.ownHome?'home':'away',long.has(t.id))};
            }finally{if(page)await page.close().catch(()=>{})}
           }
           async function loadLaliga(t,m){
@@ -194,8 +285,8 @@ jobs:
           }
           async function main(){
            const snapshot=JSON.parse(await fs.readFile('data/snapshot.json','utf8')),plan=chooseSamples(snapshot);
-           const out={season:SEASON,mode:'solo auditoría estructural, sin nombres ni publicación',samples:[],teams:plan.map(({t,fixtures})=>({team:t.name,provider:t.provider,minutesRequested:long.has(t.id),planned:fixtures.length}))};
-           const filename='data/auditoria-estadisticas.json';
+           const out={season:SEASON,mode:'segunda auditoría focalizada: verificación de lectores de alineaciones, sustituciones, tarjetas y minutos, sin nombres ni publicación',samples:[],teams:plan.map(({t,fixtures})=>({team:t.name,provider:t.provider,minutesRequested:long.has(t.id),planned:fixtures.length}))};
+           const filename='data/validacion-estadisticas.json';
            const flush=()=>fs.writeFile(filename,JSON.stringify(out,null,2));
            await flush();
            const deadline=Date.now()+12*60000,failures=new Map();let ctx;
@@ -215,10 +306,11 @@ jobs:
             }
            }finally{if(ctx)await ctx.close().catch(()=>{});await a.closeBrowser();await flush()}
            const ok=out.samples.filter(s=>s.status==='OK');
-           const lines=['## Auditoría de estadísticas de La Agenda Cordobesista','', 'Muestras técnicas validadas: **'+ok.length+'/'+out.samples.length+'**.', 'No se han guardado nombres de futbolistas, ni datos brutos, ni se ha actualizado la web.', '', '| Equipo | Fuente | Muestras analizadas | Estado |','|---|---|---:|---|',...out.teams.map(t=>{const s=out.samples.filter(x=>x.team===t.team);return '| '+t.team+' | '+t.provider+' | '+s.filter(x=>x.status==='OK').length+'/'+t.planned+' | '+(s.map(x=>'J'+x.round+' '+x.status).join(' · ')||'Sin partido disponible')+' |'}),'','Descargar el artefacto **auditoria-estadisticas** para revisar la estructura de las actas. Una muestra OK confirma identidad, no que todos los datos sean completos.'];
+           const metrics=ok.filter(x=>x.structure.prevalidation).map(x=>{const v=x.structure.prevalidation;return '| '+x.team+' | '+x.round+' | '+v.lineup+' | '+(v.minutes||'—')+' | '+(v.cards||'—')+' | '+(v.confirmedAppearances??'—')+' |'});
+           const lines=['## Validación de estadísticas de La Agenda Cordobesista','', 'Muestras técnicas validadas: **'+ok.length+'/'+out.samples.length+'**.', 'No se han guardado nombres de futbolistas, ni datos brutos, ni se ha actualizado la web.', '', '| Equipo | Fuente | Muestras analizadas | Estado |','|---|---|---:|---|',...out.teams.map(t=>{const s=out.samples.filter(x=>x.team===t.team);return '| '+t.team+' | '+t.provider+' | '+s.filter(x=>x.status==='OK').length+'/'+t.planned+' | '+(s.map(x=>'J'+x.round+' '+x.status).join(' · ')||'Sin partido disponible')+' |'}),'', '| Equipo | Jornada | Alineación | Minutos (prueba) | Tarjetas (prueba) | PJ confirmados (muestra) |','|---|---:|---|---|---|---:|',...metrics,'','Descargar el artefacto **validacion-estadisticas** para revisar la estructura de las actas. Una muestra OK confirma identidad, no que todos los datos sean completos.'];
            if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
           }
-          module.exports={chooseSamples,verifyFedIdentity,fedStructure,schema,laligaStructure,diagnostic};
+          module.exports={chooseSamples,verifyFedIdentity,fedStructure,validateFederationSample,schema,laligaStructure,diagnostic};
           if(require.main===module)main().catch(e=>{console.error('Auditoría interrumpida: '+diagnostic(e));process.exitCode=1});
           AUDIT_JS
           node --check .agenda-auditoria.cjs
@@ -227,7 +319,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: auditoria-estadisticas
-          path: data/auditoria-estadisticas.json
+          name: validacion-estadisticas
+          path: data/validacion-estadisticas.json
           retention-days: 7
           if-no-files-found: warn
