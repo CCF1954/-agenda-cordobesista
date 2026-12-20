@@ -1,0 +1,234 @@
+name: Auditar histórico Agenda Cordobesista
+
+'on':
+  workflow_dispatch:
+    inputs:
+      equipo:
+        description: "Equipo que se quiere auditar (todos o un equipo concreto)"
+        type: choice
+        default: todos
+        options:
+          - todos
+          - cordoba-cf
+          - cordoba-b
+          - cordoba-femenino
+          - senior-b-femenino
+          - juvenil-a
+          - juvenil-b
+          - cadete-a
+          - cadete-b
+          - cadete-femenino
+          - infantil-a
+          - infantil-b
+          - infantil-femenino
+          - alevin-a
+          - alevin-b
+          - alevin-femenino
+          - benjamin-a
+          - benjamin-b
+          - benjamin-femenino
+          - prebenjamin-a
+          - prebenjamin-b
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agenda-auditoria-historica
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - name: Obtener proyecto sin credenciales de escritura
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Auditar histórico sin publicar
+        env:
+          AGENDA_HISTORICO_EQUIPO: ${{ inputs.equipo }}
+        shell: bash
+        run: |
+          cat > .agenda-auditoria-historica.cjs <<'AGENDA_HISTORICO_SCRIPT'
+          'use strict';
+          // Auditoría de cobertura; NO escribe snapshot.json, NO publica datos, NO guarda nombres de jugadores.
+          const fs=require('node:fs/promises');
+          const {teams,SEASON}=require('./providers');
+          const BASE='https://www.lapreferente.com';
+          const INDEX=BASE+'/E2228C26721-1/cordoba-cf-cadete/partidos-recientes.html';
+          const config={
+           'cordoba-cf':['Senior "A"','Segunda División','Córdoba C.F.'],
+           'cordoba-b':['Senior "B"','Tercera Federación Grupo 10','Córdoba C.F. B'],
+           'cordoba-femenino':['Femenino "A"','Segunda Federación - Grupo 3','Córdoba C.F.'],
+           'senior-b-femenino':['Femenino "B"','Tercera Federación Grupo 10','Córdoba C.F. B'],
+           'juvenil-a':['Juvenil "A"','División de Honor Grupo 4','Córdoba C.F.'],
+           'juvenil-b':['Juvenil "B"','Liga Nacional Grupo 14','Córdoba C.F. B'],
+           'cadete-a':['Cadete "A"','División de Honor Andaluza','Córdoba C.F.'],
+           'cadete-b':['Cadete "B"','Primera Andaluza Grupo 1','Córdoba C.F. B'],
+           'cadete-femenino':['Fem. Cadete "A"','Primera División Andaluza','Córdoba C.F.'],
+           'infantil-a':['Infantil "A"','División de Honor Andaluza','Córdoba C.F.'],
+           'infantil-b':['Infantil "B"','Segunda Andaluza Córdoba','Córdoba C.F. B'],
+           'infantil-femenino':['Fem. Cadete "B"','Segunda Andaluza Córdoba','Córdoba C.F. B'],
+           'alevin-a':['Alevín "A"','Primera División Andaluza Gr.1','Córdoba C.F.'],
+           'alevin-b':['Alevín "B"','Segunda Andaluza Córdoba','Córdoba C.F. B'],
+           'alevin-femenino':['Alevín "C"','Cuarta Andaluza Córdoba Gr.6','Córdoba C.F. C'],
+           'benjamin-a':['Benjamín "A"','Segunda Andaluza Córdoba','Córdoba C.F.'],
+           'benjamin-b':['Benjamín "B"','Tercera Andaluza Córdoba Gr.1','Córdoba C.F. B'],
+           'benjamin-femenino':['Benjamín "C"','Cuarta Andaluza Córdoba Gr.5','Córdoba C.F. C'],
+           'prebenjamin-a':['Prebenjamín "A"','Prebenjamín Córdoba Gr.2','Córdoba C.F.'],
+           'prebenjamin-b':['Prebenjamín "B"','Prebenjamín Córdoba Gr.5','Córdoba C.F. B']
+          };
+          const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+          const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
+          const score=x=>{const m=clean(x).match(/^(\d{1,3})\s*[-–]\s*(\d{1,3})$/);return m?m[1]+' - '+m[2]:null};
+          const dateFrom=x=>{const m=String(x??'').match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):null};
+          const final=m=>m.status==='Resultado publicado'&&!!score(m.score)&&m.ownHome!==m.ownAway&&/^\d{4}-\d{2}-\d{2}$/.test(m.date);
+          const officialSource=(source,t)=>{try{const u=new URL(source);return u.protocol==='https:'&&u.hostname.replace(/^www\./,'')===({LALIGA:'laliga.com',RFEF:'marcadores.rfef.es',RFAF:'rfaf.es'}[t.provider])}catch{return false}};
+          const officialCoverage=(m,t)=>({goals:!!m.goalDetails?.verifiedAt&&officialSource(m.goalDetails.source,t),lineup:!!m.statsDetails?.lineup&&officialSource(m.statsDetails.source,t),played:!!m.statsDetails?.participation&&officialSource(m.statsDetails.source,t),cards:!!m.statsDetails?.cards&&officialSource(m.statsDetails.source,t),minutes:!!m.statsDetails?.minutes&&officialSource(m.statsDetails.source,t)});
+          const minutes=t=>['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino','juvenil-a','juvenil-b'].includes(t.id);
+          const expected=t=>/^(alevin|benjamin|prebenjamin)-/.test(t.id)?7:11;
+          function historic(ms){const done=ms.filter(final).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.round)-Number(a.round));return {latest:done[0]||null,old:done.filter(m=>m.date<done[0].date).sort((a,b)=>Number(a.round)-Number(b.round))}};
+          function allowedURL(v,kind){try{const u=new URL(v,BASE+'/');if(u.origin!==BASE||u.username||u.password||u.search||u.hash)return null;const p=decodeURIComponent(u.pathname);if(kind==='match'&&!new RegExp('^/P\\d+(?:C\\d+-\\d+)?/'+SEASON+'/[^/]+$').test(p))return null;if(kind==='calendar'&&!/^\/C\d+-\d+\/[^/]+\/calendario\.html$/.test(p))return null;return u.href}catch{return null}}
+          const canonical=s=>norm(String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\bS\.?\s*A\.?\s*D\.?\b/gi,'').replace(/\b(?:C\.?\s*F\.?|F\.?\s*C\.?|C\.?\s*D\.?|U\.?\s*D\.?|A\.?\s*D\.?|C\.?\s*D\.?\s*C\.?|R\.?\s*C\.?\s*R\.?)\b/gi,''));
+          const aliases=[
+           ['Real Betis Balompie','Real Betis'],['R.C.R. Huelva','Recreativo Huelva'],['R.C.R. Huelva','R.C. Recreativo'],
+           ['C.F. Alhendin Balompie','Alhendín Balompié'],['C.D.C. Nuevo Molino','C.D.C. Nuevo Molino'],
+           ['EM Féminas Soliss Fuensalida','E.M.F. Fuensalida'],['Guiniguada Apolinario CD','CD Guiniguada'],
+           ['CDB FF Olympia Las Rozas','Olympia Las Rozas'],['Cacereño Femenino Atlético','Cacereño Femenino'],
+           ['CD Sporting Club','Sporting de Huelva'],['Sección Deportiva Fundación Real Betis Balompié','Fundación Real Betis'],
+           ['CD Femarguin Spar Gran Canaria','C.D. Femarguín'],['CD Getafe Femenino','Getafe Femenino'],
+           ['C.D. ATLETICO ESPELEÑO','Espeleño Atlético'],['ATLETICO BAENENSE C.F.','Baenense Atlético CF'],
+           ['C.D. Y CULTURAL PALOMERA NARANJO','Palomera-Naranjo CD.'],['PELOTEROS SIERRA SUR SEVILLA','Peloteros Sierra Sur'],
+           ['CLUB DE FÚTBOL FEMENINO DE CÓRDOBA','C.F.F. Cordoba'],
+           ['C.D. COLONIA DE FUENTE PALMERA','Colonia Fte. Palmera'],['BUJALANCE FUTBOL BASE A.D.','A.D Bujalance F.B.'],
+           ['S.D. SPORT CORDOBA LA SALLE','La Salle Córdoba'],['CLUB ATLETICO SAN LORENZO "A"','San Lorenzo Atco.'],
+           ['C.D. FUTBOL BASE POZOBLANCO','Pozoblanco F.B.'],['C.D. FUTBOL BASE POZOBLANCO "A"','Pozoblanco F.B.'],
+           ['CD FUTBOL BASE EGABRENSE','Egabrense'],['XEREZ DEPORTIVO F.C.','Xerez D.F.C.'],
+           ['C.D. SAM-CAM DOS HERMANAS','Sam-Cam Dos Hermanas']
+          ];
+          function equalTeam(a,b){if(!a||!b)return false;if(norm(a)===norm(b)||canonical(a)===canonical(b))return true;return aliases.some(([x,y])=>(norm(x)===norm(a)||canonical(x)===canonical(a))&&(norm(y)===norm(b)||canonical(y)===canonical(b)))}
+          function compatible(x,m,t){const own=config[t.id][2],h=norm(x.home)===norm(own),a=norm(x.away)===norm(own);return h!==a&&h===m.ownHome&&a===m.ownAway&&Number(x.round)===Number(m.round)&&x.date===m.date&&score(x.score)===score(m.score)&&equalTeam(h?m.away:m.home,h?x.away:x.home)}
+          function readIndex(){const text=e=>(e?.innerText||'').replace(/\s+/g,' ').trim();return [...document.querySelectorAll('tr')].filter(r=>r.cells.length===8&&r.querySelector('a.fila-link')).map(r=>{const c=[...r.cells],p=[...c[7].querySelectorAll('p')];return {category:text(p[0]),competition:text(p[1]),home:text(c[3]),away:text(c[5]),score:text(c[4]),round:Number(text(c[0]).match(/JORNADA\s+(\d+)/i)?.[1]),date:text(c[0]),url:c[0].querySelector('a')?.href}})}
+          function readSeed(){return {calendars:[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>/\/C\d+-\d+\/[^/]+\/calendario\.html$/.test(h)))],season:[...document.querySelectorAll('select')].map(s=>s.selectedOptions[0]?.textContent.trim())}}
+          function readCalendar({competition,own,season}){const text=e=>(e?.innerText||'').replace(/\s+/g,' ').trim();const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');const map=new Map();let conflicts=0;
+           for(const table of document.querySelectorAll('table[id^="panelResultados"]')){const id=table.id.match(/^panelResultados(\d+)-(\d+)$/);if(!id||id[1]!==competition||!new RegExp('JORNADA\\s+'+id[2]+'\\s*-','i').test(text(table.rows[0])))continue;for(const r of table.rows){const c=[...r.cells];if(c.length!==3)continue;
+           const home=text(c[0]),away=text(c[2]),h=norm(home)===norm(own),a=norm(away)===norm(own);if(h===a)continue;const raw=r.getAttribute('onclick')||'';const href=raw.match(/^\s*window\.location\s*=\s*(['"])([^'"]+)\1\s*;?\s*$/)?.[2];
+           const entry={round:Number(id[2]),home,away,score:text(c[1]),title:r.title,url:href?new URL(href,document.baseURI).href:null,available:/Ficha Disponible/i.test(r.title)};
+           const key=id[2];if(map.has(key)&&JSON.stringify(map.get(key))!==JSON.stringify(entry))conflicts++;else map.set(key,entry);
+           }}return {season:[...document.querySelectorAll('select')].some(s=>s.selectedOptions[0]?.textContent.trim()==='Temp. '+season.replace('-','/')),conflicts,matches:[...map.values()]}}
+          function readDetail({own,home,away,expected,score,season}){
+           // En el DOM, los identificadores de los jugadores se emplean de forma transitoria; solo salen contadores.
+           const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+           const text=e=>(e?.innerText||'').replace(/\s+/g,' ').trim();
+           const items=[...document.querySelectorAll('li')].filter(x=>x.querySelector(':scope > span'));
+           const label=e=>text(e.querySelector(':scope > span')).replace(/:$/,'');
+           const ownLine=items.filter(e=>norm(label(e))===norm(own));
+           const other=norm(home)===norm(own)?away:home;
+           const rivalLine=items.filter(e=>norm(label(e))===norm(other));
+           const dateItems=items.filter(e=>norm(label(e))==='fecha');
+           const dateText=dateItems.length===1?text(dateItems[0]):'';
+           const [homeGoals,awayGoals]=score.split(' - ');
+           const headerVariants=[norm(home)+norm(score)+norm(away),norm(home)+homeGoals+norm(away)+awayGoals];
+           const exactHeader=[...document.querySelectorAll('h1,h2,h3,h4,div,td,span,tr')].some(e=>e.children.length<=6&&headerVariants.includes(norm(text(e))));
+           const seasonOK=[...document.querySelectorAll('select')].some(s=>text(s.selectedOptions[0])==='Temp. '+season.replace('-','/'));
+           const idOf=a=>a?.getAttribute('href')?.match(/^\/?J(\d+)(?:C\d+)?\//i)?.[1]||null;
+           const ownHeader=[...document.querySelectorAll('th')].filter(e=>norm(text(e))==='titulares'+norm(own));
+           let starters=[],bench=[],subSection=false;
+           if(ownHeader.length===1){
+           let section='starter';
+           for(let row=ownHeader[0].closest('tr').nextElementSibling;row;row=row.nextElementSibling){
+           const th=row.querySelector('th');if(th){const h=norm(text(th));if(h==='suplentes'){section='bench';subSection=true;continue}break}
+           const links=[...row.querySelectorAll('td[id="tdJugadorAlineado"] a[href]')].map(idOf).filter(Boolean);
+           if(links.length===1)(section==='starter'?starters:bench).push(links[0]);
+           }
+           }
+           const unique=new Set([...starters,...bench]);const roster=starters.length===expected&&unique.size===starters.length+bench.length;
+           const summary=ownLine.length===1?ownLine[0]:null;
+           let played=false;
+           if(roster&&summary){const ids=[...summary.querySelectorAll('a[href]')].map(idOf).filter(Boolean);
+           const playedText=/También jugaron|También jugó/i.test(text(summary));
+           // Se puede probar la participación de todos solo cuando el listado es explícito y coincide con la plantilla de partido.
+           played=ids.length===unique.size&&new Set(ids).size===ids.length&&ids.every(id=>unique.has(id))&&(bench.length===0||playedText)
+           }
+           const goalLines=items.filter(e=>norm(label(e))==='golesdel'+norm(home)||norm(label(e))==='golesdel'+norm(away));
+           const [hg,ag]=score.split(' - ').map(Number);
+           const goalCount=e=>[...text(e).matchAll(/(?:^|\s|;)\d{1,3}\s*-\s*\d{1,3}\s*,/g)].length;
+           const countBy=n=>goalLines.filter(e=>norm(label(e))==='golesdel'+norm(n)).reduce((acc,e)=>acc+goalCount(e),0);
+           const goals=hg+ag>0&&countBy(home)===hg&&countBy(away)===ag;
+           const cardLines=items.filter(e=>norm(label(e))==='tarjetas');
+           const cardPanel=[...document.querySelectorAll('div,th,td,span')].some(e=>e.children.length<=2&&norm(text(e))==='amonestacionesdelpartido');
+           // Solo cobertura potencial: un apartado de tarjetas no prueba que cada tarjeta esté bien atribuida.
+           const cards=cardLines.length===1&&cardPanel;
+           // No inferimos minutos de titulares ni de suplentes: requieren cambios explícitos e información de expulsiones.
+           const substitutionText=[...document.querySelectorAll('th,h2,h3,div')].some(e=>e.children.length<=2&&/^(cambios|sustituciones)( del partido)?$/i.test(text(e)));
+           return {dateText,seasonOK,exactHeader,sideIdentified:ownLine.length===1&&rivalLine.length===1,roster,played,goals,cards,substitutionText,starters:starters.length,bench:bench.length,subSection};
+          }
+          function parseSpanishDate(s){const names=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];const m=String(s).match(/\b(\d{1,2})\s+de\s+(\p{L}+)\s+de\s+(\d{4})\b/iu);const i=m?names.indexOf(m[2].toLowerCase()):-1;return i>=0?m[3]+'-'+String(i+1).padStart(2,'0')+'-'+m[1].padStart(2,'0'):null}
+          async function main(){
+           const s=JSON.parse(await fs.readFile('data/snapshot.json','utf8'));if(s.season!==SEASON||s.teams.length!==teams.length||new Set(s.teams.map(x=>x.team.id)).size!==teams.length)throw Error('Instantánea incorrecta');
+           const {chromium}=require('playwright');const browser=await chromium.launch({headless:true});const context=await browser.newContext({locale:'es-ES',timezoneId:'Europe/Madrid'});let failed=0,stopped=false,queries=0;
+           const deadline=Date.now()+18*60000;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+           async function pageRead(url,reader,arg){if(stopped||Date.now()>deadline)throw Error('PRESUPUESTO_AGOTADO');let page;
+           try{queries++;page=await context.newPage();const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:18000});
+           if(!response?.ok()||new URL(page.url()).origin!==BASE)throw Error('HTTP '+(response?.status()||0));
+           const requested=new URL(url),landed=new URL(page.url());if(requested.pathname.startsWith('/P')){const key=p=>p.match(/^\/P(\d+)(?:C\d+-\d+)?\//)?.[1];if(key(requested.pathname)!==key(landed.pathname)||!landed.pathname.includes('/'+SEASON+'/'))throw Error('REDIRECCION')}else if(landed.pathname!==requested.pathname)throw Error('REDIRECCION');
+           const out=await page.evaluate(reader,arg);failed=0;return out;
+           }catch(e){if(++failed>=3||/HTTP (?:403|429)/.test(e.message))stopped=true;throw Error(stopped?'FUENTE_APLAZADA':'CONSULTA_NO_DISPONIBLE')}finally{if(page)await page.close().catch(()=>{});await sleep(600)}}
+           const details=[];let index=[];const selected=process.env.AGENDA_HISTORICO_EQUIPO||'todos';if(selected!=='todos'&&!teams.some(t=>t.id===selected))throw Error('Equipo desconocido');
+           try{
+           index=await pageRead(INDEX,readIndex);
+           for(const t of teams){if(selected!=='todos'&&t.id!==selected)continue;const cfg=config[t.id],x=s.teams.find(y=>y.team.id===t.id);const matches=x?.fixtures?.value||[];const {latest,old}=historic(matches);const a={equipo:t.name,latest:latest?.round??null,fechaUltimo:latest?.date??null,historicos:old.length,oficialesCompletos:0,calendario:false,fichasEnlazadas:0,coinciden:0,alineaciones:0,participacion:0,goles:0,tarjetas:0,cambiosDetectados:0,minutosAplican:minutes(t),pendientes:[],motivo:null};
+           details.push(a);const pending=old.filter(m=>{const c=officialCoverage(m,t);const complete=c.goals&&c.lineup&&c.played&&c.cards&&(!minutes(t)||c.minutes);if(complete)a.oficialesCompletos++;return !complete});
+           if(!pending.length){a.motivo='SIN_HUECOS';continue}if(!cfg){a.motivo='SIN_MAPEO';continue}if(stopped||Date.now()>deadline){a.motivo='FUENTE_APLAZADA';continue}
+           const [cat,comp,own]=cfg;
+           const seeds=index.filter(z=>norm(z.category)===norm(cat)&&norm(z.competition)===norm(comp)&&((norm(z.home)===norm(own))!==(norm(z.away)===norm(own)))&&allowedURL(z.url,'match')).sort((p,q)=>p.round-q.round);
+           // Buscar una referencia del equipo/competición en el listado real del club; sin inventar URLs.
+           // Se preferirá una ficha que coincide con el calendario oficial, incluso si es solo para localizar el calendario.
+           const seed=seeds.find(z=>matches.some(m=>Number(m.round)===Number(z.round)&&m.date===dateFrom(z.date)&&m.ownHome===(norm(z.home)===norm(own))&&(!m.score||score(m.score)===score(z.score))&&equalTeam(m.ownHome?m.away:m.home,m.ownHome?z.away:z.home)))||null;
+           if(!seed){a.motivo='SIN_REFERENCIA_INEQUIVOCA';continue}
+           try{
+           const seedRead=await pageRead(allowedURL(seed.url,'match'),readSeed);
+           const calendars=seedRead.calendars.map(h=>allowedURL(h,'calendar')).filter(Boolean);if(calendars.length!==1||!seedRead.season.includes('Temp. '+SEASON.replace('-','/'))){a.motivo='COMPETICION_NO_CONFIRMADA';continue}
+           const cId=new URL(calendars[0]).pathname.match(/^\/C(\d+)-/)?.[1];const c=await pageRead(calendars[0],readCalendar,{competition:cId,own,season:SEASON});
+           if(!c.season||c.conflicts){a.motivo='CALENDARIO_NO_INEQUIVOCO';continue}a.calendario=true;
+           for(const m of pending){const z=c.matches.find(v=>v.round===m.round);if(!z||!z.available||!allowedURL(z.url,'match')){a.pendientes.push({jornada:m.round,motivo:'SIN_FICHA_ENLAZADA'});continue}
+           a.fichasEnlazadas++;if(!compatible({...z,date:dateFrom(z.title)},m,t)){a.pendientes.push({jornada:m.round,motivo:'IDENTIDAD_FECHA_O_MARCADOR'});continue}a.coinciden++;
+           if(stopped||Date.now()>deadline){a.pendientes.push({jornada:m.round,motivo:'FUENTE_APLAZADA'});continue}
+           try{
+           const d=await pageRead(allowedURL(z.url,'match'),readDetail,{own,home:z.home,away:z.away,expected:expected(t),score:score(m.score),season:SEASON});
+           if(!d.seasonOK||parseSpanishDate(d.dateText)!==m.date||!d.exactHeader||!d.sideIdentified){a.pendientes.push({jornada:m.round,motivo:'FICHA_SIN_IDENTIDAD_COMPLETA'});continue}
+           if(d.roster)a.alineaciones++;if(d.played)a.participacion++;if(d.goals)a.goles++;if(d.cards)a.tarjetas++;if(minutes(t)&&d.substitutionText)a.cambiosDetectados++;
+           if(!d.roster||!d.goals||!d.cards||!d.played)a.pendientes.push({jornada:m.round,motivo:'COBERTURA_PARCIAL'});
+           }catch{a.pendientes.push({jornada:m.round,motivo:'CONSULTA_NO_DISPONIBLE'})}
+           }
+           }catch(e){a.motivo=e.message==='FUENTE_APLAZADA'?'FUENTE_APLAZADA':'CALENDARIO_NO_DISPONIBLE'}
+           console.log(t.name+': '+a.coinciden+'/'+pending.length+' fichas históricas coincidentes; '+a.alineaciones+' alineaciones detectadas.');
+           }
+           }finally{await context.close().catch(()=>{});await browser.close().catch(()=>{})}
+           const report={season:SEASON,modo:'auditoria-sin-publicacion',consultas:queries,fuenteAplazada:stopped,equipos:details};
+           await fs.writeFile('data/auditoria-historico.json',JSON.stringify(report,null,2));
+           const md=['## Auditoría histórica · Agenda Cordobesista','','No se publica ni se modifica el JSON oficial. El último partido jugado de cada equipo queda excluido.','Las columnas indican cobertura potencial de los campos, **no** estadísticas individuales validadas ni minutos calculados.','', '| Equipo | Históricos | Completos oficiales | Fichas coincidentes | Titulares | Participación | Goles | Tarjetas | Cambios con posible registro |','|---|---:|---:|---:|---:|---:|---:|---:|---:|',...details.map(a=>'| '+a.equipo+' | '+a.historicos+' | '+a.oficialesCompletos+' | '+a.coinciden+' | '+a.alineaciones+' | '+a.participacion+' | '+a.goles+' | '+a.tarjetas+' | '+(a.minutosAplican?a.cambiosDetectados:'—')+' |'),'','### Diagnóstico',...details.filter(a=>a.motivo).map(a=>'- '+a.equipo+': '+a.motivo),'','Consultas realizadas: '+queries+'.'];
+           if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');
+          }
+          if(require.main===module)main().catch(e=>{console.error('Auditoría detenida: '+e.message);process.exitCode=1});
+          module.exports={historic,compatible,allowedURL,parseSpanishDate,equalTeam,readCalendar,readDetail,config};
+          AGENDA_HISTORICO_SCRIPT
+          node --check .agenda-auditoria-historica.cjs
+          node .agenda-auditoria-historica.cjs
+      - name: Guardar diagnóstico sin datos personales
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-historico
+          path: data/auditoria-historico.json
+          retention-days: 7
+          if-no-files-found: error
