@@ -4438,7 +4438,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-20T10:27:38.738Z",
+        "updatedAt": "2026-12-20T10:44:54.987Z",
         "error": null
       },
       "table": {
@@ -4708,7 +4708,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T10:27:38.741Z",
+        "updatedAt": "2026-12-20T10:44:54.990Z",
         "error": null
       }
     },
@@ -4845,16 +4845,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j8",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:25.872Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:25.872Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639745&cod_acta=2639745",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639745&cod_acta=2639745",
-              "events": [],
-              "verifiedAt": "2026-12-20T10:28:29.978Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639745&cod_acta=2639745",
@@ -5017,7 +5008,16 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:25.872Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639745&cod_acta=2639745",
+              "events": [],
+              "verifiedAt": "2026-12-20T10:28:29.978Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:25.872Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 9,
@@ -5034,6 +5034,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j9",
             "date": "2026-11-01",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639753&cod_acta=2639753",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639753&cod_acta=2639753",
@@ -5199,7 +5200,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:48:13.207Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639753&cod_acta=2639753",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639753&cod_acta=2639753",
               "events": [
@@ -5235,6 +5235,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j10",
             "date": "2026-11-07",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639762&cod_acta=2639762",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639762&cod_acta=2639762",
@@ -5408,7 +5409,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:54.682Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639762&cod_acta=2639762",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639762&cod_acta=2639762",
               "events": [
@@ -5697,6 +5697,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554",
             "id": "cordoba-b-j17",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
@@ -5870,7 +5871,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:46.306Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639828&cod_acta=2639828",
               "events": [
@@ -6165,7 +6165,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:39.445Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCompeticiones_Grupo, sesión no solicitada)"
       },
       "table": {
         "value": [
@@ -6387,7 +6387,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:39.447Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
       }
     },
     {
@@ -6427,6 +6427,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j1",
             "date": "2026-09-06",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699878&cod_acta=70699878",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699878&cod_acta=70699878",
@@ -6584,7 +6585,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:02:50.316Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699878&cod_acta=70699878",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699878&cod_acta=70699878",
               "events": [
@@ -6615,6 +6615,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j2",
             "date": "2026-09-13",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699887&cod_acta=70699887",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699887&cod_acta=70699887",
@@ -6772,7 +6773,6 @@
             },
             "statsAttemptAt": "2026-12-20T08:55:52.481Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699887&cod_acta=70699887",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699887&cod_acta=70699887",
               "events": [
@@ -6825,6 +6825,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j3",
             "date": "2026-09-20",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699892&cod_acta=70699892",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699892&cod_acta=70699892",
@@ -6982,7 +6983,6 @@
             },
             "statsAttemptAt": "2026-12-20T08:55:23.180Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699892&cod_acta=70699892",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699892&cod_acta=70699892",
               "events": [
@@ -7023,6 +7023,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j4",
             "date": "2026-09-27",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699902&cod_acta=70699902",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699902&cod_acta=70699902",
@@ -7180,7 +7181,6 @@
             },
             "statsAttemptAt": "2026-12-20T08:55:12.757Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699902&cod_acta=70699902",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699902&cod_acta=70699902",
               "events": [
@@ -7227,6 +7227,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j5",
             "date": "2026-10-04",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
@@ -7384,7 +7385,6 @@
             },
             "statsAttemptAt": "2026-12-20T07:39:07.200Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
               "events": [
@@ -7419,6 +7419,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j6",
             "date": "2026-10-10",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
@@ -7576,7 +7577,6 @@
             },
             "statsAttemptAt": "2026-12-20T07:38:58.166Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
               "events": [
@@ -7618,6 +7618,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j7",
             "date": "2026-10-25",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699919&cod_acta=70699919",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699919&cod_acta=70699919",
@@ -7775,7 +7776,6 @@
             },
             "statsAttemptAt": "2026-12-19T19:37:06.344Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699919&cod_acta=70699919",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699919&cod_acta=70699919",
               "events": [
@@ -7816,6 +7816,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j8",
             "date": "2026-10-31",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699927&cod_acta=70699927",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699927&cod_acta=70699927",
@@ -7973,7 +7974,6 @@
             },
             "statsAttemptAt": "2026-12-19T19:36:58.544Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699927&cod_acta=70699927",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699927&cod_acta=70699927",
               "events": [
@@ -8028,6 +8028,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j9",
             "date": "2026-11-15",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699934&cod_acta=70699934",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699934&cod_acta=70699934",
@@ -8185,7 +8186,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:59:11.847Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699934&cod_acta=70699934",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699934&cod_acta=70699934",
               "events": [
@@ -8220,6 +8220,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j10",
             "date": "2026-11-22",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699941&cod_acta=70699941",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699941&cod_acta=70699941",
@@ -8377,7 +8378,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:38:39.699Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699941&cod_acta=70699941",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699941&cod_acta=70699941",
               "events": [
@@ -8425,6 +8425,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j11",
             "date": "2026-12-06",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699947&cod_acta=70699947",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699947&cod_acta=70699947",
@@ -8582,7 +8583,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:19:02.138Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699947&cod_acta=70699947",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699947&cod_acta=70699947",
               "events": [
@@ -8624,6 +8624,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j12",
             "date": "2026-12-13",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699956&cod_acta=70699956",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699956&cod_acta=70699956",
@@ -8781,7 +8782,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:38.608Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699956&cod_acta=70699956",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699956&cod_acta=70699956",
               "events": [
@@ -9039,7 +9039,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:53.380Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCalendario_Vis, sesión no solicitada)"
       },
       "table": {
         "value": [
@@ -9213,7 +9213,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:53.383Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
       }
     },
     {
@@ -9349,35 +9349,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884112&codgrupo=48621916",
             "id": "senior-b-femenino-j7",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:30.717Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:30.717Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648900&cod_acta=2648900",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648900&cod_acta=2648900",
-              "events": [
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "1",
-                  "name": "BARBERO MENA, YELENA"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "33",
-                  "name": "BLANCO ROJANO, NATALIA"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "50",
-                  "name": "RUBEN MUÑOZ, MELISSA"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:34.934Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648900&cod_acta=2648900",
@@ -9524,7 +9496,35 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:30.717Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648900&cod_acta=2648900",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "1",
+                  "name": "BARBERO MENA, YELENA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "33",
+                  "name": "BLANCO ROJANO, NATALIA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "50",
+                  "name": "RUBEN MUÑOZ, MELISSA"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:34.934Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:30.717Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -9541,6 +9541,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884112&codgrupo=48621916",
             "id": "senior-b-femenino-j8",
             "date": "2026-11-01",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648908&cod_acta=2648908",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648908&cod_acta=2648908",
@@ -9690,7 +9691,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:48:18.500Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648908&cod_acta=2648908",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648908&cod_acta=2648908",
               "events": [
@@ -9742,9 +9742,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884112&codgrupo=48621916",
             "id": "senior-b-femenino-j9",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648915&cod_acta=2648915",
             "statsAttemptAt": "2026-12-20T09:19:05.669Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2648915&cod_acta=2648915",
             "goalAttemptAt": "2026-12-20T09:19:05.669Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -10109,7 +10109,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:41.784Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCompeticiones_Grupo, sesión no solicitada)"
       },
       "table": {
         "value": [
@@ -10283,7 +10283,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:41.785Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
       }
     },
     {
@@ -10323,6 +10323,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j1",
             "date": "2026-09-06",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693214&cod_acta=70693214",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693214&cod_acta=70693214",
@@ -10480,7 +10481,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:00.291Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693214&cod_acta=70693214",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693214&cod_acta=70693214",
               "events": [
@@ -10519,6 +10519,7 @@
             "scoreVerifiedAt": "2026-12-20T09:58:18.983Z",
             "id": "juvenil-a-j2",
             "date": "2026-09-12",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693224&cod_acta=70693224",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693224&cod_acta=70693224",
@@ -10668,7 +10669,6 @@
             },
             "statsAttemptAt": "2026-12-20T08:56:01.296Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693224&cod_acta=70693224",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693224&cod_acta=70693224",
               "events": [
@@ -10709,6 +10709,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j3",
             "date": "2026-09-16",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693233&cod_acta=70693233",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693233&cod_acta=70693233",
@@ -10866,7 +10867,6 @@
             },
             "statsAttemptAt": "2026-12-20T08:55:43.617Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693233&cod_acta=70693233",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693233&cod_acta=70693233",
               "events": [
@@ -10902,6 +10902,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j4",
             "date": "2026-09-20",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693243&cod_acta=70693243",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693243&cod_acta=70693243",
@@ -11059,7 +11060,6 @@
             },
             "statsAttemptAt": "2026-12-20T08:55:34.473Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693243&cod_acta=70693243",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693243&cod_acta=70693243",
               "events": [
@@ -11095,6 +11095,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j6",
             "date": "2026-10-11",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
@@ -11252,7 +11253,6 @@
             },
             "statsAttemptAt": "2026-12-20T07:38:48.977Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
               "events": [
@@ -11301,6 +11301,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j7",
             "date": "2026-10-17",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
@@ -11458,7 +11459,6 @@
             },
             "statsAttemptAt": "2026-12-20T07:38:40.933Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
               "events": [
@@ -11488,6 +11488,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j8",
             "date": "2026-10-24",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693281&cod_acta=70693281",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693281&cod_acta=70693281",
@@ -11645,7 +11646,6 @@
             },
             "statsAttemptAt": "2026-12-19T19:37:14.869Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693281&cod_acta=70693281",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693281&cod_acta=70693281",
               "events": [
@@ -11680,6 +11680,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j10",
             "date": "2026-11-01",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693299&cod_acta=70693299",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693299&cod_acta=70693299",
@@ -11837,7 +11838,6 @@
             },
             "statsAttemptAt": "2026-12-19T19:36:47.965Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693299&cod_acta=70693299",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693299&cod_acta=70693299",
               "events": [
@@ -11879,6 +11879,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j11",
             "date": "2026-11-08",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693307&cod_acta=70693307",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693307&cod_acta=70693307",
@@ -12036,7 +12037,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:59:35.131Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693307&cod_acta=70693307",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693307&cod_acta=70693307",
               "events": [
@@ -12076,6 +12076,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j5",
             "date": "2026-11-14",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705266&cod_acta=70705266",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705266&cod_acta=70705266",
@@ -12233,7 +12234,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:59:23.999Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705266&cod_acta=70705266",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705266&cod_acta=70705266",
               "events": [
@@ -12302,6 +12302,7 @@
             "scoreVerifiedAt": "2026-12-20T09:58:18.983Z",
             "id": "juvenil-a-j9",
             "date": "2026-11-18",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705583&cod_acta=70705583",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705583&cod_acta=70705583",
@@ -12459,7 +12460,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:58:55.293Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705583&cod_acta=70705583",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705583&cod_acta=70705583",
               "events": [
@@ -12518,6 +12518,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j12",
             "date": "2026-11-22",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693316&cod_acta=70693316",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693316&cod_acta=70693316",
@@ -12675,7 +12676,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:38:48.309Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693316&cod_acta=70693316",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693316&cod_acta=70693316",
               "events": [
@@ -12718,6 +12718,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j13",
             "date": "2026-11-29",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693324&cod_acta=70693324",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693324&cod_acta=70693324",
@@ -12875,7 +12876,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:38:30.343Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693324&cod_acta=70693324",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693324&cod_acta=70693324",
               "events": [
@@ -12929,6 +12929,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j14",
             "date": "2026-12-06",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693333&cod_acta=70693333",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693333&cod_acta=70693333",
@@ -13086,7 +13087,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:38:21.834Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693333&cod_acta=70693333",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693333&cod_acta=70693333",
               "events": [
@@ -13157,6 +13157,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j15",
             "date": "2026-12-12",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693341&cod_acta=70693341",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693341&cod_acta=70693341",
@@ -13314,7 +13315,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:51.911Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693341&cod_acta=70693341",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693341&cod_acta=70693341",
               "events": [
@@ -13361,6 +13361,7 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j16",
             "date": "2026-12-16",
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
@@ -13518,7 +13519,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:11.477Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693350&cod_acta=70693350",
               "events": [
@@ -13834,7 +13834,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:56.403Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisCalendario_Vis, sesión no solicitada)"
       },
       "table": {
         "value": [
@@ -14056,7 +14056,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:56.405Z",
-        "error": null
+        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
       }
     },
     {
@@ -14192,32 +14192,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449",
             "id": "juvenil-b-j7",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:35.678Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:35.678Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649509&cod_acta=2649509",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649509&cod_acta=2649509",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "48"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "55"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "88"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:39.308Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649509&cod_acta=2649509",
@@ -14372,7 +14347,32 @@
                   "red": 1
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:35.678Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649509&cod_acta=2649509",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "48"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "55"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "88"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:39.308Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:35.678Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -14389,6 +14389,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449",
             "id": "juvenil-b-j8",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649518&cod_acta=2649518",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649518&cod_acta=2649518",
@@ -14538,7 +14539,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:58:51.858Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649518&cod_acta=2649518",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649518&cod_acta=2649518",
               "events": [
@@ -14574,6 +14574,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449",
             "id": "juvenil-b-j9",
             "date": "2026-11-07",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649526&cod_acta=2649526",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649526&cod_acta=2649526",
@@ -14731,7 +14732,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:47:38.997Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649526&cod_acta=2649526",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649526&cod_acta=2649526",
               "events": [
@@ -14992,6 +14992,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400118&codgrupo=48908449",
             "id": "juvenil-b-j14",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649569&cod_acta=2649569",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649569&cod_acta=2649569",
@@ -15149,7 +15150,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:06.243Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649569&cod_acta=2649569",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2649569&cod_acta=2649569",
               "events": [
@@ -15422,7 +15422,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:55.395Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -15620,7 +15620,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:55.396Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -15756,29 +15756,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j7",
             "date": "2026-10-24",
-            "goalAttemptAt": "2026-12-20T10:29:04.143Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:29:04.143Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650230&cod_acta=2650230",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650230&cod_acta=2650230",
-              "events": [
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "69",
-                  "name": "MORANTE, LORENZO"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "89",
-                  "name": "RUIZ SARRASIN, ANDRES"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:29:07.801Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650230&cod_acta=2650230",
@@ -15933,7 +15911,29 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:29:04.143Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650230&cod_acta=2650230",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "69",
+                  "name": "MORANTE, LORENZO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "89",
+                  "name": "RUIZ SARRASIN, ANDRES"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:29:07.801Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:29:04.143Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -15950,6 +15950,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j8",
             "date": "2026-10-30",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650239&cod_acta=2650239",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650239&cod_acta=2650239",
@@ -16107,7 +16108,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:59:30.922Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650239&cod_acta=2650239",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650239&cod_acta=2650239",
               "events": [
@@ -16172,6 +16172,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j9",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650247&cod_acta=2650247",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650247&cod_acta=2650247",
@@ -16329,7 +16330,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:12.542Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650247&cod_acta=2650247",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650247&cod_acta=2650247",
               "events": [
@@ -16370,6 +16370,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j10",
             "date": "2026-11-15",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650256&cod_acta=2650256",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650256&cod_acta=2650256",
@@ -16527,7 +16528,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:59:17.290Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650256&cod_acta=2650256",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650256&cod_acta=2650256",
               "events": [
@@ -16748,6 +16748,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400120&codgrupo=48466084",
             "id": "cadete-a-j15",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
@@ -16897,7 +16898,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:57.321Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650298&cod_acta=2650298",
               "events": [
@@ -17176,7 +17176,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:57.408Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -17374,7 +17374,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:57.409Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -17510,33 +17510,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400119&codgrupo=48466086",
             "id": "cadete-b-j7",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:40.045Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:40.045Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650711&cod_acta=2650711",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650711&cod_acta=2650711",
-              "events": [
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "45"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "53",
-                  "name": "GARCIA RUIZ, MIGUEL"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "89"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:43.500Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650711&cod_acta=2650711",
@@ -17691,7 +17665,33 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:40.045Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650711&cod_acta=2650711",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "45"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "53",
+                  "name": "GARCIA RUIZ, MIGUEL"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "89"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:43.500Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:40.045Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -17708,6 +17708,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400119&codgrupo=48466086",
             "id": "cadete-b-j8",
             "date": "2026-11-01",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650719&cod_acta=2650719",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650719&cod_acta=2650719",
@@ -17865,7 +17866,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:48:23.321Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650719&cod_acta=2650719",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650719&cod_acta=2650719",
               "events": [
@@ -17895,6 +17895,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400119&codgrupo=48466086",
             "id": "cadete-b-j9",
             "date": "2026-11-07",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650726&cod_acta=2650726",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650726&cod_acta=2650726",
@@ -18052,7 +18053,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:47:44.474Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650726&cod_acta=2650726",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650726&cod_acta=2650726",
               "events": [
@@ -18082,6 +18082,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400119&codgrupo=48466086",
             "id": "cadete-b-j10",
             "date": "2026-11-14",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650734&cod_acta=2650734",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650734&cod_acta=2650734",
@@ -18231,7 +18232,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:09.242Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650734&cod_acta=2650734",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2650734&cod_acta=2650734",
               "events": [
@@ -18664,7 +18664,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:58.592Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -18862,7 +18862,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:58.592Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -18982,6 +18982,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884113&codgrupo=48638475",
             "id": "cadete-femenino-j6",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657965&cod_acta=2657965",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657965&cod_acta=2657965",
@@ -19139,7 +19140,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:17.607Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657965&cod_acta=2657965",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657965&cod_acta=2657965",
               "events": [
@@ -19199,6 +19199,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884113&codgrupo=48638475",
             "id": "cadete-femenino-j7",
             "date": "2026-11-14",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657972&cod_acta=2657972",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657972&cod_acta=2657972",
@@ -19356,7 +19357,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:13.946Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657972&cod_acta=2657972",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2657972&cod_acta=2657972",
               "events": [
@@ -19783,7 +19783,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:59.643Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -19957,7 +19957,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:27:59.644Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -20109,58 +20109,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j8",
             "date": "2026-10-30",
-            "goalAttemptAt": "2026-12-20T10:28:20.191Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:20.191Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652399&cod_acta=2652399",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652399&cod_acta=2652399",
-              "events": [
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "20"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "36"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "42"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "49"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "64"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "70"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "74",
-                  "name": "SUESCUM HERNANDEZ, IAGO"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "79"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:25.137Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652399&cod_acta=2652399",
@@ -20315,7 +20264,58 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:20.191Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652399&cod_acta=2652399",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "20"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "36"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "42"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "49"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "64"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "70"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "74",
+                  "name": "SUESCUM HERNANDEZ, IAGO"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "79"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:25.137Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:20.191Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 9,
@@ -20332,6 +20332,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j9",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652407&cod_acta=2652407",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652407&cod_acta=2652407",
@@ -20489,7 +20490,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:22.392Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652407&cod_acta=2652407",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652407&cod_acta=2652407",
               "events": [
@@ -20547,6 +20547,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j10",
             "date": "2026-11-15",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652416&cod_acta=2652416",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652416&cod_acta=2652416",
@@ -20704,7 +20705,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:59:29.661Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652416&cod_acta=2652416",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652416&cod_acta=2652416",
               "events": [
@@ -20879,6 +20879,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400121&codgrupo=48466089",
             "id": "infantil-a-j15",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
@@ -21036,7 +21037,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:38:34.948Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652458&cod_acta=2652458",
               "events": [
@@ -21298,7 +21298,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:01.138Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -21496,7 +21496,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:01.139Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -21650,6 +21650,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j8",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654980&cod_acta=2654980",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654980&cod_acta=2654980",
@@ -21807,7 +21808,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:58:56.230Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654980&cod_acta=2654980",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654980&cod_acta=2654980",
               "events": [
@@ -21862,6 +21862,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j9",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654988&cod_acta=2654988",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654988&cod_acta=2654988",
@@ -22019,7 +22020,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:27.034Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654988&cod_acta=2654988",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654988&cod_acta=2654988",
               "events": [
@@ -22050,6 +22050,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j10",
             "date": "2026-11-14",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654997&cod_acta=2654997",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654997&cod_acta=2654997",
@@ -22207,7 +22208,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:18.831Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654997&cod_acta=2654997",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2654997&cod_acta=2654997",
               "events": [
@@ -22404,6 +22404,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16592190&codgrupo=48466115",
             "id": "infantil-b-j15",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2655039&cod_acta=2655039",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2655039&cod_acta=2655039",
@@ -22561,7 +22562,6 @@
             },
             "statsAttemptAt": "2026-12-19T17:18:34.316Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2655039&cod_acta=2655039",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2655039&cod_acta=2655039",
               "events": [
@@ -22821,7 +22821,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:01.777Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -23007,7 +23007,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:01.779Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -23095,58 +23095,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028220&codgrupo=49074936",
             "id": "infantil-femenino-j4",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:44.231Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:44.231Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748131&cod_acta=2748131",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748131&cod_acta=2748131",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "3",
-                  "name": "VIDOSA PEDRERA, DANIELA"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "44"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "48",
-                  "name": "VIVAS CANO, MARIA"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "50",
-                  "name": "VIDOSA PEDRERA, DANIELA"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "53",
-                  "name": "CASTRO GUISADO, ADRIANA"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "69",
-                  "name": "DIAZ LOPEZ, MARIA DEL MAR"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "78",
-                  "name": "CASTRO GUISADO, ADRIANA"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:48.815Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748131&cod_acta=2748131",
@@ -23301,7 +23250,58 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:44.231Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748131&cod_acta=2748131",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "3",
+                  "name": "VIDOSA PEDRERA, DANIELA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "44"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "48",
+                  "name": "VIVAS CANO, MARIA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "50",
+                  "name": "VIDOSA PEDRERA, DANIELA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "53",
+                  "name": "CASTRO GUISADO, ADRIANA"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "69",
+                  "name": "DIAZ LOPEZ, MARIA DEL MAR"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "78",
+                  "name": "CASTRO GUISADO, ADRIANA"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:48.815Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:44.231Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 5,
@@ -23318,6 +23318,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028220&codgrupo=49074936",
             "id": "infantil-femenino-j5",
             "date": "2026-11-01",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748139&cod_acta=2748139",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748139&cod_acta=2748139",
@@ -23467,7 +23468,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:58:34.859Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748139&cod_acta=2748139",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748139&cod_acta=2748139",
               "events": [
@@ -23504,6 +23504,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028220&codgrupo=49074936",
             "id": "infantil-femenino-j6",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748148&cod_acta=2748148",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748148&cod_acta=2748148",
@@ -23661,7 +23662,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:33.177Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748148&cod_acta=2748148",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748148&cod_acta=2748148",
               "events": [
@@ -23698,6 +23698,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028220&codgrupo=49074936",
             "id": "infantil-femenino-j7",
             "date": "2026-11-15",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748156&cod_acta=2748156",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748156&cod_acta=2748156",
@@ -23855,7 +23856,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:02:55.094Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748156&cod_acta=2748156",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748156&cod_acta=2748156",
               "events": [
@@ -24452,7 +24452,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:03.210Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -24650,7 +24650,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:03.211Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -24786,6 +24786,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915",
             "id": "alevin-a-j7",
             "date": "2026-11-01",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652635&cod_acta=2652635",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652635&cod_acta=2652635",
@@ -24895,7 +24896,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:58:40.987Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652635&cod_acta=2652635",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652635&cod_acta=2652635",
               "events": [
@@ -24967,6 +24967,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915",
             "id": "alevin-a-j8",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652643&cod_acta=2652643",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652643&cod_acta=2652643",
@@ -25076,7 +25077,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:38.097Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652643&cod_acta=2652643",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652643&cod_acta=2652643",
               "events": [
@@ -25113,6 +25113,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400122&codgrupo=48465915",
             "id": "alevin-a-j9",
             "date": "2026-11-13",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652650&cod_acta=2652650",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652650&cod_acta=2652650",
@@ -25214,7 +25215,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:37.507Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652650&cod_acta=2652650",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2652650&cod_acta=2652650",
               "events": [
@@ -25757,7 +25757,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:03.913Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -25943,7 +25943,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:03.913Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -26081,44 +26081,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j7",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:49.542Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:49.542Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668407&cod_acta=2668407",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668407&cod_acta=2668407",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "5",
-                  "name": "RUCIAN OSUNA, MANUEL JOSE"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "29"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "31"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "60"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "65",
-                  "name": "NAVAS PUEBLA, JOSE"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:53.261Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668407&cod_acta=2668407",
@@ -26233,7 +26196,44 @@
                   "red": null
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:49.542Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668407&cod_acta=2668407",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "5",
+                  "name": "RUCIAN OSUNA, MANUEL JOSE"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "29"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "31"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "60"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "65",
+                  "name": "NAVAS PUEBLA, JOSE"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:53.261Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:49.542Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -26250,6 +26250,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j8",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668415&cod_acta=2668415",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668415&cod_acta=2668415",
@@ -26359,7 +26360,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:59:01.551Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668415&cod_acta=2668415",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668415&cod_acta=2668415",
               "events": [
@@ -26443,6 +26443,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j9",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668422&cod_acta=2668422",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668422&cod_acta=2668422",
@@ -26552,7 +26553,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:44.231Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668422&cod_acta=2668422",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668422&cod_acta=2668422",
               "events": [
@@ -26640,6 +26640,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j10",
             "date": "2026-11-14",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668430&cod_acta=2668430",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668430&cod_acta=2668430",
@@ -26749,7 +26750,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:23.820Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668430&cod_acta=2668430",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668430&cod_acta=2668430",
               "events": [
@@ -26822,9 +26822,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j11",
             "date": "2026-11-21",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668438&cod_acta=2668438",
             "statsAttemptAt": "2026-12-20T08:55:57.312Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668438&cod_acta=2668438",
             "goalAttemptAt": "2026-12-20T08:55:57.312Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -26974,6 +26974,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400123&codgrupo=48466123",
             "id": "alevin-b-j15",
             "date": "2026-12-18",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668472&cod_acta=2668472",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668472&cod_acta=2668472",
@@ -27091,7 +27092,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:58:49.750Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668472&cod_acta=2668472",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668472&cod_acta=2668472",
               "events": [
@@ -27372,7 +27372,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:05.388Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -27558,7 +27558,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:05.389Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -27646,6 +27646,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028226&codgrupo=49596779",
             "id": "alevin-femenino-j5",
             "date": "2026-11-01",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801711&cod_acta=2801711",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801711&cod_acta=2801711",
@@ -27755,7 +27756,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:58:46.939Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801711&cod_acta=2801711",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801711&cod_acta=2801711",
               "events": [
@@ -27846,6 +27846,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028226&codgrupo=49596779",
             "id": "alevin-femenino-j1",
             "date": "2026-11-05",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2807147&cod_acta=2807147",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2807147&cod_acta=2807147",
@@ -27963,7 +27964,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:48:08.220Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2807147&cod_acta=2807147",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2807147&cod_acta=2807147",
               "events": [
@@ -28017,6 +28017,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028226&codgrupo=49596779",
             "id": "alevin-femenino-j6",
             "date": "2026-11-07",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801720&cod_acta=2801720",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801720&cod_acta=2801720",
@@ -28126,7 +28127,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:47:49.058Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801720&cod_acta=2801720",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801720&cod_acta=2801720",
               "events": [
@@ -28178,6 +28178,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=13028226&codgrupo=49596779",
             "id": "alevin-femenino-j7",
             "date": "2026-11-15",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801728&cod_acta=2801728",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801728&cod_acta=2801728",
@@ -28295,7 +28296,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:04.413Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801728&cod_acta=2801728",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801728&cod_acta=2801728",
               "events": [
@@ -28883,7 +28883,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:06.130Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -29081,7 +29081,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:06.131Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -29217,59 +29217,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j7",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:53.986Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:53.986Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668647&cod_acta=2668647",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668647&cod_acta=2668647",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "3",
-                  "name": "SANCHEZ PEREZ, ALEJANDRO"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "4",
-                  "name": "CANSINO LARA, ALFONSO"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "16",
-                  "name": "VILLEGAS REVUELTO, THIAGO"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "23",
-                  "name": "AFAN NAVAS, THIAGO"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "28",
-                  "name": "MARTÍNEZ CABRERA, HUGO"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "30",
-                  "name": "MARTÍNEZ CABRERA, HUGO"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "55",
-                  "name": "TOSCANO CASTELLANO, ANTONIO"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:28:58.649Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668647&cod_acta=2668647",
@@ -29368,7 +29316,59 @@
                   "red": null
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:53.986Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668647&cod_acta=2668647",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "3",
+                  "name": "SANCHEZ PEREZ, ALEJANDRO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "4",
+                  "name": "CANSINO LARA, ALFONSO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "16",
+                  "name": "VILLEGAS REVUELTO, THIAGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "23",
+                  "name": "AFAN NAVAS, THIAGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "28",
+                  "name": "MARTÍNEZ CABRERA, HUGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "30",
+                  "name": "MARTÍNEZ CABRERA, HUGO"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "55",
+                  "name": "TOSCANO CASTELLANO, ANTONIO"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:28:58.649Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:53.986Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -29385,6 +29385,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j8",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668655&cod_acta=2668655",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668655&cod_acta=2668655",
@@ -29486,7 +29487,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:59:06.795Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668655&cod_acta=2668655",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668655&cod_acta=2668655",
               "events": [
@@ -29546,6 +29546,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j9",
             "date": "2026-11-08",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668662&cod_acta=2668662",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668662&cod_acta=2668662",
@@ -29647,7 +29648,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:50.032Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668662&cod_acta=2668662",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668662&cod_acta=2668662",
               "events": [
@@ -29724,6 +29724,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j10",
             "date": "2026-11-13",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668670&cod_acta=2668670",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668670&cod_acta=2668670",
@@ -29825,7 +29826,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:18:54.198Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668670&cod_acta=2668670",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668670&cod_acta=2668670",
               "events": [
@@ -30018,9 +30018,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j13",
             "date": "2026-12-05",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2741258&cod_acta=2741258",
             "statsAttemptAt": "2026-12-19T19:37:02.787Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2741258&cod_acta=2741258",
             "goalAttemptAt": "2026-12-20T07:39:02.259Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -30040,9 +30040,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j14",
             "date": "2026-12-12",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668704&cod_acta=2668704",
             "statsAttemptAt": "2026-12-20T07:38:52.821Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668704&cod_acta=2668704",
             "goalAttemptAt": "2026-12-20T07:38:52.821Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -30062,6 +30062,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j15",
             "date": "2026-12-18",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668712&cod_acta=2668712",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668712&cod_acta=2668712",
@@ -30163,7 +30164,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:59:04.354Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668712&cod_acta=2668712",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668712&cod_acta=2668712",
               "events": [
@@ -30474,7 +30474,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:07.502Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -30672,7 +30672,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:07.503Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -30810,6 +30810,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j7",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708306&cod_acta=2708306",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708306&cod_acta=2708306",
@@ -30919,7 +30920,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:59:11.294Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708306&cod_acta=2708306",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708306&cod_acta=2708306",
               "events": [
@@ -31003,6 +31003,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j8",
             "date": "2026-11-06",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708315&cod_acta=2708315",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708315&cod_acta=2708315",
@@ -31112,7 +31113,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:47:58.980Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708315&cod_acta=2708315",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708315&cod_acta=2708315",
               "events": [
@@ -31176,6 +31176,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j9",
             "date": "2026-11-14",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708323&cod_acta=2708323",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708323&cod_acta=2708323",
@@ -31285,7 +31286,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:03:28.387Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708323&cod_acta=2708323",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2708323&cod_acta=2708323",
               "events": [
@@ -31585,6 +31585,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=16921428&codgrupo=48466289",
             "id": "benjamin-b-j14",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2741288&cod_acta=2741288",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2741288&cod_acta=2741288",
@@ -31686,7 +31687,6 @@
             },
             "statsAttemptAt": "2026-12-19T18:38:43.910Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2741288&cod_acta=2741288",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2741288&cod_acta=2741288",
               "events": [
@@ -32009,7 +32009,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:08.654Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -32183,7 +32183,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:08.654Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -32255,49 +32255,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414",
             "id": "benjamin-femenino-j3",
             "date": "2026-10-25",
-            "goalAttemptAt": "2026-12-20T10:28:59.376Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T10:28:59.376Z",
-            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767396&cod_acta=2767396",
-            "goalDetails": {
-              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767396&cod_acta=2767396",
-              "events": [
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "5",
-                  "name": "JIMENEZ RUIZ, DESIRÉE"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "15",
-                  "name": "SERRANO MORENO, PILAR"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "28"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "33"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "35"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "36"
-                }
-              ],
-              "verifiedAt": "2026-12-20T10:29:03.420Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767396&cod_acta=2767396",
@@ -32404,7 +32362,49 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T10:28:59.376Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767396&cod_acta=2767396",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "5",
+                  "name": "JIMENEZ RUIZ, DESIRÉE"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "15",
+                  "name": "SERRANO MORENO, PILAR"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "28"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "33"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "35"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "36"
+                }
+              ],
+              "verifiedAt": "2026-12-20T10:29:03.420Z"
+            },
+            "goalAttemptAt": "2026-12-20T10:28:59.376Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 4,
@@ -32421,6 +32421,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414",
             "id": "benjamin-femenino-j4",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767404&cod_acta=2767404",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767404&cod_acta=2767404",
@@ -32522,7 +32523,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:59:16.173Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767404&cod_acta=2767404",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767404&cod_acta=2767404",
               "events": [
@@ -32565,6 +32565,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414",
             "id": "benjamin-femenino-j5",
             "date": "2026-11-07",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767411&cod_acta=2767411",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767411&cod_acta=2767411",
@@ -32666,7 +32667,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:47:54.028Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767411&cod_acta=2767411",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767411&cod_acta=2767411",
               "events": [
@@ -32726,6 +32726,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=14938362&codgrupo=50069414",
             "id": "benjamin-femenino-j6",
             "date": "2026-11-12",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767419&cod_acta=2767419",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767419&cod_acta=2767419",
@@ -32835,7 +32836,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:19:00.279Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767419&cod_acta=2767419",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2767419&cod_acta=2767419",
               "events": [
@@ -33361,7 +33361,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:09.687Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -33523,7 +33523,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:09.688Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -33627,9 +33627,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j5",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739546&cod_acta=2739546",
             "statsAttemptAt": "2026-12-20T09:59:21.221Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739546&cod_acta=2739546",
             "goalAttemptAt": "2026-12-20T09:59:21.221Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -33685,9 +33685,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j8",
             "date": "2026-11-21",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739572&cod_acta=2739572",
             "statsAttemptAt": "2026-12-20T09:02:45.092Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739572&cod_acta=2739572",
             "goalAttemptAt": "2026-12-20T09:02:45.092Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -33707,9 +33707,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j9",
             "date": "2026-11-28",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2793980&cod_acta=2793980",
             "statsAttemptAt": "2026-12-20T08:55:48.476Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2793980&cod_acta=2793980",
             "goalAttemptAt": "2026-12-20T08:55:48.476Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -33729,9 +33729,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j10",
             "date": "2026-12-05",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739588&cod_acta=2739588",
             "statsAttemptAt": "2026-12-19T19:37:10.423Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739588&cod_acta=2739588",
             "goalAttemptAt": "2026-12-20T07:39:11.130Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -33847,9 +33847,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j12",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739603&cod_acta=2739603",
             "statsAttemptAt": "2026-12-20T09:47:28.715Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739603&cod_acta=2739603",
             "goalAttemptAt": "2026-12-20T10:28:11.902Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -34148,7 +34148,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:11.015Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -34322,7 +34322,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:11.015Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     },
     {
@@ -34410,6 +34410,7 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j5",
             "date": "2026-10-31",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740797&cod_acta=2740797",
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740797&cod_acta=2740797",
@@ -34511,7 +34512,6 @@
             },
             "statsAttemptAt": "2026-12-20T09:59:25.910Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740797&cod_acta=2740797",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740797&cod_acta=2740797",
               "events": [
@@ -34565,9 +34565,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j1",
             "date": "2026-11-06",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2807150&cod_acta=2807150",
             "statsAttemptAt": "2026-12-20T09:48:03.493Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2807150&cod_acta=2807150",
             "goalAttemptAt": "2026-12-20T09:48:03.493Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -34603,9 +34603,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j7",
             "date": "2026-11-14",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740814&cod_acta=2740814",
             "statsAttemptAt": "2026-12-20T09:03:32.715Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740814&cod_acta=2740814",
             "goalAttemptAt": "2026-12-20T09:03:32.715Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -34704,9 +34704,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j9",
             "date": "2026-11-29",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740831&cod_acta=2740831",
             "statsAttemptAt": "2026-12-20T08:55:39.756Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740831&cod_acta=2740831",
             "goalAttemptAt": "2026-12-20T08:55:39.756Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -34726,9 +34726,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j10",
             "date": "2026-12-04",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740840&cod_acta=2740840",
             "statsAttemptAt": "2026-12-20T08:55:27.994Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740840&cod_acta=2740840",
             "goalAttemptAt": "2026-12-20T08:55:27.994Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -34837,9 +34837,9 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j12",
             "date": "2026-12-19",
+            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740856&cod_acta=2740856",
             "statsAttemptAt": "2026-12-20T09:47:34.358Z",
             "statsAttemptVersion": 1,
-            "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740856&cod_acta=2740856",
             "goalAttemptAt": "2026-12-20T10:28:16.311Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
@@ -35134,7 +35134,7 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:11.891Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       },
       "table": {
         "value": [
@@ -35320,47 +35320,28 @@
           }
         ],
         "updatedAt": "2026-12-20T10:28:11.892Z",
-        "error": null
+        "error": "Consulta aplazada: la fuente ha fallado repetidamente en esta ejecución. Se conservan los últimos datos válidos."
       }
     }
   ],
-  "lastAttempt": "2026-12-20T10:27:36.630Z",
+  "lastAttempt": "2026-12-20T10:44:53.838Z",
   "refreshing": false,
   "goleadores": {
-    "consultados": 12,
-    "validados": 10,
-    "pendientes": 2,
-    "fuentesAplazadas": [],
-    "diagnostico": [
-      {
-        "equipo": "Prebenjamín A",
-        "jornada": 12,
-        "motivo": "Acta no coincide con el partido"
-      },
-      {
-        "equipo": "Prebenjamín B",
-        "jornada": 12,
-        "motivo": "Secuencia de goles incompatible"
-      }
+    "consultados": 0,
+    "validados": 0,
+    "pendientes": 0,
+    "fuentesAplazadas": [
+      "RFAF",
+      "RFEF"
     ],
+    "diagnostico": [],
     "estadisticas": {
-      "consultados": 10,
-      "alineaciones": 10,
-      "tarjetas": 8,
-      "minutos": 3,
-      "pendientes": 2,
-      "diagnostico": [
-        {
-          "equipo": "Alevín B",
-          "jornada": 7,
-          "motivo": "IDENTIDAD_TARJETA, TARJETAS_PENDIENTES"
-        },
-        {
-          "equipo": "Benjamín A",
-          "jornada": 7,
-          "motivo": "IDENTIDAD_TARJETA, TARJETAS_PENDIENTES"
-        }
-      ]
+      "consultados": 0,
+      "alineaciones": 0,
+      "tarjetas": 0,
+      "minutos": 0,
+      "pendientes": 0,
+      "diagnostico": []
     }
   }
 }
