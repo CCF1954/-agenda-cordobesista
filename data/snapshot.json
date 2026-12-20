@@ -4438,7 +4438,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-20T10:44:54.987Z",
+        "updatedAt": "2026-12-20T10:59:07.780Z",
         "error": null
       },
       "table": {
@@ -4708,7 +4708,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T10:44:54.990Z",
+        "updatedAt": "2026-12-20T10:59:07.782Z",
         "error": null
       }
     },
@@ -35324,7 +35324,7 @@
       }
     }
   ],
-  "lastAttempt": "2026-12-20T10:44:53.838Z",
+  "lastAttempt": "2026-12-20T10:59:05.365Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
