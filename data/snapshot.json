@@ -4438,7 +4438,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-20T14:01:17.951Z",
+        "updatedAt": "2026-12-20T14:37:40.378Z",
         "error": null
       },
       "table": {
@@ -4708,7 +4708,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T14:01:17.954Z",
+        "updatedAt": "2026-12-20T14:37:40.381Z",
         "error": null
       }
     },
@@ -6561,7 +6561,7 @@
           }
         ],
         "updatedAt": "2026-12-20T13:41:22.978Z",
-        "error": "page.goto: net::ERR_CONNECTION_RESET at https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554\nCall log:\n  - navigating to \"https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400116&codgrupo=48710554\", waiting until \"domcontentloaded\"\n"
+        "error": "Fuente no disponible sin sesión pública (HTTP 503)"
       },
       "table": {
         "value": [
@@ -6783,7 +6783,7 @@
           }
         ],
         "updatedAt": "2026-12-20T13:41:22.980Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
+        "error": "Fuente no disponible sin sesión pública (HTTP 503)"
       }
     },
     {
@@ -9435,7 +9435,7 @@
           }
         ],
         "updatedAt": "2026-12-20T11:54:31.585Z",
-        "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1\", waiting until \"domcontentloaded\"\n"
+        "error": "RFEF: resultados no conciliados con la clasificación oficial (played: 13 / 12, drawn: 3 / 2). Se conservan los últimos datos verificados."
       },
       "table": {
         "value": [
@@ -9608,8 +9608,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T13:42:19.064Z",
-        "error": "page.goto: net::ERR_CONNECTION_RESET at https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149\nCall log:\n  - navigating to \"https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149\", waiti"
+        "updatedAt": "2026-12-20T14:38:30.906Z",
+        "error": null
       }
     },
     {
@@ -11212,7 +11212,7 @@
           }
         ],
         "updatedAt": "2026-12-20T13:41:24.944Z",
-        "error": "page.goto: net::ERR_CONNECTION_RESET at https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884112&codgrupo=48621916\nCall log:\n  - navigating to \"https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=12884112&codgrupo=48621916\", waiting until \"domcontentloaded\"\n"
+        "error": "Fuente no disponible sin sesión pública (HTTP 404)"
       },
       "table": {
         "value": [
@@ -11386,7 +11386,7 @@
           }
         ],
         "updatedAt": "2026-12-20T13:41:24.945Z",
-        "error": "Fuente sin contenido esperado tras 20 s (HTTP 200, ruta /pnfg/NPcd/NFG_VisClasificacion, sesión no solicitada)"
+        "error": "Fuente no disponible sin sesión pública (HTTP 404)"
       }
     },
     {
@@ -14665,7 +14665,7 @@
             "id": "juvenil-a-j17",
             "date": "2026-12-20",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
-            "statsAttemptAt": "2026-12-20T12:30:41.327Z",
+            "statsAttemptAt": "2026-12-20T14:38:41.121Z",
             "statsAttemptVersion": 1,
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
@@ -14949,7 +14949,7 @@
           }
         ],
         "updatedAt": "2026-12-20T12:30:13.362Z",
-        "error": "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1\", waiting until \"domcontentloaded\"\n"
+        "error": "RFEF: resultados no conciliados con la clasificación oficial (gf: 38 / 39). Se conservan los últimos datos verificados."
       },
       "table": {
         "value": [
@@ -15170,8 +15170,8 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T13:42:19.072Z",
-        "error": "page.goto: net::ERR_CONNECTION_RESET at https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120\nCall log:\n  - navigating to \"https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120\", waiti"
+        "updatedAt": "2026-12-20T14:38:41.106Z",
+        "error": null
       }
     },
     {
@@ -43817,24 +43817,35 @@
       }
     }
   ],
-  "lastAttempt": "2026-12-20T14:01:15.685Z",
+  "lastAttempt": "2026-12-20T14:37:35.955Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
     "validados": 0,
     "pendientes": 0,
     "fuentesAplazadas": [
-      "RFAF",
-      "RFEF"
+      "RFAF"
     ],
-    "diagnostico": [],
+    "diagnostico": [
+      {
+        "equipo": "Juvenil A",
+        "jornada": 17,
+        "motivo": "Acta no coincide con el partido"
+      }
+    ],
     "estadisticas": {
-      "consultados": 0,
+      "consultados": 1,
       "alineaciones": 0,
       "tarjetas": 0,
       "minutos": 0,
-      "pendientes": 0,
-      "diagnostico": []
+      "pendientes": 1,
+      "diagnostico": [
+        {
+          "equipo": "Juvenil A",
+          "jornada": 17,
+          "motivo": "ACTA_NO_DISPONIBLE"
+        }
+      ]
     }
   }
 }
