@@ -4439,7 +4439,7 @@
           }
         ],
         "updatedAt": "2026-12-20T17:05:06.331Z",
-        "error": null
+        "error": "The operation was aborted due to timeout"
       },
       "table": {
         "value": [
@@ -4708,7 +4708,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T17:05:06.334Z",
+        "updatedAt": "2026-12-20T17:22:56.377Z",
         "error": null
       }
     },
@@ -49476,7 +49476,7 @@
       }
     }
   ],
-  "lastAttempt": "2026-12-20T17:04:59.939Z",
+  "lastAttempt": "2026-12-20T17:22:34.373Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
