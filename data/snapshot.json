@@ -35,43 +35,6 @@
             "dateType": "confirmada",
             "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-burgos-cf-cordoba-cf-1",
-            "goalDetails": {
-              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-burgos-cf-cordoba-cf-1",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "11",
-                  "name": "Diarra"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "24"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "37"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "45+5",
-                  "name": "Eder García"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "90"
-                }
-              ],
-              "verifiedAt": "2026-12-20T07:38:52.357Z"
-            },
-            "goalAttemptAt": "2026-12-19T10:52:35.869Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T07:38:47.701Z",
-            "statsAttemptVersion": 1,
             "statsDetails": {
               "version": 1,
               "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-burgos-cf-cordoba-cf-1",
@@ -258,7 +221,44 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T07:38:47.701Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-burgos-cf-cordoba-cf-1",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "11",
+                  "name": "Diarra"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "24"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "37"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "45+5",
+                  "name": "Eder García"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "90"
+                }
+              ],
+              "verifiedAt": "2026-12-20T07:38:52.357Z"
+            },
+            "goalAttemptAt": "2026-12-19T10:52:35.869Z",
+            "goalAttemptVersion": 2
           },
           {
             "id": "102644",
@@ -1432,11 +1432,11 @@
             "dateType": "confirmada",
             "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7",
+            "statsAttemptAt": "2026-12-20T07:38:42.757Z",
+            "statsAttemptVersion": 1,
             "goalAttemptAt": "2026-12-20T07:38:42.757Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación",
-            "statsAttemptAt": "2026-12-20T07:38:42.757Z",
-            "statsAttemptVersion": 1
+            "goalError": "Goleadores pendientes de verificación"
           },
           {
             "id": "102710",
@@ -2626,11 +2626,11 @@
             "dateType": "confirmada",
             "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
+            "statsAttemptAt": "2026-12-20T07:38:36.472Z",
+            "statsAttemptVersion": 1,
             "goalAttemptAt": "2026-12-20T07:38:36.472Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación",
-            "statsAttemptAt": "2026-12-20T07:38:36.472Z",
-            "statsAttemptVersion": 1
+            "goalError": "Goleadores pendientes de verificación"
           },
           {
             "id": "102778",
@@ -4438,7 +4438,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:01.624Z",
+        "updatedAt": "2026-12-20T08:54:23.144Z",
         "error": null
       },
       "table": {
@@ -4708,7 +4708,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:01.626Z",
+        "updatedAt": "2026-12-20T08:54:23.147Z",
         "error": null
       }
     },
@@ -5606,7 +5606,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:00.699Z",
+        "updatedAt": "2026-12-20T08:54:24.529Z",
         "error": null
       },
       "table": {
@@ -5828,7 +5828,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:00.703Z",
+        "updatedAt": "2026-12-20T08:54:24.531Z",
         "error": null
       }
     },
@@ -5898,8 +5898,6 @@
             "dateType": "confirmada",
             "venue": "CAMPO MUNICIPAL PARQUE ATLANTICO (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T19:36:21.430Z",
             "id": "cordoba-femenino-j2",
             "date": "2026-09-13",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699887&cod_acta=70699887",
@@ -5935,10 +5933,167 @@
                   "minute": "82"
                 }
               ],
-              "verifiedAt": "2026-12-19T11:49:04.831Z"
+              "verifiedAt": "2026-12-20T08:55:56.558Z"
             },
             "goalAttemptAt": "2026-12-19T11:49:01.252Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "statsAttemptAt": "2026-12-20T08:55:52.481Z",
+            "statsAttemptVersion": 1,
+            "statsDetails": {
+              "version": 1,
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699887&cod_acta=70699887",
+              "verifiedAt": "2026-12-20T08:55:56.905Z",
+              "lineup": true,
+              "participation": true,
+              "cards": true,
+              "minutes": true,
+              "players": [
+                {
+                  "name": "MOYANO CONDE, INDHIRA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "SANCHEZ LANAS, PAZ",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ROJAS NOGUEIRA, CARLA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ARIAS MOLINA, MARTA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "GARCÍA MARTÍN, IRENE",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 88,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MUÑOZ RAMIREZ, MARIA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ACIN CASAJUS, CARLOTA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 62,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GUILLEN VALLEJO, LORENA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 46,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LOZANO GALLEGO, ELENA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 62,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GOMEZ ORZAEZ, MAR",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "CASTRO GARCIA, PAULA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 77,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "JIMENEZ GAVILAN, ANA",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MUÑOZ MARIN, FATIMA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 13,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GAMERO GONZALEZ, LUCIA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 28,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "RODRIGUEZ IGLESIAS, MIRDJA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 44,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "NOVAS DOMINGUEZ, ANGELA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 2,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GOMEZ TORO, SARAI",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 28,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GAY HUERTAS, IRENE",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                }
+              ]
+            }
           },
           {
             "round": 3,
@@ -5953,8 +6108,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T19:36:21.430Z",
             "id": "cordoba-femenino-j3",
             "date": "2026-09-20",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699892&cod_acta=70699892",
@@ -5978,10 +6131,167 @@
                   "name": "CASTRO GARCIA, PAULA"
                 }
               ],
-              "verifiedAt": "2026-12-19T11:48:37.982Z"
+              "verifiedAt": "2026-12-20T08:55:27.238Z"
             },
             "goalAttemptAt": "2026-12-19T11:48:33.316Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "statsAttemptAt": "2026-12-20T08:55:23.180Z",
+            "statsAttemptVersion": 1,
+            "statsDetails": {
+              "version": 1,
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699892&cod_acta=70699892",
+              "verifiedAt": "2026-12-20T08:55:27.586Z",
+              "lineup": true,
+              "participation": true,
+              "cards": true,
+              "minutes": true,
+              "players": [
+                {
+                  "name": "MOYANO CONDE, INDHIRA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "SANCHEZ LANAS, PAZ",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ARIAS MOLINA, MARTA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GARCÍA MARTÍN, IRENE",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 45,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MUÑOZ RAMIREZ, MARIA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 45,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "ACIN CASAJUS, CARLOTA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LOZANO GALLEGO, ELENA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "GOMEZ ORZAEZ, MAR",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GAMERO GONZALEZ, LUCIA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 86,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "RODRIGUEZ IGLESIAS, MIRDJA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 45,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "CASTRO GARCIA, PAULA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 86,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GONZALEZ PEREZ, NURIA",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ROJAS NOGUEIRA, CARLA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 45,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MUÑOZ MARIN, FATIMA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 45,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "NOVAS DOMINGUEZ, ANGELA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 4,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GOMEZ TORO, SARAI",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 45,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LUQUE SANCHEZ, LUCIA",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GAY HUERTAS, IRENE",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 4,
+                  "yellow": 0,
+                  "red": 0
+                }
+              ]
+            }
           },
           {
             "round": 4,
@@ -6025,10 +6335,167 @@
                   "name": "MUÑOZ RAMIREZ, MARIA"
                 }
               ],
-              "verifiedAt": "2026-12-19T10:53:16.910Z"
+              "verifiedAt": "2026-12-20T08:55:18.068Z"
             },
             "goalAttemptAt": "2026-12-19T10:53:12.918Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "statsAttemptAt": "2026-12-20T08:55:12.757Z",
+            "statsAttemptVersion": 1,
+            "statsDetails": {
+              "version": 1,
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699902&cod_acta=70699902",
+              "verifiedAt": "2026-12-20T08:55:18.414Z",
+              "lineup": true,
+              "participation": true,
+              "cards": true,
+              "minutes": true,
+              "players": [
+                {
+                  "name": "MOYANO CONDE, INDHIRA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "SANCHEZ LANAS, PAZ",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ROJAS NOGUEIRA, CARLA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ARIAS MOLINA, MARTA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GARCÍA MARTÍN, IRENE",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 76,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MUÑOZ RAMIREZ, MARIA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MUÑOZ MARIN, FATIMA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 67,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ACIN CASAJUS, CARLOTA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 67,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LOZANO GALLEGO, ELENA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 81,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GOMEZ ORZAEZ, MAR",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "CASTRO GARCIA, PAULA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 81,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GONZALEZ PEREZ, NURIA",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GAMERO GONZALEZ, LUCIA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 23,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "RODRIGUEZ IGLESIAS, MIRDJA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 14,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "NOVAS DOMINGUEZ, ANGELA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 9,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GOMEZ TORO, SARAI",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 23,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ALVAREZ GARCIA, ANA",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 9,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GAY HUERTAS, IRENE",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                }
+              ]
+            }
           },
           {
             "round": 5,
@@ -6045,27 +6512,6 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j5",
             "date": "2026-10-04",
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
-            "goalDetails": {
-              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "own-goal",
-                  "minute": "28"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "58"
-                }
-              ],
-              "verifiedAt": "2026-12-20T07:39:10.379Z"
-            },
-            "goalAttemptAt": "2026-12-19T10:53:04.634Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T07:39:07.200Z",
-            "statsAttemptVersion": 1,
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
@@ -6220,7 +6666,28 @@
                   "red": null
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T07:39:07.200Z",
+            "statsAttemptVersion": 1,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "own-goal",
+                  "minute": "28"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "58"
+                }
+              ],
+              "verifiedAt": "2026-12-20T07:39:10.379Z"
+            },
+            "goalAttemptAt": "2026-12-19T10:53:04.634Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 6,
@@ -6237,34 +6704,6 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&CDetalle=1",
             "id": "cordoba-femenino-j6",
             "date": "2026-10-10",
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
-            "goalDetails": {
-              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "45+1",
-                  "name": "ACIN CASAJUS, CARLOTA"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "75"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "84",
-                  "name": "GUILLEN VALLEJO, LORENA"
-                }
-              ],
-              "verifiedAt": "2026-12-20T07:39:01.506Z"
-            },
-            "goalAttemptAt": "2026-12-19T10:52:55.745Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T07:38:58.166Z",
-            "statsAttemptVersion": 1,
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
@@ -6419,7 +6858,35 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T07:38:58.166Z",
+            "statsAttemptVersion": 1,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699912&cod_acta=70699912",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "45+1",
+                  "name": "ACIN CASAJUS, CARLOTA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "75"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "84",
+                  "name": "GUILLEN VALLEJO, LORENA"
+                }
+              ],
+              "verifiedAt": "2026-12-20T07:39:01.506Z"
+            },
+            "goalAttemptAt": "2026-12-19T10:52:55.745Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 7,
@@ -7856,7 +8323,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:19.309Z",
+        "updatedAt": "2026-12-20T08:54:38.994Z",
         "error": null
       },
       "table": {
@@ -8030,7 +8497,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:19.311Z",
+        "updatedAt": "2026-12-20T08:54:38.996Z",
         "error": null
       }
     },
@@ -8559,7 +9026,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:03.732Z",
+        "updatedAt": "2026-12-20T08:54:27.723Z",
         "error": null
       },
       "table": {
@@ -8733,7 +9200,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:03.733Z",
+        "updatedAt": "2026-12-20T08:54:27.724Z",
         "error": null
       }
     },
@@ -8832,10 +9299,159 @@
                   "minute": "87"
                 }
               ],
-              "verifiedAt": "2026-12-19T11:49:13.403Z"
+              "verifiedAt": "2026-12-20T08:56:06.307Z"
             },
             "goalAttemptAt": "2026-12-19T11:49:09.557Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "statsAttemptAt": "2026-12-20T08:56:01.296Z",
+            "statsAttemptVersion": 1,
+            "statsDetails": {
+              "version": 1,
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693224&cod_acta=70693224",
+              "verifiedAt": "2026-12-20T08:56:06.655Z",
+              "lineup": true,
+              "participation": true,
+              "cards": true,
+              "minutes": true,
+              "players": [
+                {
+                  "name": "MARTIN CASTAÑO RIO, JAVIER",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "SANCHEZ CRUZ, AARON",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 42,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LEON PRIETO, ALVARO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "MARTINEZ SOTO, ANTONIO BORJA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GONZALEZ REYES, RAFAEL",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 46,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LOPEZ FERNANDEZ, ALVARO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 82,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "BOURBIER, GABRIEL LORENZO MAURICE",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ZAMORA GALLARDO, JESUS",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "BARBERO RUZ, IVAN",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "FERNANDEZ MARTINEZ, HUGO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 88,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "IGLESIAS BLANCO, GONZALO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 46,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "PEREZ BARONA, MARCO",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MADRID LOPEZ, ADRIAN",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 48,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "BENAVENTE CABEZAS, RAUL",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 44,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ESPINOSA CARRION, GONZALO",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 8,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MOLINA SANCHEZ, JESUS",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 44,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "SOLANO MORENO, RUBEN",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 2,
+                  "yellow": 0,
+                  "red": 0
+                }
+              ]
+            }
           },
           {
             "round": 3,
@@ -8868,10 +9484,167 @@
                   "name": "BENAVENTE CABEZAS, RAUL"
                 }
               ],
-              "verifiedAt": "2026-12-19T11:48:56.706Z"
+              "verifiedAt": "2026-12-20T08:55:47.724Z"
             },
             "goalAttemptAt": "2026-12-19T11:48:52.878Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "statsAttemptAt": "2026-12-20T08:55:43.617Z",
+            "statsAttemptVersion": 1,
+            "statsDetails": {
+              "version": 1,
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693233&cod_acta=70693233",
+              "verifiedAt": "2026-12-20T08:55:48.067Z",
+              "lineup": true,
+              "participation": true,
+              "cards": true,
+              "minutes": true,
+              "players": [
+                {
+                  "name": "PEREZ BARONA, MARCO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MARTINEZ SOTO, ANTONIO BORJA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MADRID LOPEZ, ADRIAN",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "BENAVENTE CABEZAS, RAUL",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 75,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LOPEZ FERNANDEZ, ALVARO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 80,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "BOURBIER, GABRIEL LORENZO MAURICE",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ESPINOSA CARRION, GONZALO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ZAMORA GALLARDO, JESUS",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 80,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "BARBERO RUZ, IVAN",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 90,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "FERNANDEZ MARTINEZ, HUGO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 55,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "IGLESIAS BLANCO, GONZALO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": 75,
+                  "yellow": 1,
+                  "red": 0
+                },
+                {
+                  "name": "SUAREZ GARCIA, ALEJANDRO",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "LEON PRIETO, ALVARO",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 15,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "GONZALEZ REYES, RAFAEL",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 10,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "ARANDA ARRAZOLA, CARLOS",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 10,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "MOLINA SANCHEZ, JESUS",
+                  "starter": false,
+                  "played": false,
+                  "minutes": 0,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "TRISTAN MORA, MIKEL",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 15,
+                  "yellow": 0,
+                  "red": 0
+                },
+                {
+                  "name": "SOLANO MORENO, RUBEN",
+                  "starter": false,
+                  "played": true,
+                  "minutes": 35,
+                  "yellow": 0,
+                  "red": 0
+                }
+              ]
+            }
           },
           {
             "round": 4,
@@ -8904,10 +9677,167 @@
                   "minute": "45+1"
                 }
               ],
-              "verifiedAt": "2026-12-19T11:48:47.255Z"
+              "verifiedAt": "2026-12-20T08:55:39.000Z"
             },
             "goalAttemptAt": "2026-12-19T11:48:43.798Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "statsAttemptAt": "2026-12-20T08:55:34.473Z",
+            "statsAttemptVersion": 1,
+            "statsDetails": {
+              "version": 1,
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693243&cod_acta=70693243",
+              "verifiedAt": "2026-12-20T08:55:39.349Z",
+              "lineup": true,
+              "participation": true,
+              "cards": false,
+              "minutes": false,
+              "players": [
+                {
+                  "name": "PEREZ BARONA, MARCO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "MARTINEZ SOTO, ANTONIO BORJA",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "MADRID LOPEZ, ADRIAN",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "BENAVENTE CABEZAS, RAUL",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "LOPEZ FERNANDEZ, ALVARO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "BOURBIER, GABRIEL LORENZO MAURICE",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "ESPINOSA CARRION, GONZALO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "ZAMORA GALLARDO, JESUS",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "BARBERO RUZ, IVAN",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "SOLANO MORENO, RUBEN",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "IGLESIAS BLANCO, GONZALO",
+                  "starter": true,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "LEON PRIETO, ALVARO",
+                  "starter": false,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "GONZALEZ REYES, RAFAEL",
+                  "starter": false,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "GONZALEZ MORENO, HUGO",
+                  "starter": false,
+                  "played": false,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "MOLINA SANCHEZ, JESUS",
+                  "starter": false,
+                  "played": false,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "FERNANDEZ MARTINEZ, HUGO",
+                  "starter": false,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "SUAREZ GARCIA, ALEJANDRO",
+                  "starter": false,
+                  "played": false,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                },
+                {
+                  "name": "TRISTAN MORA, MIKEL",
+                  "starter": false,
+                  "played": true,
+                  "minutes": null,
+                  "yellow": null,
+                  "red": null
+                }
+              ]
+            }
           },
           {
             "round": 6,
@@ -8924,41 +9854,6 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j6",
             "date": "2026-10-11",
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
-            "goalDetails": {
-              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "23",
-                  "name": "ZAMORA GALLARDO, JESUS"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "26",
-                  "name": "KEITA SIDIBE, MADY"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "60",
-                  "name": "ZAMORA GALLARDO, JESUS"
-                },
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "83",
-                  "name": "FERNANDEZ MARTINEZ, HUGO"
-                }
-              ],
-              "verifiedAt": "2026-12-20T07:38:52.061Z"
-            },
-            "goalAttemptAt": "2026-12-19T10:52:46.773Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T07:38:48.977Z",
-            "statsAttemptVersion": 1,
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
@@ -9113,7 +10008,42 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T07:38:48.977Z",
+            "statsAttemptVersion": 1,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693262&cod_acta=70693262",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "23",
+                  "name": "ZAMORA GALLARDO, JESUS"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "26",
+                  "name": "KEITA SIDIBE, MADY"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "60",
+                  "name": "ZAMORA GALLARDO, JESUS"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "83",
+                  "name": "FERNANDEZ MARTINEZ, HUGO"
+                }
+              ],
+              "verifiedAt": "2026-12-20T07:38:52.061Z"
+            },
+            "goalAttemptAt": "2026-12-19T10:52:46.773Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 7,
@@ -9130,22 +10060,6 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j7",
             "date": "2026-10-17",
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
-            "goalDetails": {
-              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "own-goal",
-                  "minute": "8"
-                }
-              ],
-              "verifiedAt": "2026-12-20T07:38:44.610Z"
-            },
-            "goalAttemptAt": "2026-12-19T10:52:37.357Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-20T07:38:40.933Z",
-            "statsAttemptVersion": 1,
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
@@ -9300,7 +10214,23 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-20T07:38:40.933Z",
+            "statsAttemptVersion": 1,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693271&cod_acta=70693271",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "own-goal",
+                  "minute": "8"
+                }
+              ],
+              "verifiedAt": "2026-12-20T07:38:44.610Z"
+            },
+            "goalAttemptAt": "2026-12-19T10:52:37.357Z",
+            "goalAttemptVersion": 2
           },
           {
             "round": 8,
@@ -9315,8 +10245,6 @@
             "dateType": "confirmada",
             "venue": "Complejo Municipal Malasmañanas (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T19:36:25.421Z",
             "id": "juvenil-a-j8",
             "date": "2026-10-24",
             "statsDetails": {
@@ -9509,6 +10437,8 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
+            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
+            "scoreVerifiedAt": "2026-12-20T07:38:22.380Z",
             "id": "juvenil-a-j10",
             "date": "2026-11-01",
             "statsDetails": {
@@ -9708,6 +10638,8 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Rafael Gordillo A-3 HN (HN)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
+            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
+            "scoreVerifiedAt": "2026-12-20T07:38:22.380Z",
             "id": "juvenil-a-j11",
             "date": "2026-11-08",
             "statsDetails": {
@@ -11188,8 +12120,6 @@
             "dateType": "confirmada",
             "venue": "Ciudad Deportiva Córdoba CF campo 1 (HA)",
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
-            "scoreValidation": "Marcador anterior contrastado con la clasificación oficial actual",
-            "scoreVerifiedAt": "2026-12-19T19:36:25.421Z",
             "id": "juvenil-a-j16",
             "date": "2026-12-16",
             "statsDetails": {
@@ -11664,7 +12594,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:22.380Z",
+        "updatedAt": "2026-12-20T08:54:43.481Z",
         "error": null
       },
       "table": {
@@ -11886,7 +12816,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:22.382Z",
+        "updatedAt": "2026-12-20T08:54:43.483Z",
         "error": null
       }
     },
@@ -12695,7 +13625,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:21.209Z",
+        "updatedAt": "2026-12-20T08:54:42.016Z",
         "error": null
       },
       "table": {
@@ -12893,7 +13823,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:21.210Z",
+        "updatedAt": "2026-12-20T08:54:42.017Z",
         "error": null
       }
     },
@@ -13883,7 +14813,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:23.266Z",
+        "updatedAt": "2026-12-20T08:54:45.069Z",
         "error": null
       },
       "table": {
@@ -14081,7 +15011,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:23.268Z",
+        "updatedAt": "2026-12-20T08:54:45.070Z",
         "error": null
       }
     },
@@ -14673,7 +15603,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:24.441Z",
+        "updatedAt": "2026-12-20T08:54:46.738Z",
         "error": null
       },
       "table": {
@@ -14871,7 +15801,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:24.442Z",
+        "updatedAt": "2026-12-20T08:54:46.739Z",
         "error": null
       }
     },
@@ -15419,7 +16349,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:25.374Z",
+        "updatedAt": "2026-12-20T08:54:48.080Z",
         "error": null
       },
       "table": {
@@ -15593,7 +16523,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:25.375Z",
+        "updatedAt": "2026-12-20T08:54:48.081Z",
         "error": null
       }
     },
@@ -16528,7 +17458,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:26.388Z",
+        "updatedAt": "2026-12-20T08:54:49.842Z",
         "error": null
       },
       "table": {
@@ -16726,7 +17656,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:26.389Z",
+        "updatedAt": "2026-12-20T08:54:49.843Z",
         "error": null
       }
     },
@@ -17507,7 +18437,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:27.510Z",
+        "updatedAt": "2026-12-20T08:54:51.280Z",
         "error": null
       },
       "table": {
@@ -17693,7 +18623,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:27.511Z",
+        "updatedAt": "2026-12-20T08:54:51.282Z",
         "error": null
       }
     },
@@ -18383,7 +19313,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:28.346Z",
+        "updatedAt": "2026-12-20T08:54:52.899Z",
         "error": null
       },
       "table": {
@@ -18581,7 +19511,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:28.347Z",
+        "updatedAt": "2026-12-20T08:54:52.900Z",
         "error": null
       }
     },
@@ -19242,7 +20172,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:29.462Z",
+        "updatedAt": "2026-12-20T08:54:54.213Z",
         "error": null
       },
       "table": {
@@ -19428,7 +20358,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:29.463Z",
+        "updatedAt": "2026-12-20T08:54:54.214Z",
         "error": null
       }
     },
@@ -19632,9 +20562,11 @@
             "id": "alevin-b-j11",
             "date": "2026-11-21",
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668438&cod_acta=2668438",
-            "goalAttemptAt": "2026-12-19T16:48:28.402Z",
+            "goalAttemptAt": "2026-12-20T08:55:57.312Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación"
+            "goalError": "Goleadores pendientes de verificación",
+            "statsAttemptAt": "2026-12-20T08:55:57.312Z",
+            "statsAttemptVersion": 1
           },
           {
             "round": 12,
@@ -20178,7 +21110,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:30.441Z",
+        "updatedAt": "2026-12-20T08:54:55.933Z",
         "error": null
       },
       "table": {
@@ -20364,7 +21296,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:30.442Z",
+        "updatedAt": "2026-12-20T08:54:55.934Z",
         "error": null
       }
     },
@@ -21063,7 +21995,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:31.372Z",
+        "updatedAt": "2026-12-20T08:54:57.791Z",
         "error": null
       },
       "table": {
@@ -21261,7 +22193,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:31.373Z",
+        "updatedAt": "2026-12-20T08:54:57.791Z",
         "error": null
       }
     },
@@ -21588,12 +22520,12 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j14",
             "date": "2026-12-12",
+            "statsAttemptAt": "2026-12-20T07:38:52.821Z",
+            "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668704&cod_acta=2668704",
             "goalAttemptAt": "2026-12-20T07:38:52.821Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación",
-            "statsAttemptAt": "2026-12-20T07:38:52.821Z",
-            "statsAttemptVersion": 1
+            "goalError": "Goleadores pendientes de verificación"
           },
           {
             "round": 15,
@@ -22021,7 +22953,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:32.430Z",
+        "updatedAt": "2026-12-20T08:54:59.466Z",
         "error": null
       },
       "table": {
@@ -22219,7 +23151,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:32.431Z",
+        "updatedAt": "2026-12-20T08:54:59.467Z",
         "error": null
       }
     },
@@ -23055,7 +23987,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:33.276Z",
+        "updatedAt": "2026-12-20T08:55:00.763Z",
         "error": null
       },
       "table": {
@@ -23229,7 +24161,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:33.277Z",
+        "updatedAt": "2026-12-20T08:55:00.764Z",
         "error": null
       }
     },
@@ -23808,7 +24740,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:34.496Z",
+        "updatedAt": "2026-12-20T08:55:02.426Z",
         "error": null
       },
       "table": {
@@ -23970,7 +24902,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:34.497Z",
+        "updatedAt": "2026-12-20T08:55:02.426Z",
         "error": null
       }
     },
@@ -24148,9 +25080,11 @@
             "id": "prebenjamin-a-j9",
             "date": "2026-11-28",
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2793980&cod_acta=2793980",
-            "goalAttemptAt": "2026-12-19T15:42:39.280Z",
+            "goalAttemptAt": "2026-12-20T08:55:48.476Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación"
+            "goalError": "Goleadores pendientes de verificación",
+            "statsAttemptAt": "2026-12-20T08:55:48.476Z",
+            "statsAttemptVersion": 1
           },
           {
             "round": 10,
@@ -24288,7 +25222,7 @@
             "statsAttemptAt": "2026-12-20T07:38:36.478Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739603&cod_acta=2739603",
-            "goalAttemptAt": "2026-12-20T07:38:36.478Z",
+            "goalAttemptAt": "2026-12-20T08:55:05.837Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -24585,7 +25519,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:35.219Z",
+        "updatedAt": "2026-12-20T08:55:03.746Z",
         "error": null
       },
       "table": {
@@ -24759,7 +25693,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:35.220Z",
+        "updatedAt": "2026-12-20T08:55:03.747Z",
         "error": null
       }
     },
@@ -24992,9 +25926,11 @@
             "id": "prebenjamin-b-j9",
             "date": "2026-11-29",
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740831&cod_acta=2740831",
-            "goalAttemptAt": "2026-12-19T13:53:35.331Z",
+            "goalAttemptAt": "2026-12-20T08:55:39.756Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación"
+            "goalError": "Goleadores pendientes de verificación",
+            "statsAttemptAt": "2026-12-20T08:55:39.756Z",
+            "statsAttemptVersion": 1
           },
           {
             "round": 10,
@@ -25012,9 +25948,11 @@
             "id": "prebenjamin-b-j10",
             "date": "2026-12-04",
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740840&cod_acta=2740840",
-            "goalAttemptAt": "2026-12-19T13:04:39.426Z",
+            "goalAttemptAt": "2026-12-20T08:55:27.994Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación"
+            "goalError": "Goleadores pendientes de verificación",
+            "statsAttemptAt": "2026-12-20T08:55:27.994Z",
+            "statsAttemptVersion": 1
           },
           {
             "round": 11,
@@ -25123,7 +26061,7 @@
             "statsAttemptAt": "2026-12-20T07:38:45.370Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740856&cod_acta=2740856",
-            "goalAttemptAt": "2026-12-20T07:38:45.370Z",
+            "goalAttemptAt": "2026-12-20T08:55:18.822Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -25416,7 +26354,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-20T07:38:36.462Z",
+        "updatedAt": "2026-12-20T08:55:05.825Z",
         "error": null
       },
       "table": {
@@ -25602,17 +26540,17 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-20T07:38:36.463Z",
+        "updatedAt": "2026-12-20T08:55:05.826Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-20T07:37:58.051Z",
+  "lastAttempt": "2026-12-20T08:54:20.634Z",
   "refreshing": false,
   "goleadores": {
-    "consultados": 7,
+    "consultados": 6,
     "validados": 0,
-    "pendientes": 7,
+    "pendientes": 6,
     "fuentesAplazadas": [],
     "diagnostico": [
       {
@@ -25621,72 +26559,62 @@
         "motivo": "Acta no coincide con el partido"
       },
       {
-        "equipo": "Córdoba CF",
-        "jornada": 13,
-        "motivo": "Tipo de gol no confirmado"
-      },
-      {
-        "equipo": "Córdoba CF",
-        "jornada": 7,
-        "motivo": "Tipo de gol no confirmado"
-      },
-      {
         "equipo": "Prebenjamín B",
         "jornada": 12,
         "motivo": "Secuencia de goles incompatible"
       },
       {
-        "equipo": "Benjamín A",
-        "jornada": 14,
-        "motivo": "Acta no coincide con el partido"
-      },
-      {
-        "equipo": "Benjamín A",
-        "jornada": 13,
+        "equipo": "Prebenjamín B",
+        "jornada": 10,
         "motivo": "Secuencia de goles incompatible"
       },
       {
+        "equipo": "Prebenjamín B",
+        "jornada": 9,
+        "motivo": "Acta no coincide con el partido"
+      },
+      {
         "equipo": "Prebenjamín A",
-        "jornada": 10,
+        "jornada": 9,
+        "motivo": "Acta no coincide con el partido"
+      },
+      {
+        "equipo": "Alevín B",
+        "jornada": 11,
         "motivo": "Acta no coincide con el partido"
       }
     ],
     "estadisticas": {
       "consultados": 10,
-      "alineaciones": 5,
-      "tarjetas": 4,
-      "minutos": 4,
-      "pendientes": 6,
+      "alineaciones": 6,
+      "tarjetas": 5,
+      "minutos": 5,
+      "pendientes": 5,
       "diagnostico": [
         {
-          "equipo": "Prebenjamín A",
-          "jornada": 12,
+          "equipo": "Prebenjamín B",
+          "jornada": 10,
           "motivo": "ACTA_NO_DISPONIBLE"
         },
         {
-          "equipo": "Córdoba CF",
-          "jornada": 13,
-          "motivo": "ACTA_NO_DISPONIBLE"
-        },
-        {
-          "equipo": "Córdoba CF",
-          "jornada": 7,
-          "motivo": "ACTA_NO_DISPONIBLE"
+          "equipo": "Juvenil A",
+          "jornada": 4,
+          "motivo": "IDENTIDAD_TARJETA, MINUTOS_PENDIENTES, TARJETAS_PENDIENTES"
         },
         {
           "equipo": "Prebenjamín B",
-          "jornada": 12,
+          "jornada": 9,
           "motivo": "ACTA_NO_DISPONIBLE"
         },
         {
-          "equipo": "Benjamín A",
-          "jornada": 14,
+          "equipo": "Prebenjamín A",
+          "jornada": 9,
           "motivo": "ACTA_NO_DISPONIBLE"
         },
         {
-          "equipo": "Córdoba Femenino",
-          "jornada": 5,
-          "motivo": "IDENTIDAD_TARJETA, MINUTOS_PENDIENTES, TARJETAS_PENDIENTES"
+          "equipo": "Alevín B",
+          "jornada": 11,
+          "motivo": "ACTA_NO_DISPONIBLE"
         }
       ]
     }
