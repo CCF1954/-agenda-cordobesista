@@ -126,10 +126,83 @@ test('nueva versión reintenta pendientes sin borrar los datos ya validados',()=
  const f=tomaresFixture(),d=s.parseFederationStats(f.structure,f.t,f.m,f.url).detail;
  const partial={...d,cards:false,minutes:false,players:d.players.map(p=>({...p,minutes:null,yellow:null,red:null}))};
  const now=Date.parse('2026-12-21T17:00:00Z');
- const m={...f.m,goalDetails:{source:f.url,events:[{minute:'3',type:'goal',side:'home'},{minute:'38',type:'goal',side:'home'}],verifiedAt:'2026-12-21T16:30:00Z'},statsDetails:partial,statsAttemptVersion:1,statsAttemptAt:'2026-12-21T16:59:00Z'};
+ const m={...f.m,goalDetails:{source:f.url,events:[{minute:'3',type:'goal',side:'home'},{minute:'38',type:'goal',side:'home'}],verifiedAt:'2026-12-21T16:30:00Z'},statsDetails:partial,statsAttemptVersion:2,statsAttemptAt:'2026-12-21T16:59:00Z'};
  const restored=g.restoreDetails(f.t,[f.m],[m])[0];assert(restored.statsDetails);assert.equal(restored.statsAttemptAt,undefined);
  const row=match=>({team:f.t,fixtures:{value:[match],updatedAt:new Date(now).toISOString()},table:{value:[],updatedAt:new Date(now).toISOString()}});
  assert(g.planDetails([row(restored)],now,12).selected.RFAF[0].needStats);
  assert.equal(g.planDetails([row({...restored,statsAttemptVersion:s.QUERY_VERSION,statsAttemptAt:new Date(now).toISOString()})],now,12).selected.RFAF.length,0);
  assert.equal(g.planDetails([row({...restored,statsDetails:d})],now,12).selected.RFAF.length,0);
+});
+
+// J12 Celta Fortuna-Córdoba: los tipos de tarjeta y cambios de la ficha
+// oficial, con identidades de prueba y el comentario VAR contradictorio.
+test('LALIGA J12: Straight Red vigente 45+2 y Second Yellow 85 son dos expulsiones, no se confunden con VAR',()=>{
+ const t=teams[0],m={ownHome:false,ownAway:true};
+ const rows=Array.from({length:18},(_,i)=>({person:{id:i+1,nickname:'Jugador '+i},team:{id:25},status:i<11?'Starter':'Substitute'}));
+ const e=(id,i,kind,collection,clock,extra={})=>({id,match_event_kind:{name:kind,collection},lineup:rows[i],clock,period:Number(clock.split('+')[0])<=45?'FirstHalf':'SecondHalf',...extra});
+ const events=[
+  e(1,0,'Yellow','booking','35'), // Isma
+  e(2,2,'Yellow','booking','41'), // Carracedo
+  e(3,1,'Card upgrade','var','44',{decision:'cancelled'}), // VAR no es sanción
+  e(4,11,'Tactical','substitution','46',{lineup_off:rows[2]}),
+  e(5,1,'Straight Red','booking','45+2'), // Álex Martín
+  e(6,12,'Tactical','substitution','61',{lineup_off:rows[3]}),
+  e(7,13,'Tactical','substitution','61',{lineup_off:rows[4]}),
+  e(8,14,'Tactical','substitution','61',{lineup_off:rows[5]}),
+  e(9,15,'Tactical','substitution','77',{lineup_off:rows[6]}),
+  e(10,0,'Second Yellow','booking','85'),
+  e(11,15,'Yellow','booking','87')
+ ];
+ const r=s.parseLaligaStats({data:{lineups:{away:{starts:rows.slice(0,11),subs:rows.slice(11)}},stats:{away:{total_red_card:2,second_yellow:1}}},events},t,m,'https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-cordoba-cf-12');
+ assert(r.detail.cards);assert(r.detail.minutes);assert(r.detail.participation);assert.deepEqual(r.warnings,[]);
+ assert.deepEqual([r.detail.players[0].yellow,r.detail.players[0].red,r.detail.players[0].minutes],[2,1,85]);
+ assert.deepEqual([r.detail.players[1].yellow,r.detail.players[1].red,r.detail.players[1].minutes],[0,1,45]);
+ assert.equal(r.detail.players.reduce((n,p)=>n+p.red,0),2);
+ assert.equal(r.detail.players.reduce((n,p)=>n+p.minutes,0),940);
+});
+
+// J9 Tomares-Juvenil A: minutos y dorsales de la ficha oficial; 999
+// en una roja de un suplente incorporado en el 82, posterior al final.
+test('RFEF J9: roja 999 cuenta sin restar minutos y sin alterar las sustituciones',()=>{
+ const t=find('Juvenil A'),m={ownHome:false,ownAway:true};
+ const f=tomaresFixture(),roster=(side,nums)=>nums.map(number=>({number,person:side+number,...(side==='A'?{name:'Jugador A'+number}:{})}));
+ const pairs=[[9,23,60],[7,19,60],[28,11,70],[4,10,82],[17,20,82]].flatMap(([a,b,minute])=>[{person:'A'+a,number:a,direction:'in',minute:String(minute),layout:'rfef'},{person:'A'+b,number:b,direction:'out',minute:null,layout:'rfef'}]);
+ const sections=[
+  f.block('Titulares','home',roster('H',[1,2,3,4,5,6,7,8,9,10,11])),
+  f.block('Suplentes','home',roster('H',[12,13,14,15,16,17,18])),
+  f.block('Tarjetas','home',[f.card('H7',81,'tarj_roja.gif'),f.card('H8',999,'tarj_roja.gif')]),
+  f.block('Titulares','away',roster('A',[13,2,3,5,10,11,14,19,20,21,23])),
+  f.block('Suplentes','away',roster('A',[1,4,6,7,9,17,28])),
+  f.block('Sustituciones','away',pairs),
+  f.block('Tarjetas','away',[f.card('A11',16),f.card('A17',999,'tarj_roja.gif')])
+ ];
+ const r=s.parseFederationStats({sections},t,m,'https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70705583&cod_acta=70705583');
+ assert(r.detail.cards);assert(r.detail.minutes);assert(r.detail.participation);assert.deepEqual(r.warnings,[]);
+ const player=r.detail.players.find(p=>p.name==='Jugador A17');
+ assert.deepEqual([player.yellow,player.red,player.minutes],[0,1,8]);
+ assert.equal(r.detail.players.reduce((n,p)=>n+p.minutes,0),990);
+ // 999 no es un minuto ordinario para sustituciones ni otros códigos anómalos.
+ const bad=structuredClone(sections);bad.at(-2).rows[0].minute='999';
+ assert(!s.parseFederationStats({sections:bad},t,m,url).detail.minutes);
+ const badCard=structuredClone(sections);badCard.at(-1).rows[1].minute='998';
+ const pending=s.parseFederationStats({sections:badCard},t,m,url);
+ assert(!pending.detail.cards);assert(pending.warnings.includes('MINUTO_TARJETA_NO_RECONOCIDO'));
+});
+test('999 equivale al final en ambas federaciones, incluso si hay dos amarillas',()=>{
+ for(const t of [find('Juvenil A'),find('Córdoba B')]){
+  const roster=Array.from({length:11},(_,i)=>({person:'P'+i,name:'Jugador '+i,starter:true}));
+  const r=s.buildStats(t,{ownHome:true},url,roster,[],[{person:'P1',kind:'yellow',minute:'90+4'},{person:'P1',kind:'yellow',minute:'999'}],{subsComplete:true,cardsComplete:true});
+  assert(r.detail.cards);assert(r.detail.minutes);assert.deepEqual([r.detail.players[1].yellow,r.detail.players[1].red,r.detail.players[1].minutes],[2,1,90]);
+ }
+});
+test('goles federativos con minuto 999 se publican en el 90 y se corrige también la caché conservada',()=>{
+ for(const t of [find('Juvenil A'),find('Córdoba B')]){
+  const source=t.provider==='RFEF'?'https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?CodActa=123':url;
+  const m={id:'j9',round:9,date:'2026-11-18',home:'CORDOBA C.F.',away:'RIVAL',score:'2 - 0',ownHome:true,ownAway:false,status:'Resultado publicado'};
+  const p={heading:'Temporada 2026-2027 Jornada 9 18-11-2026',home:m.home,away:m.away,score:[2,0],goals:[{type:'goal',result:[1,0],minute:'90+2',name:'Jugador A'},{type:'goal',result:[2,0],minute:'999',name:'Jugador B'}]};
+  const fresh=g.parseFederationDetails(p,m,t,source);
+  assert.deepEqual(fresh.events.map(e=>e.minute),['90+2','90']);
+  const old={...m,goalDetails:{...fresh,events:fresh.events.map((e,i)=>i===1?{...e,minute:'999'}:e)}};
+  assert.deepEqual(g.restoreDetails(t,[m],[old])[0].goalDetails.events.map(e=>e.minute),['90+2','90']);
+ }
 });
