@@ -4,6 +4,7 @@ const {teams,SEASON}=require('./providers');
 const adapters=require('./adapters');
 const {loadTeam,closeBrowser}=adapters;
 const {restoreDetails,refreshDetails}=require('./goleadores');
+const {refreshHistory}=require('./historico');
 const DATA=process.env.DATA_DIR||path.join(__dirname,'data'),FILE=path.join(DATA,'snapshot.json');
 const empty=()=>({season:SEASON,teams:teams.map(team=>({team,fixtures:{value:null,updatedAt:null,error:null},table:{value:null,updatedAt:null,error:null}})),lastAttempt:null,refreshing:false});
 let snapshot=empty(),run;
@@ -29,7 +30,7 @@ async function refresh(){if(run)return run;snapshot.refreshing=true;snapshot.las
  }
  const fixtures=merge(prev.fixtures,result.fixtures);
  if(Array.isArray(fixtures.value))fixtures.value=restoreDetails(team,fixtures.value,prev.fixtures.value);
- snapshot.teams[i]={team,fixtures,table:merge(prev.table,result.table)};
+ snapshot.teams[i]={...prev,team,fixtures,table:merge(prev.table,result.table)};
  console.log(team.name,':',result.fixtures.value?.length??'error calendario',result.table.value?.length??'error clasificación');
  }};
  // Máximo dos equipos simultáneos para no saturar fuentes federativas.
@@ -48,6 +49,8 @@ async function refresh(){if(run)return run;snapshot.refreshing=true;snapshot.las
  }
  // El enriquecimiento nunca condiciona la publicación de los resultados.
  try{snapshot.goleadores=await refreshDetails(snapshot.teams,adapters,{budgetMs:Math.min(120000,Math.max(0,22*60000-(Date.now()-refreshStarted)))})}catch(e){console.warn('Fichas pendientes:',e.message)}
+  // La evolución histórica se completa progresivamente sin bloquear la publicación.
+ try{snapshot.historico=await refreshHistory(snapshot.teams,adapters,{budgetMs:Math.min(85000,Math.max(0,24*60000-(Date.now()-refreshStarted)))})}catch(e){console.warn('Histórico pendiente:',e.message)}
  }finally{snapshot.refreshing=false;await closeBrowser();await persist();run=null}
  return snapshot;})();return run}
 function get(){return {...snapshot,teams:snapshot.teams.map(x=>({...x,fixtures:{...x.fixtures,stale:!!x.fixtures.error||!!x.fixtures.updatedAt&&Date.now()-Date.parse(x.fixtures.updatedAt)>2*3600000},table:{...x.table,stale:!!x.table.error||!!x.table.updatedAt&&Date.now()-Date.parse(x.table.updatedAt)>2*3600000}}))}}
