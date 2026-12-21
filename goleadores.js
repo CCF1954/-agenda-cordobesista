@@ -17,7 +17,7 @@ const finished=m=>m.status==='Resultado publicado'&&!!scoreParts(m.score)&&m.own
 const sameMatch=(a,b)=>a&&b&&String(a.id)===String(b.id)&&a.date===b.date&&a.round===b.round&&a.score===b.score&&a.status===b.status&&norm(a.home)===norm(b.home)&&norm(a.away)===norm(b.away)&&a.ownHome===b.ownHome&&a.ownAway===b.ownAway;
 const eventOK=e=>e&&['home','away'].includes(e.side)&&['goal','penalty','own-goal'].includes(e.type)&&/^\d{1,3}(?:\+\d{1,2})?$/.test(e.minute)&&(!e.name||(typeof e.name==='string'&&e.name.length<=150));
 function totalsOK(events,score){const s=scoreParts(score);return !!s&&Array.isArray(events)&&events.every(eventOK)&&events.filter(e=>e.side==='home').length===s[0]&&events.filter(e=>e.side==='away').length===s[1]}
-function redact(t,m,events){return events.map(e=>({side:e.side,type:e.type,minute:e.minute,...(canName(t,m,e.side,e.type)&&e.name?{name:e.name}:{})}))}
+function redact(t,m,events){return events.map(e=>({side:e.side,type:e.type,minute:(t.provider==='RFEF'||t.provider==='RFAF')&&String(e.minute)==='999'?'90':e.minute,...(canName(t,m,e.side,e.type)&&e.name?{name:e.name}:{})}))}
 // events siempre coincide con el marcador OFICIAL. scorerEvents solo se incorpora
 // en los dos prebenjamines cuando el acta muestra 10-0/0-10 y enumera todos sus goles.
 function fullCappedEvents(t,m,d){

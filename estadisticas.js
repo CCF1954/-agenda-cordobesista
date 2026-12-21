@@ -2,7 +2,7 @@
 // Estadísticas de la competición liguera. Solo se guardan jugadores del Córdoba CF.
 // La falta de campos no invalida calendarios, resultados, clasificación ni goleadores.
 const VERSION=1; // Formato de datos: conservar las estadísticas ya validadas.
-const QUERY_VERSION=2; // Reintentar fichas pendientes con el nuevo lector de tarjetas.
+const QUERY_VERSION=3; // Reintentar fichas pendientes con el nuevo lector de tarjetas.
 const long=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino','juvenil-a','juvenil-b']);
 const senior=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino']);
 // Activación voluntaria: la rama main puede recibir los archivos sin que
@@ -15,9 +15,15 @@ const clean=x=>String(x??'').normalize('NFC').replace(/\s+/g,' ').trim();
 const normal=x=>clean(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const nameOK=x=>typeof x==='string'&&clean(x).length>1&&clean(x).length<=150&&/\p{L}/u.test(x)&&!/^(?:sin nombre|desconocido|no identificado|jugador|futbolista)$/i.test(clean(x));
 const stamp=x=>/^\d{1,3}(?:\+\d{1,2})?$/.test(String(x??''))&&Number(String(x).split('+')[0])<=120;
+// Las actas federativas usan 999 para incidencias fuera del tiempo
+// reglamentario (incluida una expulsión después del final observada en RFEF).
+// Conservar el orden con 90+N, pero no descontar minutos del partido.
+const isFederation=t=>t.provider==='RFEF'||t.provider==='RFAF';
+const endCard=(t,x)=>isFederation(t)&&String(x)==='999';
+const cardStamp=(t,x)=>stamp(x)||endCard(t,x);
 const timeValue=x=>{const [m,a]=String(x).split('+').map(Number);return m+(a||0)/100};
 const regulatory=x=>Math.min(90,Number(String(x).split('+')[0]));
-const knownCard=icon=>{const s=clean(icon).toLowerCase();if(s==='tarj_amar.gif'||s==='yellow'||s==='yellowcard')return 'yellow';if(s==='tarj_roja.gif'||s==='red'||s==='redcard')return 'red';if(/^(?:secondyellow|secondyellowcard|yellowred|doubleyellow|2ndyellow|tarj_(?:doble_amar|segunda_amar|2amar)\.gif)$/.test(s.replace(/[ -]/g,'')))return 'second-yellow';return null};
+const knownCard=icon=>{const s=clean(icon).toLowerCase();if(s==='tarj_amar.gif'||s==='yellow'||s==='yellowcard')return 'yellow';if(s==='tarj_roja.gif'||s==='red'||s==='redcard'||s==='straightred'||s==='straight red')return 'red';if(/^(?:secondyellow|secondyellowcard|yellowred|doubleyellow|2ndyellow|tarj_(?:doble_amar|segunda_amar|2amar)\.gif)$/.test(s.replace(/[ -]/g,'')))return 'second-yellow';return null};
 const warning=(arr,code)=>{if(!arr.includes(code))arr.push(code)};
 const validBool=x=>x===true||x===false;
 function validStats(d,t,m){
@@ -74,7 +80,7 @@ function buildStats(t,m,url,roster,pairs,events,{subsComplete=false,cardsComplet
  // y hace independiente el orden de filas del mismo minuto.
  const eventsByPerson=new Map(),keys=new Set();
  for(const ev of events){
-  if(!cardCounts.has(ev.person)||!stamp(ev.minute)||!['yellow','red','second-yellow'].includes(ev.kind)){
+  if(!cardCounts.has(ev.person)||!cardStamp(t,ev.minute)||!['yellow','red','second-yellow'].includes(ev.kind)){
    cardsComplete=false;warning(warnings,'TARJETA_NO_INEQUIVOCA');continue
   }
   const key=ev.person+'|'+ev.minute+'|'+ev.kind;
@@ -120,7 +126,7 @@ function buildStats(t,m,url,roster,pairs,events,{subsComplete=false,cardsComplet
  let minutes=false;
  if(wantsMinutes(t)&&subsComplete&&cardsComplete&&cardTimelineOK){
   const active=new Map(roster.filter(p=>p.starter).map(p=>[p.person,0])),ever=new Set(active.keys()),mins=new Map(roster.map(p=>[p.person,0]));
-  const exp=[...cardCounts.entries()].filter(([,p])=>p.red).map(([person,p])=>({kind:'red',person,minute:p.redAt}));
+  const exp=[...cardCounts.entries()].filter(([,p])=>p.red&&!endCard(t,p.redAt)).map(([person,p])=>({kind:'red',person,minute:p.redAt}));
   const timeline=[...pairs.map(x=>({...x,kind:'sub'})),...exp];let ok=timeline.every(x=>stamp(x.minute)&&Number(String(x.minute).split('+')[0])<=90);
   // Si a una misma persona le afecta un cambio y una expulsión exactamente en
   // el mismo minuto y la fuente no indica el orden, no calcular minutos.
@@ -253,7 +259,8 @@ function parseFederationStats(structure,t,m,url){
    if(sides.length!==1){cardOK=false;warning(warnings,'IDENTIDAD_TARJETA');continue}
    if(sides[0]!==ownSide)continue;
    const kind=knownCard(r.icon);
-   if(!kind||!stamp(r.minute)){cardOK=false;warning(warnings,'ICONO_TARJETA_NO_RECONOCIDO');continue}
+   if(!kind){cardOK=false;warning(warnings,'ICONO_TARJETA_NO_RECONOCIDO');continue}
+   if(!cardStamp(t,r.minute)){cardOK=false;warning(warnings,'MINUTO_TARJETA_NO_RECONOCIDO');continue}
    cards.push({person:r.person,kind,minute:r.minute});
   }
  }
@@ -330,6 +337,9 @@ function parseLaligaStats(p,t,m,url){
  const pairs=[],cards=[],ids=new Set();let subOK=Array.isArray(p?.events),cardOK=subOK;
  for(const e of p?.events||[]){
   const kind=e?.match_event_kind,c=clean(kind?.collection).toLowerCase();
+  // Los eventos VAR/comentarios no son sanciones finales: en J12 coexistía
+  // un «Card upgrade / cancelled» con una roja confirmada y dos expulsiones
+  // en las estadísticas finales. Usar las tarjetas oficiales (booking/card).
   if(!['substitution','booking','card'].includes(c))continue;
   const id=String(e.id??''),side=e?.lineup?.team?.id??e?.lineup_off?.team?.id??e?.team?.id??e?.team_id??e?.coach?.team?.id;
   if(side!=null&&String(side)!==teamId)continue;
