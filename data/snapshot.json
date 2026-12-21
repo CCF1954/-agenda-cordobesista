@@ -4708,7 +4708,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:50.703Z",
+        "updatedAt": "2026-12-21T07:42:11.651Z",
         "error": null
       }
     },
@@ -8500,7 +8500,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T06:10:31.999Z",
+        "updatedAt": "2026-12-21T07:41:52.360Z",
         "error": null
       },
       "table": {
@@ -8722,7 +8722,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:32.004Z",
+        "updatedAt": "2026-12-21T07:41:52.363Z",
         "error": null
       }
     },
@@ -9568,7 +9568,7 @@
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
-              "verifiedAt": "2026-12-20T07:39:10.722Z",
+              "verifiedAt": "2026-12-21T07:43:09.385Z",
               "lineup": true,
               "participation": true,
               "cards": false,
@@ -9720,7 +9720,7 @@
                 }
               ]
             },
-            "statsAttemptAt": "2026-12-20T07:39:07.200Z",
+            "statsAttemptAt": "2026-12-21T07:43:05.617Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699906&cod_acta=70699906",
             "goalDetails": {
@@ -9737,7 +9737,7 @@
                   "minute": "58"
                 }
               ],
-              "verifiedAt": "2026-12-20T07:39:10.379Z"
+              "verifiedAt": "2026-12-21T07:43:09.059Z"
             },
             "goalAttemptAt": "2026-12-19T10:53:04.634Z",
             "goalAttemptVersion": 2
@@ -11169,7 +11169,7 @@
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699961&cod_acta=70699961",
-              "verifiedAt": "2026-12-21T04:44:44.457Z",
+              "verifiedAt": "2026-12-21T07:42:53.269Z",
               "lineup": true,
               "participation": true,
               "cards": false,
@@ -11321,7 +11321,7 @@
                 }
               ]
             },
-            "statsAttemptAt": "2026-12-21T04:44:40.111Z",
+            "statsAttemptAt": "2026-12-21T07:42:49.000Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70699961&cod_acta=70699961",
             "goalDetails": {
@@ -11338,7 +11338,7 @@
                   "minute": "35"
                 }
               ],
-              "verifiedAt": "2026-12-21T04:44:44.127Z"
+              "verifiedAt": "2026-12-21T07:42:52.939Z"
             },
             "goalAttemptAt": "2026-12-20T18:04:58.308Z",
             "goalAttemptVersion": 2
@@ -11552,7 +11552,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T06:10:46.681Z",
+        "updatedAt": "2026-12-21T07:42:06.749Z",
         "error": null
       },
       "table": {
@@ -11726,7 +11726,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:46.683Z",
+        "updatedAt": "2026-12-21T07:42:06.751Z",
         "error": null
       }
     },
@@ -14304,7 +14304,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T06:10:49.477Z",
+        "updatedAt": "2026-12-21T07:42:09.552Z",
         "error": null
       },
       "table": {
@@ -14478,7 +14478,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:49.480Z",
+        "updatedAt": "2026-12-21T07:42:09.553Z",
         "error": null
       }
     },
@@ -17758,7 +17758,7 @@
             "id": "juvenil-a-j17",
             "date": "2026-12-20",
             "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
-            "statsAttemptAt": "2026-12-21T04:44:48.398Z",
+            "statsAttemptAt": "2026-12-21T07:42:57.108Z",
             "statsAttemptVersion": 1,
             "goalDetails": {
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
@@ -18263,7 +18263,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:22.272Z",
+        "updatedAt": "2026-12-21T07:42:42.308Z",
         "error": null
       }
     },
@@ -21238,7 +21238,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:10:53.258Z",
+        "updatedAt": "2026-12-21T07:42:14.003Z",
         "error": null
       },
       "table": {
@@ -21436,7 +21436,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:53.259Z",
+        "updatedAt": "2026-12-21T07:42:14.004Z",
         "error": null
       }
     },
@@ -24704,7 +24704,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:10:55.756Z",
+        "updatedAt": "2026-12-21T07:42:16.257Z",
         "error": null
       },
       "table": {
@@ -24902,7 +24902,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:55.757Z",
+        "updatedAt": "2026-12-21T07:42:16.258Z",
         "error": null
       }
     },
@@ -28052,7 +28052,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:10:58.301Z",
+        "updatedAt": "2026-12-21T07:42:18.522Z",
         "error": null
       },
       "table": {
@@ -28250,7 +28250,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:10:58.303Z",
+        "updatedAt": "2026-12-21T07:42:18.523Z",
         "error": null
       }
     },
@@ -30738,7 +30738,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:00.979Z",
+        "updatedAt": "2026-12-21T07:42:20.788Z",
         "error": null
       },
       "table": {
@@ -30912,7 +30912,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:00.980Z",
+        "updatedAt": "2026-12-21T07:42:20.790Z",
         "error": null
       }
     },
@@ -34156,7 +34156,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:03.507Z",
+        "updatedAt": "2026-12-21T07:42:22.927Z",
         "error": null
       },
       "table": {
@@ -34354,7 +34354,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:03.509Z",
+        "updatedAt": "2026-12-21T07:42:22.929Z",
         "error": null
       }
     },
@@ -37434,7 +37434,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:06.044Z",
+        "updatedAt": "2026-12-21T07:42:25.062Z",
         "error": null
       },
       "table": {
@@ -37620,7 +37620,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:06.046Z",
+        "updatedAt": "2026-12-21T07:42:25.063Z",
         "error": null
       }
     },
@@ -39998,7 +39998,7 @@
             "statsDetails": {
               "version": 1,
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748198&cod_acta=2748198",
-              "verifiedAt": "2026-12-21T04:44:55.134Z",
+              "verifiedAt": "2026-12-21T07:43:05.205Z",
               "lineup": true,
               "participation": false,
               "cards": false,
@@ -40150,7 +40150,7 @@
                 }
               ]
             },
-            "statsAttemptAt": "2026-12-21T04:44:51.652Z",
+            "statsAttemptAt": "2026-12-21T07:43:00.378Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2748198&cod_acta=2748198",
             "goalDetails": {
@@ -40173,7 +40173,7 @@
                   "name": "LINARES RODRIGUEZ, LUISA"
                 }
               ],
-              "verifiedAt": "2026-12-21T04:44:54.820Z"
+              "verifiedAt": "2026-12-21T07:43:04.889Z"
             },
             "goalAttemptAt": "2026-12-20T11:44:46.832Z",
             "goalAttemptVersion": 2
@@ -40467,7 +40467,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:08.600Z",
+        "updatedAt": "2026-12-21T07:42:27.334Z",
         "error": null
       },
       "table": {
@@ -40665,7 +40665,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:08.601Z",
+        "updatedAt": "2026-12-21T07:42:27.335Z",
         "error": null
       }
     },
@@ -43073,7 +43073,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:11.152Z",
+        "updatedAt": "2026-12-21T07:42:29.490Z",
         "error": null
       },
       "table": {
@@ -43259,7 +43259,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:11.153Z",
+        "updatedAt": "2026-12-21T07:42:29.492Z",
         "error": null
       }
     },
@@ -45846,7 +45846,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:13.642Z",
+        "updatedAt": "2026-12-21T07:42:31.599Z",
         "error": null
       },
       "table": {
@@ -46032,7 +46032,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:13.643Z",
+        "updatedAt": "2026-12-21T07:42:31.601Z",
         "error": null
       }
     },
@@ -48217,7 +48217,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:16.127Z",
+        "updatedAt": "2026-12-21T07:42:33.727Z",
         "error": null
       },
       "table": {
@@ -48415,7 +48415,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:16.128Z",
+        "updatedAt": "2026-12-21T07:42:33.727Z",
         "error": null
       }
     },
@@ -50758,7 +50758,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:18.697Z",
+        "updatedAt": "2026-12-21T07:42:35.875Z",
         "error": null
       },
       "table": {
@@ -50956,7 +50956,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:18.699Z",
+        "updatedAt": "2026-12-21T07:42:35.876Z",
         "error": null
       }
     },
@@ -53085,7 +53085,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:21.184Z",
+        "updatedAt": "2026-12-21T07:42:38.032Z",
         "error": null
       },
       "table": {
@@ -53259,7 +53259,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:21.186Z",
+        "updatedAt": "2026-12-21T07:42:38.033Z",
         "error": null
       }
     },
@@ -55260,7 +55260,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:23.706Z",
+        "updatedAt": "2026-12-21T07:42:40.205Z",
         "error": null
       },
       "table": {
@@ -55422,7 +55422,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:23.708Z",
+        "updatedAt": "2026-12-21T07:42:40.206Z",
         "error": null
       }
     },
@@ -56238,10 +56238,10 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=20954267&codgrupo=49640679",
             "id": "prebenjamin-a-j12",
             "date": "2026-12-19",
-            "statsAttemptAt": "2026-12-21T04:44:32.763Z",
+            "statsAttemptAt": "2026-12-21T07:42:44.480Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739603&cod_acta=2739603",
-            "goalAttemptAt": "2026-12-21T06:11:26.380Z",
+            "goalAttemptAt": "2026-12-21T07:42:44.480Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -56538,7 +56538,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:24.919Z",
+        "updatedAt": "2026-12-21T07:42:42.313Z",
         "error": null
       },
       "table": {
@@ -56712,7 +56712,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:24.920Z",
+        "updatedAt": "2026-12-21T07:42:42.314Z",
         "error": null
       }
     },
@@ -57611,10 +57611,10 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=28563788&codgrupo=49641265",
             "id": "prebenjamin-b-j12",
             "date": "2026-12-19",
-            "statsAttemptAt": "2026-12-21T04:44:44.863Z",
+            "statsAttemptAt": "2026-12-21T07:42:53.676Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2740856&cod_acta=2740856",
-            "goalAttemptAt": "2026-12-21T06:11:31.269Z",
+            "goalAttemptAt": "2026-12-21T07:42:53.676Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -57907,7 +57907,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T06:11:26.362Z",
+        "updatedAt": "2026-12-21T07:42:44.463Z",
         "error": null
       },
       "table": {
@@ -58093,12 +58093,12 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T06:11:26.363Z",
+        "updatedAt": "2026-12-21T07:42:44.463Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-21T06:10:28.698Z",
+  "lastAttempt": "2026-12-21T07:41:49.628Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 2,
@@ -58115,15 +58115,51 @@
         "equipo": "Prebenjamín B",
         "jornada": 12,
         "motivo": "Acta no coincide con el partido"
+      },
+      {
+        "equipo": "Juvenil A",
+        "jornada": 17,
+        "motivo": "Acta no coincide con el partido"
       }
     ],
     "estadisticas": {
-      "consultados": 0,
-      "alineaciones": 0,
+      "consultados": 6,
+      "alineaciones": 3,
       "tarjetas": 0,
       "minutos": 0,
-      "pendientes": 0,
-      "diagnostico": []
+      "pendientes": 6,
+      "diagnostico": [
+        {
+          "equipo": "Prebenjamín A",
+          "jornada": 12,
+          "motivo": "ACTA_NO_DISPONIBLE"
+        },
+        {
+          "equipo": "Córdoba Femenino",
+          "jornada": 13,
+          "motivo": "IDENTIDAD_TARJETA, MINUTOS_PENDIENTES, TARJETAS_PENDIENTES"
+        },
+        {
+          "equipo": "Prebenjamín B",
+          "jornada": 12,
+          "motivo": "ACTA_NO_DISPONIBLE"
+        },
+        {
+          "equipo": "Juvenil A",
+          "jornada": 17,
+          "motivo": "ACTA_NO_DISPONIBLE"
+        },
+        {
+          "equipo": "Infantil Femenino",
+          "jornada": 12,
+          "motivo": "IDENTIDAD_TARJETA, TARJETAS_PENDIENTES"
+        },
+        {
+          "equipo": "Córdoba Femenino",
+          "jornada": 5,
+          "motivo": "IDENTIDAD_TARJETA, MINUTOS_PENDIENTES, TARJETAS_PENDIENTES"
+        }
+      ]
     }
   }
 }
