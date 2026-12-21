@@ -3,6 +3,7 @@ const fs=require('node:fs/promises');
 const store=require('./store');
 const {teams,SEASON}=require('./providers');
 const stats=require('./estadisticas');
+const pro=require('./contraste-rfef');
 const path=require('node:path');
 const dataDir=process.env.DATA_DIR||path.join(__dirname,'data');
 async function main(){
@@ -24,7 +25,10 @@ async function main(){
  });
  const complete=rows.filter(x=>x.calendarioActualizado&&x.clasificacionActualizada).length;
  const known=rows.filter(x=>x.partidos!==null&&x.clasificacion!==null).length;
- const audit={temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null,estadisticas:result.goleadores?.estadisticas||null};
+ const first=result.teams.find(x=>x.team.id==='cordoba-cf');
+ const played=(first?.fixtures?.value||[]).filter(m=>m.status==='Resultado publicado'&&m.score);
+ const coverage={partidos:played.length,goles:played.filter(pro.verifiedGoals).length,tarjetas:played.filter(m=>pro.verifiedCards(m,first.team)).length};
+ const audit={contrasteOficial:coverage,temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null,estadisticas:result.goleadores?.estadisticas||null};
  await fs.writeFile(path.join(dataDir,'auditoria.json'),JSON.stringify(audit,null,2));
  const g=result.goleadores||{};
  const details=['Consultadas en esta ejecución: **'+(g.consultados||0)+'** · validadas: **'+(g.validados||0)+'** · pendientes tras consulta: **'+(g.pendientes||0)+'**.',...(g.fuentesAplazadas?.length?['Actas aplazadas por disponibilidad de fuente: '+g.fuentesAplazadas.join(', ')+'.']:[]),...(g.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo)];
@@ -42,6 +46,12 @@ async function main(){
    ...rows.map(r=>'| '+r.equipo+' | '+r.alineacionesVerificadas+'/'+r.partidosFinalizados+' | '+r.tarjetasVerificadas+'/'+r.partidosFinalizados+' | '+r.participacionCompleta+'/'+r.partidosFinalizados+' | '+(r.minutosSolicitados?r.minutosVerificados+'/'+r.partidosFinalizados:'—')+' |'),
    '',...(est.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo));
  }
+ const cr=g.contrasteRFEF||{};
+ md.push('','### Contraste oficial RFEF · Córdoba CF','',
+  'Actas consultadas en esta ejecución: **'+(cr.consultadas||0)+'** · goles contrastados: **'+(cr.goles||0)+'** · tarjetas contrastadas: **'+(cr.tarjetas||0)+'** · pendientes tras consulta: **'+(cr.pendientes||0)+'**.',
+  'Cobertura acumulada de las actas RFEF: goles **'+coverage.goles+'/'+coverage.partidos+'** · tarjetas **'+coverage.tarjetas+'/'+coverage.partidos+'**.',
+  'El contraste pendiente conserva los datos previos disponibles de LALIGA. Las tarjetas y los goles ya contrastados no se sustituyen por una lectura LALIGA posterior.',
+  '',...(cr.diagnostico||[]).map(d=>'- '+(d.jornada?'J'+d.jornada+': ':'')+d.motivo));
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');
  console.log('Cobertura actualizada:',complete+'/'+teams.length,'| Cobertura disponible:',known+'/'+teams.length);
 }

@@ -220,7 +220,7 @@ function readFederationStats({home,away,ownSide}){
  }
  return {sections:records,staff:[...staff],headingCounts:Object.fromEntries([...wanted.values()].map(s=>[s,records.filter(r=>r.section===s).length]))};
 }
-function parseFederationStats(structure,t,m,url){
+function parseFederationStats(structure,t,m,url,includeInputs=false){
  const all=structure?.sections||[],lineups={home:[],away:[]},ownSide=m.ownHome?'home':'away',warnings=[];
  for(const label of ['Titulares','Suplentes']){
   const blocks=all.filter(s=>s.section===label);if(blocks.length!==2)return {detail:null,warnings:['SECCIONES_ALINEACION_INCOMPLETAS']};
@@ -268,7 +268,9 @@ function parseFederationStats(structure,t,m,url){
  // Las categorías de cambios volantes carecen habitualmente de su registro.
  // Nunca atribuir una aparición a todos los suplentes por figurar en acta.
  const subsComplete=wantsMinutes(t)&&subOK&&(ownBlock||absentBench);
- return buildStats(t,m,url,own,pairs,cards,{subsComplete,cardsComplete:cardOK,warnings});
+ const result=buildStats(t,m,url,own,pairs,cards,{subsComplete,cardsComplete:cardOK,warnings});
+ // Solo se exponen internamente los jugadores propios para el contraste profesional.
+ return includeInputs?{...result,inputs:{roster:own,pairs,cards}}:result;
 }
 function llRoleKey(k){
  const n=normal(k);
@@ -288,7 +290,9 @@ function llPerson(v){
  const person=v?.person||v?.player?.person||v?.player||v?.lineup?.person||null;
  if(!person||typeof person!=='object')return null;
  const name=clean(person.nickname||person.name||person.full_name||person.fullName);
- return nameOK(name)?{name,person:person.id!==undefined&&person.id!==null?'ID'+String(person.id):'N'+normal(name)}:null;
+ const number=Number(v?.shirt_number??v?.shirtNumber??v?.number);
+ return nameOK(name)?{name,person:person.id!==undefined&&person.id!==null?'ID'+String(person.id):'N'+normal(name),
+  ...(Number.isInteger(number)&&number>0&&number<1000?{number}:{}),fullName:clean(person.name||person.full_name||person.fullName||name)}:null;
 }
 function llRoster(data,teamId){
  if(!data||typeof data!=='object')return null;
@@ -312,8 +316,8 @@ function llRoster(data,teamId){
 // La ficha nacional expone data.lineups.home/away y eventos con lineup y lineup_off.
 // Se aceptan exclusivamente roles de titular/suplente inequívocos. Si el proveedor
 // cambia su estructura se mantiene el dato pendiente, no se deducen titulares.
-function parseLaligaStats(p,t,m,url){
- const ownSide=m.ownHome?'home':'away',teamId=String(t.teamCode),warnings=[];
+function extractLaligaRoster(p,t,m){
+ const ownSide=m.ownHome?'home':'away',teamId=String(t.teamCode);
  const direct=p?.data?.lineups?.[ownSide],fallback=p?.lineups?.[ownSide]||p?.match?.lineups?.[ownSide];
  let roster=llRoster(direct,teamId)||llRoster(fallback,teamId);
  if(!roster){
@@ -321,6 +325,10 @@ function parseLaligaStats(p,t,m,url){
   const layout=p?.data?.lineups;const alternatives=[layout?.[ownSide==='home'?'local':'visitor'],p?.data?.[ownSide]?.lineups,p?.data?.[ownSide]?.lineup];
   for(const group of alternatives){roster=llRoster(group,teamId);if(roster)break}
  }
+ return roster;
+}
+function parseLaligaStats(p,t,m,url,officialCards=null){
+ const teamId=String(t.teamCode),warnings=[],roster=extractLaligaRoster(p,t,m);
  if(!roster)return {detail:null,warnings:['LALIGA_ALINEACION_NO_RECONOCIDA']};
  const byId=new Map(roster.map(r=>[r.person,r])),byName=new Map(roster.map(r=>[normal(r.name),r]));
  const matchPerson=v=>{const person=llPerson(v);if(!person)return null;return byId.get(person.person)||byName.get(normal(person.name))||null};
@@ -334,7 +342,8 @@ function parseLaligaStats(p,t,m,url){
   // No confundir a un técnico con un jugador homónimo con ID diferente.
   return {known:!!id||nameOK(name),player:found&&(!id||!found.person.startsWith('ID'))?found:null};
  };
- const pairs=[],cards=[],ids=new Set();let subOK=Array.isArray(p?.events),cardOK=subOK;
+ const authoritative=Array.isArray(officialCards);
+ const pairs=[],cards=authoritative?[...officialCards]:[],ids=new Set();let subOK=Array.isArray(p?.events),cardOK=authoritative||subOK;
  for(const e of p?.events||[]){
   const kind=e?.match_event_kind,c=clean(kind?.collection).toLowerCase();
   // Los eventos VAR/comentarios no son sanciones finales: en J12 coexistía
@@ -344,6 +353,7 @@ function parseLaligaStats(p,t,m,url){
   const id=String(e.id??''),side=e?.lineup?.team?.id??e?.lineup_off?.team?.id??e?.team?.id??e?.team_id??e?.coach?.team?.id;
   if(side!=null&&String(side)!==teamId)continue;
   if(c!=='substitution'){
+   if(authoritative)continue; // El acta ya validó las tarjetas de todo el once y banquillo.
    let identity=cardIdentity(e.lineup);if(!identity.known)identity=cardIdentity({person:e.person||e.coach?.person||e.coach});
    // Con alineaciones inequívocas, una identidad que no figura en ellas es
    // personal ajeno a los jugadores del partido. No afecta al recuento.
@@ -359,6 +369,6 @@ function parseLaligaStats(p,t,m,url){
   if(!player||!off||String(e.lineup_off?.team?.id)!==teamId||!stamp(minute)||player.person===off.person){subOK=false;warning(warnings,'LALIGA_CAMBIO_NO_INEQUIVOCO');continue}
   pairs.push({in:player.person,out:off.person,minute});
  }
- const result=buildStats(t,m,url,roster,pairs,cards,{subsComplete:subOK,cardsComplete:cardOK,warnings});return result;
+ const result=buildStats(authoritative?{...t,provider:'RFEF'}:t,m,url,roster,pairs,cards,{subsComplete:subOK,cardsComplete:cardOK,warnings});return result;
 }
-module.exports={VERSION,QUERY_VERSION,allows,wantsMinutes,validStats,sanitized,complete,mergeStats,readFederationStats,parseFederationStats,parseLaligaStats,buildStats,llRoster,knownCard};
+module.exports={VERSION,QUERY_VERSION,allows,wantsMinutes,validStats,sanitized,complete,mergeStats,readFederationStats,parseFederationStats,parseLaligaStats,buildStats,llRoster,extractLaligaRoster,knownCard};
