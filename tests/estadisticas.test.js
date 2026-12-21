@@ -9,11 +9,11 @@ function parse(c){const t=find(c.team),m={ownHome:c.ownSide==='home',ownAway:c.o
 test('siete muestras reales anonimizadas: alineaciones, sustituciones, tarjetas y cobertura',()=>{
  for(const a of audit){const r=parse(a);assert(r.detail,a.team);assert.equal(r.detail.players.filter(p=>p.starter).length,11);assert(r.detail.players.every(p=>p.name.startsWith('Jugador ')));
   if(['Córdoba B','Senior B Femenino','Juvenil A','Juvenil B'].includes(a.team)){assert(r.detail.cards,a.team);assert(r.detail.minutes,a.team);assert.equal(r.detail.players.reduce((n,p)=>n+p.minutes,0),990)}
-  if(a.team==='Córdoba Femenino'){assert.equal(r.detail.cards,false);assert.equal(r.detail.minutes,false);assert.equal(r.detail.participation,true)}
+  if(a.team==='Córdoba Femenino'){assert.equal(r.detail.cards,true);assert.equal(r.detail.minutes,true);assert.equal(r.detail.participation,true)}
   if(['Cadete A','Infantil B'].includes(a.team)){assert.equal(r.detail.minutes,false);assert.equal(r.detail.participation,false);assert(r.detail.players.some(p=>p.played===null))}
  }
 });
-test('solo excluye la tarjeta de un miembro del cuerpo técnico si figura identificado expresamente',()=>{
+test('excluye las tarjetas de quien no figura entre titulares o suplentes',()=>{
  const a=JSON.parse(JSON.stringify(audit.find(x=>x.team==='Córdoba Femenino')));a.staff=['J37'];const r=parse(a);assert(r.detail.cards);assert(r.detail.minutes);assert.equal(r.detail.players.reduce((n,p)=>n+p.minutes,0),990);assert(!r.detail.players.some(p=>p.name==='Jugador J37'));
 });
 test('expulsión por dos amarillas y minutos reglamentarios; no duplica roja posterior',()=>{
@@ -45,5 +45,91 @@ test('reutiliza una ficha con goles verificados para enriquecer estadísticas y 
  const t=find('Juvenil B'),m={id:'j1',status:'Resultado publicado',date:'2026-12-19',round:1,score:'0 - 0',ownHome:true,ownAway:false,goalDetails:{source:url,events:[],verifiedAt:'2026-12-19T13:00:00Z'}};
  const now=Date.parse('2026-12-19T14:00:00Z'),x={team:t,fixtures:{value:[m],updatedAt:new Date(now).toISOString()},table:{value:[],updatedAt:new Date(now).toISOString()}};
  let q=g.planDetails([x],now,12).selected.RFAF;assert.equal(q.length,1);assert.equal(q[0].goalDue,false);assert.equal(q[0].needStats,true);
- m.statsAttemptAt=new Date(now).toISOString();m.statsAttemptVersion=s.VERSION;assert.equal(g.planDetails([x],now,12).selected.RFAF.length,0);
+ m.statsAttemptAt=new Date(now).toISOString();m.statsAttemptVersion=s.QUERY_VERSION;assert.equal(g.planDetails([x],now,12).selected.RFAF.length,0);
+});
+
+// Acta RFAF 2639702, Jornada 3 (Tomares-Córdoba B). Datos deportivos
+// observados, con identificadores de prueba en lugar de nombres.
+function tomaresFixture(){
+ const t=find('Córdoba B'),m={id:'cordoba-b-j3',round:3,date:'2026-09-20',home:'U.D. TOMARES',away:'CORDOBA C.F.',score:'2 - 0',status:'Resultado publicado',ownHome:false,ownAway:true};
+ const block=(section,sideHint,rows)=>({section,sideHint,rows,rowCount:rows.length,unrecognized:0});
+ const roster=(side,nums)=>nums.map(number=>({number,person:side+number,...(side==='A'?{name:'Jugador A'+number}:{})}));
+ const card=(person,minute,icon='tarj_amar.gif')=>({person,minute:String(minute),icon});
+ const pairs=[[6,16,46],[17,7,46],[28,4,46],[9,29,61],[23,21,80]].flatMap(([a,b,minute])=>[{person:'A'+a,number:a,direction:'in',minute:null,layout:'rfaf'},{person:'A'+b,number:b,direction:'out',minute:String(minute),layout:'rfaf'}]);
+ const sections=[
+  block('Titulares','home',roster('H',[13,3,5,6,7,10,11,14,18,20,22])),
+  block('Suplentes','home',roster('H',[1,4,8,12,15,19,21,23,25])),
+  block('Tarjetas','home',[card('H11',39),card('H14',82)]),
+  block('Titulares','away',roster('A',[1,2,4,5,7,11,16,18,20,21,29])),
+  block('Suplentes','away',roster('A',[26,3,6,9,17,23,28])),
+  block('Sustituciones','away',pairs),
+  block('Tarjetas','away',[card('A20',15),card('A20',18),card('TECNICO',26),card('A16',42),card('A18',50)])
+ ];
+ return {t,m,structure:{sections,staff:[]},card,block,url:'https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639702&cod_acta=2639702'};
+}
+test('Acta real J3: doble amarilla 15 y 18, sin roja explícita, entrenador 26 no cuenta',()=>{
+ const f=tomaresFixture(),r=s.parseFederationStats(f.structure,f.t,f.m,f.url);
+ assert(r.detail.cards);assert(r.detail.minutes);assert(r.detail.participation);
+ const player=r.detail.players.find(p=>p.name==='Jugador A20');
+ assert.equal(player.yellow,2);assert.equal(player.red,1);assert.equal(player.minutes,18);
+ assert.equal(r.detail.players.reduce((n,p)=>n+p.yellow,0),4);
+ assert.equal(r.detail.players.reduce((n,p)=>n+p.red,0),1);
+ assert.equal(r.detail.players.reduce((n,p)=>n+p.minutes,0),918);
+ assert(!JSON.stringify(r.detail).includes('TECNICO'));assert.deepEqual(r.warnings,[]);
+});
+test('segunda amarilla con/sin icono explícito de roja, orden indistinto, o fila combinada',()=>{
+ const roster=Array.from({length:11},(_,i)=>({person:'P'+i,name:'Jugador '+i,starter:true}));
+ const t=find('Córdoba B'),m={ownHome:true,ownAway:false};
+ const ev=(kind,minute)=>({person:'P1',kind,minute:String(minute)});
+ for(const events of [
+  [ev('yellow',15),ev('yellow',18)],
+  [ev('yellow',15),ev('red',18),ev('yellow',18)],
+  [ev('yellow',15),ev('yellow',18),ev('red',19)],
+  [ev('yellow',15),ev('second-yellow',18),ev('red',18)],
+  [ev('yellow',15),ev('yellow',18),ev('second-yellow',18),ev('red',18)],
+  [ev('second-yellow',18)],
+  [ev('yellow',18),ev('yellow',18)]
+ ]){
+  const r=s.buildStats(t,m,url,roster,[],events,{subsComplete:true,cardsComplete:true});
+  assert(r.detail.cards);assert(r.detail.minutes);
+  assert.deepEqual([r.detail.players[1].yellow,r.detail.players[1].red,r.detail.players[1].minutes],[2,1,18]);
+ }
+ const direct=s.buildStats(t,m,url,roster,[],[ev('yellow',15),ev('red',18)],{subsComplete:true,cardsComplete:true});
+ assert.deepEqual([direct.detail.players[1].yellow,direct.detail.players[1].red],[1,1]);
+ const inconsistent=s.buildStats(t,m,url,roster,[],[ev('red',15),ev('yellow',18),ev('yellow',19)],{subsComplete:true,cardsComplete:true});
+ assert(inconsistent.detail.cards);assert(!inconsistent.detail.minutes);
+});
+test('descarta tarjetas de personal no alineado en las 19 categorías federadas; no confunde suplentes y rivales',()=>{
+ for(const t of teams.filter(t=>t.provider!=='LALIGA')){
+  const n=/^(alevin|benjamin|prebenjamin)-/.test(t.id)?7:11;
+  const f=tomaresFixture(),make=(side,start,num)=>Array.from({length:num},(_,i)=>({person:side+(start+i),number:start+i,...(side==='A'?{name:'Jugador '+side+(start+i)}:{})}));
+  const sections=[f.block('Titulares','home',make('H',1,n)),f.block('Suplentes','home',make('H',21,2)),f.block('Titulares','away',make('A',1,n)),f.block('Suplentes','away',make('A',21,2)),f.block('Tarjetas','away',[f.card('A1',15),f.card('A1',18),f.card('A21',36),f.card('TECNICO',26),f.card('TECNICO2',50,'tarj_roja.gif'),f.card('H1',40)])];
+  const r=s.parseFederationStats({sections,staff:[]},t,f.m,f.url);
+  assert(r.detail.cards,t.name);assert.equal(r.detail.players.find(p=>p.name==='Jugador A1').yellow,2);assert.equal(r.detail.players.find(p=>p.name==='Jugador A1').red,1);
+  assert.equal(r.detail.players.find(p=>p.name==='Jugador A21').yellow,1);assert(!JSON.stringify(r.detail).includes('TECNICO'));
+ }
+});
+test('fila ilegible y nombre ambiguo todavía impiden validar; no se inventan ceros',()=>{
+ let f=tomaresFixture();f.structure.sections.at(-1).unrecognized=1;assert(!s.parseFederationStats(f.structure,f.t,f.m,f.url).detail.cards);
+ f=tomaresFixture();f.structure.sections[0].rows[0].person='A20';assert(!s.parseFederationStats(f.structure,f.t,f.m,f.url).detail.cards);
+});
+test('LALIGA: ignora técnicos no alineados, conserva tarjetas de suplentes y doble amarilla',()=>{
+ const t=teams[0],m={ownHome:true,ownAway:false};
+ const player=i=>({person:{id:i,nickname:'Jugador '+i},team:{id:25}});
+ const rows=Array.from({length:14},(_,i)=>player(i+1));
+ const booking=(id,person,kind,minute)=>({id,match_event_kind:{name:kind,collection:'booking'},lineup:person,clock:String(minute)});
+ const events=[booking(1,rows[0],'Yellow',15),booking(2,rows[0],'Yellow',18),booking(3,rows[0],'Red',18),booking(4,player(99),'Yellow',26),booking(5,rows[11],'Yellow',42),booking(6,{person:{id:100,nickname:'Jugador 1'},team:{id:25}},'Yellow',25)];
+ const r=s.parseLaligaStats({data:{lineups:{home:{startingXI:rows.slice(0,11),subs:rows.slice(11)}}},events},t,m,url);
+ assert(r.detail.cards);assert.equal(r.detail.players[0].yellow,2);assert.equal(r.detail.players[0].red,1);assert.equal(r.detail.players[0].minutes,18);assert.equal(r.detail.players[11].yellow,1);assert.equal(r.detail.players.reduce((n,p)=>n+p.yellow,0),3);
+});
+test('nueva versión reintenta pendientes sin borrar los datos ya validados',()=>{
+ const f=tomaresFixture(),d=s.parseFederationStats(f.structure,f.t,f.m,f.url).detail;
+ const partial={...d,cards:false,minutes:false,players:d.players.map(p=>({...p,minutes:null,yellow:null,red:null}))};
+ const now=Date.parse('2026-12-21T17:00:00Z');
+ const m={...f.m,goalDetails:{source:f.url,events:[{minute:'3',type:'goal',side:'home'},{minute:'38',type:'goal',side:'home'}],verifiedAt:'2026-12-21T16:30:00Z'},statsDetails:partial,statsAttemptVersion:1,statsAttemptAt:'2026-12-21T16:59:00Z'};
+ const restored=g.restoreDetails(f.t,[f.m],[m])[0];assert(restored.statsDetails);assert.equal(restored.statsAttemptAt,undefined);
+ const row=match=>({team:f.t,fixtures:{value:[match],updatedAt:new Date(now).toISOString()},table:{value:[],updatedAt:new Date(now).toISOString()}});
+ assert(g.planDetails([row(restored)],now,12).selected.RFAF[0].needStats);
+ assert.equal(g.planDetails([row({...restored,statsAttemptVersion:s.QUERY_VERSION,statsAttemptAt:new Date(now).toISOString()})],now,12).selected.RFAF.length,0);
+ assert.equal(g.planDetails([row({...restored,statsDetails:d})],now,12).selected.RFAF.length,0);
 });
