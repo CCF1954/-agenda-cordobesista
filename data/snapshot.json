@@ -1432,36 +1432,6 @@
             "dateType": "confirmada",
             "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7",
-            "statsAttemptAt": "2026-12-21T08:25:30.510Z",
-            "statsAttemptVersion": 1,
-            "goalAttemptAt": "2026-12-21T08:25:30.510Z",
-            "goalAttemptVersion": 3,
-            "goalDetails": {
-              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "own-goal",
-                  "minute": "4"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "38"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "54"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "73"
-                }
-              ],
-              "verifiedAt": "2026-12-21T08:25:50.972Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7",
@@ -1656,7 +1626,37 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-21T08:25:30.510Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-real-valladolid-cf-cordoba-cf-7",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "own-goal",
+                  "minute": "4"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "38"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "54"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "73"
+                }
+              ],
+              "verifiedAt": "2026-12-21T08:25:50.972Z"
+            },
+            "goalAttemptAt": "2026-12-21T08:25:30.510Z",
+            "goalAttemptVersion": 3
           },
           {
             "id": "102710",
@@ -2846,33 +2846,6 @@
             "dateType": "confirmada",
             "source": "https://www.laliga.com/clubes/cordoba-cf/resultados",
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
-            "statsAttemptAt": "2026-12-21T08:25:08.452Z",
-            "statsAttemptVersion": 1,
-            "goalAttemptAt": "2026-12-21T08:25:08.452Z",
-            "goalAttemptVersion": 3,
-            "goalDetails": {
-              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
-              "events": [
-                {
-                  "side": "home",
-                  "type": "own-goal",
-                  "minute": "23"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "25",
-                  "name": "Percan"
-                },
-                {
-                  "side": "home",
-                  "type": "goal",
-                  "minute": "48",
-                  "name": "Percan"
-                }
-              ],
-              "verifiedAt": "2026-12-21T08:25:30.108Z"
-            },
             "statsDetails": {
               "version": 1,
               "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
@@ -3043,7 +3016,34 @@
                   "red": 0
                 }
               ]
-            }
+            },
+            "statsAttemptAt": "2026-12-21T08:25:08.452Z",
+            "statsAttemptVersion": 1,
+            "goalDetails": {
+              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "own-goal",
+                  "minute": "23"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "25",
+                  "name": "Percan"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "48",
+                  "name": "Percan"
+                }
+              ],
+              "verifiedAt": "2026-12-21T08:25:30.108Z"
+            },
+            "goalAttemptAt": "2026-12-21T08:25:08.452Z",
+            "goalAttemptVersion": 3
           },
           {
             "id": "102778",
@@ -4851,7 +4851,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:29.136Z",
+        "updatedAt": "2026-12-21T08:44:37.929Z",
         "error": null
       },
       "table": {
@@ -5121,7 +5121,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:29.139Z",
+        "updatedAt": "2026-12-21T08:44:37.930Z",
         "error": null
       }
     },
@@ -8913,7 +8913,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:12.227Z",
+        "updatedAt": "2026-12-21T08:44:20.174Z",
         "error": null
       },
       "table": {
@@ -9135,7 +9135,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:12.231Z",
+        "updatedAt": "2026-12-21T08:44:20.180Z",
         "error": null
       }
     },
@@ -11963,7 +11963,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:31.613Z",
+        "updatedAt": "2026-12-21T08:44:34.406Z",
         "error": null
       },
       "table": {
@@ -12137,7 +12137,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:31.615Z",
+        "updatedAt": "2026-12-21T08:44:34.410Z",
         "error": null
       }
     },
@@ -14715,7 +14715,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:32.025Z",
+        "updatedAt": "2026-12-21T08:44:36.642Z",
         "error": null
       },
       "table": {
@@ -14889,7 +14889,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:32.027Z",
+        "updatedAt": "2026-12-21T08:44:36.645Z",
         "error": null
       }
     },
@@ -18162,28 +18162,6 @@
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&CDetalle=1",
             "id": "juvenil-a-j17",
             "date": "2026-12-20",
-            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
-            "scoreValidation": "Acta oficial RFEF contrastada con clasificación",
-            "scoreVerifiedAt": "2026-12-21T08:25:08.435Z",
-            "goalDetails": {
-              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
-              "events": [
-                {
-                  "side": "away",
-                  "type": "goal",
-                  "minute": "75",
-                  "name": "ARANDA ARRAZOLA, CARLOS"
-                },
-                {
-                  "side": "home",
-                  "type": "penalty",
-                  "minute": "86"
-                }
-              ],
-              "verifiedAt": "2026-12-21T08:25:18.820Z"
-            },
-            "statsAttemptAt": "2026-12-21T08:25:14.035Z",
-            "statsAttemptVersion": 1,
             "statsDetails": {
               "version": 1,
               "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
@@ -18338,6 +18316,26 @@
                   "red": 0
                 }
               ]
+            },
+            "statsAttemptAt": "2026-12-21T08:25:14.035Z",
+            "statsAttemptVersion": 1,
+            "matchUrl": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
+            "goalDetails": {
+              "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70693358&cod_acta=70693358",
+              "events": [
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "75",
+                  "name": "ARANDA ARRAZOLA, CARLOS"
+                },
+                {
+                  "side": "home",
+                  "type": "penalty",
+                  "minute": "86"
+                }
+              ],
+              "verifiedAt": "2026-12-21T08:25:18.820Z"
             }
           },
           {
@@ -18613,7 +18611,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:47.950Z",
+        "updatedAt": "2026-12-21T08:44:50.949Z",
         "error": null
       },
       "table": {
@@ -18835,7 +18833,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:47.953Z",
+        "updatedAt": "2026-12-21T08:44:50.952Z",
         "error": null
       }
     },
@@ -21810,7 +21808,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:35.327Z",
+        "updatedAt": "2026-12-21T08:44:40.202Z",
         "error": null
       },
       "table": {
@@ -22008,7 +22006,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:35.329Z",
+        "updatedAt": "2026-12-21T08:44:40.205Z",
         "error": null
       }
     },
@@ -25276,7 +25274,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:38.449Z",
+        "updatedAt": "2026-12-21T08:44:42.455Z",
         "error": null
       },
       "table": {
@@ -25474,7 +25472,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:38.451Z",
+        "updatedAt": "2026-12-21T08:44:42.458Z",
         "error": null
       }
     },
@@ -28624,7 +28622,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:41.793Z",
+        "updatedAt": "2026-12-21T08:44:44.820Z",
         "error": null
       },
       "table": {
@@ -28822,7 +28820,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:41.795Z",
+        "updatedAt": "2026-12-21T08:44:44.823Z",
         "error": null
       }
     },
@@ -31310,7 +31308,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:44.739Z",
+        "updatedAt": "2026-12-21T08:44:47.375Z",
         "error": null
       },
       "table": {
@@ -31484,7 +31482,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:44.740Z",
+        "updatedAt": "2026-12-21T08:44:47.377Z",
         "error": null
       }
     },
@@ -34728,7 +34726,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:47.677Z",
+        "updatedAt": "2026-12-21T08:44:49.633Z",
         "error": null
       },
       "table": {
@@ -34926,7 +34924,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:47.680Z",
+        "updatedAt": "2026-12-21T08:44:49.635Z",
         "error": null
       }
     },
@@ -38006,7 +38004,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:50.704Z",
+        "updatedAt": "2026-12-21T08:44:51.939Z",
         "error": null
       },
       "table": {
@@ -38192,7 +38190,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:50.706Z",
+        "updatedAt": "2026-12-21T08:44:51.942Z",
         "error": null
       }
     },
@@ -41039,7 +41037,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:51.039Z",
+        "updatedAt": "2026-12-21T08:44:53.090Z",
         "error": null
       },
       "table": {
@@ -41237,7 +41235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:51.042Z",
+        "updatedAt": "2026-12-21T08:44:53.093Z",
         "error": null
       }
     },
@@ -43645,7 +43643,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:53.787Z",
+        "updatedAt": "2026-12-21T08:44:54.140Z",
         "error": null
       },
       "table": {
@@ -43831,7 +43829,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:53.788Z",
+        "updatedAt": "2026-12-21T08:44:54.142Z",
         "error": null
       }
     },
@@ -46418,7 +46416,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:54.100Z",
+        "updatedAt": "2026-12-21T08:44:55.401Z",
         "error": null
       },
       "table": {
@@ -46604,7 +46602,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:54.101Z",
+        "updatedAt": "2026-12-21T08:44:55.404Z",
         "error": null
       }
     },
@@ -46939,9 +46937,76 @@
             "statsAttemptAt": "2026-12-20T11:45:25.014Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801703&cod_acta=2801703",
-            "goalAttemptAt": "2026-12-21T02:43:42.843Z",
+            "goalAttemptAt": "2026-12-21T08:45:14.951Z",
             "goalAttemptVersion": 2,
-            "goalError": "Goleadores pendientes de verificación"
+            "goalDetails": {
+              "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2801703&cod_acta=2801703",
+              "events": [
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "6"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "7"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "9"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "25",
+                  "name": "HEREDIA CABALLERO, ALEJANDRA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "34"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "37"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "39"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "55"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "59"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "60"
+                },
+                {
+                  "side": "away",
+                  "type": "goal",
+                  "minute": "61",
+                  "name": "PRIETO LEIVA, VERA"
+                },
+                {
+                  "side": "home",
+                  "type": "goal",
+                  "minute": "64"
+                }
+              ],
+              "verifiedAt": "2026-12-21T08:45:18.951Z"
+            }
           },
           {
             "round": 5,
@@ -48789,7 +48854,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:56.833Z",
+        "updatedAt": "2026-12-21T08:44:57.074Z",
         "error": null
       },
       "table": {
@@ -48987,7 +49052,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:56.834Z",
+        "updatedAt": "2026-12-21T08:44:57.076Z",
         "error": null
       }
     },
@@ -50897,10 +50962,10 @@
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=400124&codgrupo=48466134",
             "id": "benjamin-a-j14",
             "date": "2026-12-12",
-            "statsAttemptAt": "2026-12-20T07:38:52.821Z",
+            "statsAttemptAt": "2026-12-21T08:45:02.604Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2668704&cod_acta=2668704",
-            "goalAttemptAt": "2026-12-21T02:43:28.619Z",
+            "goalAttemptAt": "2026-12-21T08:45:02.604Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -51330,7 +51395,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:57.136Z",
+        "updatedAt": "2026-12-21T08:44:57.756Z",
         "error": null
       },
       "table": {
@@ -51528,7 +51593,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:57.138Z",
+        "updatedAt": "2026-12-21T08:44:57.758Z",
         "error": null
       }
     },
@@ -53657,7 +53722,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:24:59.816Z",
+        "updatedAt": "2026-12-21T08:44:59.395Z",
         "error": null
       },
       "table": {
@@ -53831,7 +53896,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:24:59.817Z",
+        "updatedAt": "2026-12-21T08:44:59.397Z",
         "error": null
       }
     },
@@ -55832,7 +55897,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T08:25:00.181Z",
+        "updatedAt": "2026-12-21T08:45:00.217Z",
         "error": null
       },
       "table": {
@@ -55994,7 +56059,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:25:00.182Z",
+        "updatedAt": "2026-12-21T08:45:00.219Z",
         "error": null
       }
     },
@@ -56332,7 +56397,7 @@
             "statsAttemptAt": "2026-12-20T11:45:29.720Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739538&cod_acta=2739538",
-            "goalAttemptAt": "2026-12-21T02:43:47.408Z",
+            "goalAttemptAt": "2026-12-21T08:45:19.362Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -56586,7 +56651,7 @@
             "statsAttemptAt": "2026-12-20T19:50:30.289Z",
             "statsAttemptVersion": 1,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2739588&cod_acta=2739588",
-            "goalAttemptAt": "2026-12-21T02:43:38.009Z",
+            "goalAttemptAt": "2026-12-21T08:45:09.186Z",
             "goalAttemptVersion": 2,
             "goalError": "Goleadores pendientes de verificación"
           },
@@ -57110,7 +57175,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T08:25:02.817Z",
+        "updatedAt": "2026-12-21T08:45:01.779Z",
         "error": null
       },
       "table": {
@@ -57284,7 +57349,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:25:02.818Z",
+        "updatedAt": "2026-12-21T08:45:01.782Z",
         "error": null
       }
     },
@@ -58479,7 +58544,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T08:25:03.388Z",
+        "updatedAt": "2026-12-21T08:45:02.577Z",
         "error": null
       },
       "table": {
@@ -58665,37 +58730,48 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T08:25:03.389Z",
+        "updatedAt": "2026-12-21T08:45:02.579Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-21T08:24:08.401Z",
+  "lastAttempt": "2026-12-21T08:44:17.190Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 4,
-    "validados": 2,
-    "pendientes": 2,
+    "validados": 1,
+    "pendientes": 3,
     "fuentesAplazadas": [],
     "diagnostico": [
       {
-        "equipo": "Prebenjamín A",
-        "jornada": 12,
-        "motivo": "Secuencia de goles incompatible"
+        "equipo": "Benjamín A",
+        "jornada": 14,
+        "motivo": "Acta no coincide con el partido"
       },
       {
-        "equipo": "Prebenjamín B",
-        "jornada": 12,
+        "equipo": "Prebenjamín A",
+        "jornada": 10,
+        "motivo": "Acta no coincide con el partido"
+      },
+      {
+        "equipo": "Prebenjamín A",
+        "jornada": 4,
         "motivo": "Acta no coincide con el partido"
       }
     ],
     "estadisticas": {
-      "consultados": 3,
-      "alineaciones": 3,
-      "tarjetas": 3,
-      "minutos": 3,
-      "pendientes": 0,
-      "diagnostico": []
+      "consultados": 1,
+      "alineaciones": 0,
+      "tarjetas": 0,
+      "minutos": 0,
+      "pendientes": 1,
+      "diagnostico": [
+        {
+          "equipo": "Benjamín A",
+          "jornada": 14,
+          "motivo": "ACTA_NO_DISPONIBLE"
+        }
+      ]
     }
   }
 }
