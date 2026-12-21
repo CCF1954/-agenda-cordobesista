@@ -2,7 +2,7 @@
 // Estadísticas de la competición liguera. Solo se guardan jugadores del Córdoba CF.
 // La falta de campos no invalida calendarios, resultados, clasificación ni goleadores.
 const VERSION=1; // Formato de datos: conservar las estadísticas ya validadas.
-const QUERY_VERSION=3; // Reintentar fichas pendientes con el nuevo lector de tarjetas.
+const QUERY_VERSION=4; // Reintentar fichas pendientes con el cálculo del descuento corregido.
 const long=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino','juvenil-a','juvenil-b']);
 const senior=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino']);
 // Activación voluntaria: la rama main puede recibir los archivos sin que
@@ -21,7 +21,9 @@ const stamp=x=>/^\d{1,3}(?:\+\d{1,2})?$/.test(String(x??''))&&Number(String(x).s
 const isFederation=t=>t.provider==='RFEF'||t.provider==='RFAF';
 const endCard=(t,x)=>isFederation(t)&&String(x)==='999';
 const cardStamp=(t,x)=>stamp(x)||endCard(t,x);
-const timeValue=x=>{const [m,a]=String(x).split('+').map(Number);return m+(a||0)/100};
+// Conservar el orden de las incidencias: 95 y 90+5 representan el mismo minuto.
+// El descuento de la primera parte conserva su posición anterior al minuto 46.
+const timeValue=x=>{const [m,a]=String(x).split('+').map(Number);return m>90&&m<=120?90+(m-90+(a||0))/100:m+(a||0)/100};
 const regulatory=x=>Math.min(90,Number(String(x).split('+')[0]));
 const knownCard=icon=>{const s=clean(icon).toLowerCase();if(s==='tarj_amar.gif'||s==='yellow'||s==='yellowcard')return 'yellow';if(s==='tarj_roja.gif'||s==='red'||s==='redcard'||s==='straightred'||s==='straight red')return 'red';if(/^(?:secondyellow|secondyellowcard|yellowred|doubleyellow|2ndyellow|tarj_(?:doble_amar|segunda_amar|2amar)\.gif)$/.test(s.replace(/[ -]/g,'')))return 'second-yellow';return null};
 const warning=(arr,code)=>{if(!arr.includes(code))arr.push(code)};
@@ -127,10 +129,12 @@ function buildStats(t,m,url,roster,pairs,events,{subsComplete=false,cardsComplet
  if(wantsMinutes(t)&&subsComplete&&cardsComplete&&cardTimelineOK){
   const active=new Map(roster.filter(p=>p.starter).map(p=>[p.person,0])),ever=new Set(active.keys()),mins=new Map(roster.map(p=>[p.person,0]));
   const exp=[...cardCounts.entries()].filter(([,p])=>p.red&&!endCard(t,p.redAt)).map(([person,p])=>({kind:'red',person,minute:p.redAt}));
-  const timeline=[...pairs.map(x=>({...x,kind:'sub'})),...exp];let ok=timeline.every(x=>stamp(x.minute)&&Number(String(x.minute).split('+')[0])<=90);
+  const timeline=[...pairs.map(x=>({...x,kind:'sub'})),...exp];// Aceptar el descuento expresado como 91, 95, 90+5, etc.; regulatory
+  // limita los minutos computados a 90, sin perder el orden de los hechos.
+  let ok=timeline.every(x=>stamp(x.minute));
   // Si a una misma persona le afecta un cambio y una expulsión exactamente en
   // el mismo minuto y la fuente no indica el orden, no calcular minutos.
-  if(exp.some(r=>pairs.some(s=>s.minute===r.minute&&(s.in===r.person||s.out===r.person))))ok=false;
+  if(exp.some(r=>pairs.some(s=>timeValue(s.minute)===timeValue(r.minute)&&(s.in===r.person||s.out===r.person))))ok=false;
   for(const e of timeline.sort((a,b)=>timeValue(a.minute)-timeValue(b.minute))){
    if(!ok)break;const at=regulatory(e.minute);
    if(e.kind==='sub'){
