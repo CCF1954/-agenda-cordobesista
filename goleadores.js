@@ -5,6 +5,9 @@ const stats=require('./estadisticas');
 const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
 const norm=x=>clean(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const scoreParts=x=>{const m=/^(\d{1,3})\s*-\s*(\d{1,3})$/.exec(clean(x));return m?m.slice(1).map(Number):null};
+// LALIGA usa el tipo oficial «Own» para gol en propia puerta. La versión 3
+// vuelve a consultar sus fichas pendientes sin esperar el intervalo de 6 horas.
+const goalVersion=t=>t.provider==='LALIGA'?3:2;
 const senior=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino']);
 const canName=(t,m,side,type)=>type!=='own-goal'&&(side==='home'?m.ownHome===true:m.ownAway===true)&&(senior.has(t.id)||process.env.AGENDA_GOLEADORES_CANTERA!=='0');
 const finished=m=>m.status==='Resultado publicado'&&!!scoreParts(m.score)&&m.ownHome!==m.ownAway;
@@ -33,7 +36,7 @@ function parseLaligaDetails(p,m,t,url){
  const matchesName=(team,name)=>[team?.boundname,team?.nickname,team?.name].some(n=>n&&norm(n)===norm(name));
  if(!matchesName(a.home_team,m.home)||!matchesName(a.away_team,m.away))fail('equipos');
  if(!Array.isArray(p.events))fail('eventos ausentes');
- const events=[],ids=new Set();for(const e of p.events){if(e.match_event_kind?.collection!=='goal')continue;const kind=clean(e.match_event_kind.name).toLowerCase();const type=kind==='goal'?'goal':kind==='penalty'?'penalty':/^own[- ]?goal$/.test(kind)?'own-goal':null;if(!type||!e.id||ids.has(e.id)||/cancel|disallow/i.test(e.decision||''))throw Error('Tipo de gol no confirmado');ids.add(e.id);const teamId=String(e.lineup?.team?.id);let side=teamId===String(a.home_team.id)?'home':teamId===String(a.away_team.id)?'away':null;if(!side)throw Error('Equipo del gol no identificado');if(type==='own-goal')side=side==='home'?'away':'home';const minute=clean(e.clock??e.time);const name=canName(t,m,side,type)?clean(e.lineup?.person?.nickname||e.lineup?.person?.name):'';if(canName(t,m,side,type)&&!name)throw Error('Goleador del Córdoba no identificado');events.push({side,type,minute,...(name?{name}:{})})}if(!totalsOK(events,m.score))throw Error('Goles LALIGA no cuadran con el marcador');return {source:url,events:redact(t,m,events),verifiedAt:new Date().toISOString()}}
+ const events=[],ids=new Set();for(const e of p.events){if(e.match_event_kind?.collection!=='goal')continue;const kind=clean(e.match_event_kind.name).toLowerCase();const type=kind==='goal'?'goal':kind==='penalty'?'penalty':/^(?:own|own[- ]?goal)$/.test(kind)?'own-goal':null;if(!type||!e.id||ids.has(e.id)||/cancel|disallow/i.test(e.decision||''))throw Error('Tipo de gol no confirmado');ids.add(e.id);const teamId=String(e.lineup?.team?.id);let side=teamId===String(a.home_team.id)?'home':teamId===String(a.away_team.id)?'away':null;if(!side)throw Error('Equipo del gol no identificado');if(type==='own-goal')side=side==='home'?'away':'home';const minute=clean(e.clock??e.time);const name=canName(t,m,side,type)?clean(e.lineup?.person?.nickname||e.lineup?.person?.name):'';if(canName(t,m,side,type)&&!name)throw Error('Goleador del Córdoba no identificado');events.push({side,type,minute,...(name?{name}:{})})}if(!totalsOK(events,m.score))throw Error('Goles LALIGA no cuadran con el marcador');return {source:url,events:redact(t,m,events),verifiedAt:new Date().toISOString()}}
 // La jornada identifica el acta a partir de los dos equipos y el código oficial del Córdoba.
 // Esta función se ejecuta en el DOM público; no lee scripts ni cifras ocultas.
 function findActa({home,away,ownHome,teamCode,season,round}){const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');const txt=x=>(x?.innerText||'').trim();const heads=[...document.querySelectorAll('h3')].map(txt);if(!heads.some(x=>x.includes(season))||!heads.some(x=>new RegExp('^Jornada\\s+'+round+'$','i').test(x)))return null;const hits=[];for(const row of document.querySelectorAll('tr')){const c=[...row.cells];if(c.length!==3||norm(txt(c[0]))!==norm(home)||norm(txt(c[2]))!==norm(away))continue;const own=c[ownHome?0:2].querySelector('a[href*="NFG_VisEquipos"]');let code=own?[...new URL(own.href).searchParams].find(([k])=>k.toLowerCase()==='codigo_equipo')?.[1]:null;if(!code){const compare=c[1].querySelector('a[href*="NFG_LstComparativaEquipos"]');if(compare){const params=new URL(compare.href).searchParams;code=params.get(ownHome?'equipo1':'equipo2')}}if(String(code)!==String(teamCode))continue;const hrefs=[...c[1].querySelectorAll('a[href*="NFG_CmpPartido"]')].map(a=>a.href);if(hrefs.length===1)hits.push(hrefs[0])}return [...new Set(hits)].length===1?hits[0]:null}
@@ -66,7 +69,7 @@ function planDetails(teams,now,limit){
   if(!ready.has(x.team.provider)){if(!deferred.includes(x.team.provider))deferred.push(x.team.provider);continue}
   const recent=m.date&&now-Date.parse(m.date+'T12:00:00Z')<72*3600000;
   const retryMs=recent?30*60000:6*3600000,statRetry=recent?2*3600000:24*3600000;
-  const goalDue=!goalOK&&!(m.goalAttemptVersion===2&&m.goalAttemptAt&&now-Date.parse(m.goalAttemptAt)<retryMs);
+  const goalDue=!goalOK&&!(m.goalAttemptVersion===goalVersion(x.team)&&m.goalAttemptAt&&now-Date.parse(m.goalAttemptAt)<retryMs);
   const statsDue=needStats&&!(m.statsAttemptVersion===stats.VERSION&&m.statsAttemptAt&&now-Date.parse(m.statsAttemptAt)<statRetry);
   // No reintentar un acta de goleadores que ya está en espera solo por estadísticas.
   if(!goalOK&&!goalDue)continue;
@@ -85,7 +88,7 @@ async function refreshDetails(teams,helpers,{limit=12,budgetMs=180000,now=Date.n
  const deadline=Date.now()+budgetMs;let ctx,timer;
  const run=async(queue,context)=>{const failures=new Map();for(const {m,t,goalDue,needStats} of queue){
   if(Date.now()>=deadline-25000)break;if((failures.get(t.provider)||0)>=2){if(!report.fuentesAplazadas.includes(t.provider))report.fuentesAplazadas.push(t.provider);continue}
-  if(goalDue){m.goalAttemptAt=new Date().toISOString();m.goalAttemptVersion=2;report.consultados++}
+  if(goalDue){m.goalAttemptAt=new Date().toISOString();m.goalAttemptVersion=goalVersion(t);report.consultados++}
   if(needStats){m.statsAttemptAt=new Date().toISOString();m.statsAttemptVersion=stats.VERSION;report.estadisticas.consultados++}
   try{
    const detail=await loadDetails(t,m,context,helpers,needStats);

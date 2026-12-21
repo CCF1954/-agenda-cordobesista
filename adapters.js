@@ -39,7 +39,7 @@ function extractCalendar({registeredName,season}){
   if(!e)return null;
   // RFEF oculta textos auxiliares; solo se leen los glifos numéricos realmente visibles.
   const visible=el=>{for(let p=el;p&&p!==e.parentElement;p=p.parentElement){const cs=getComputedStyle(p);if(cs.display==='none'||cs.visibility==='hidden'||cs.visibility==='collapse'||cs.opacity==='0')return false}return true};
-  const vs=[e,...e.querySelectorAll('i,span')].filter(visible).flatMap(el=>['::before','::after'].map(p=>getComputedStyle(el,p).content?.replace(/^["']|["']$/g,''))).filter(x=>/^\d+$/.test(x||''));
+  const vs=[e,...e.querySelectorAll('i,span')].filter(visible).flatMap(el=>['::before','::after'].map(p=>{const cs=getComputedStyle(el,p);return cs.display!=='none'&&cs.visibility!=='hidden'&&cs.visibility!=='collapse'&&cs.opacity!=='0'?cs.content?.replace(/^["']|["']$/g,''):null})).filter(x=>/^\d+$/.test(x||''));
   if(vs.length){const value=vs.join('');return /^\d{1,3}$/.test(value)?Number(value):null}
   const txt=text(e);return /^\d{1,3}$/.test(txt)&&visible(e)?Number(txt):null;
  };
@@ -226,6 +226,76 @@ function reconcileRfefWithPrevious(parsed,previous,table){
  if(!reused||!validateScoreTotals(matches,table).ok)return null;
  return {...parsed,matches,reconciled:true,reused};
 }
+// Acta oficial + clasificación: nunca deducir un marcador a partir de totales.
+// Solo se corrigen partidos recientes inequívocamente identificados en el calendario
+// de la temporada, y únicamente si el conjunto de resultados cuadra con la tabla.
+async function reconcileRfefActas(t,matches,table,previous=[],options={}){
+ const g=require('./goleadores');
+ if(t.provider!=='RFEF'||!Array.isArray(matches)||!Array.isArray(table)||table.filter(r=>r.own&&own(r.team,t)).length!==1||table.filter(r=>r.own).length!==1||new Set(matches.map(m=>m.round)).size!==matches.length)return null;
+ const alreadyValid=validateScoreTotals(matches,table).ok;
+ const oldById=new Map((previous||[]).map(m=>[String(m.id),m]));
+ const today=localDate(new Date(options.now??Date.now()));
+ const firstDate=new Date(Date.parse(today+'T12:00:00Z')-7*86400000).toISOString().slice(0,10);
+ const candidates=[];
+ for(const [index,m] of matches.entries()){
+  if(!g.finished(m)||!m.date||m.date<firstDate||m.date>today||m.ownHome!==own(m.home,t)||m.ownAway!==own(m.away,t))continue;
+  const old=oldById.get(String(m.id));
+  const sameIdentity=old&&g.sameMatch({...m,score:old.score,status:old.status},old);
+  const links=[m.matchUrl,m.goalDetails?.source,...(sameIdentity?[old.matchUrl,old.goalDetails?.source]:[])].map(u=>g.safeDetailURL(u,t)).filter(Boolean);
+  if(!links.length)continue;
+  // Do not repeatedly fetch an already validated score/goal sheet.
+  if(alreadyValid&&(!(sameIdentity&&old.score!==m.score)||g.totalsOK(m.goalDetails?.events,m.score)))continue;
+  candidates.push({index,m,url:links[0]});
+ }
+ candidates.sort((a,b)=>b.m.date.localeCompare(a.m.date)||b.m.round-a.m.round);
+ if(!candidates.length)return null;
+ let context,timer;
+ const read=options.readActa|| (async url=>{
+  if(!context){
+   context=await (await getBrowser()).newContext({locale:'es-ES',timezoneId:'Europe/Madrid'});
+   timer=setTimeout(()=>context.close().catch(()=>{}),45000);
+  }
+  let page;try{
+   page=await federationPage(context,url,'h2.ntype');
+   const actual=g.safeDetailURL(page.url(),t);
+   const id=u=>[...new URL(u).searchParams].find(([k])=>['codacta','cod_acta'].includes(k.toLowerCase()))?.[1];
+   if(!actual||id(actual)!==id(url))throw Error('Acta redirigida');
+   await page.waitForLoadState('load',{timeout:12000});
+   await page.evaluate(()=>document.fonts?.ready.then(()=>true));
+   await page.waitForTimeout(1000);
+   const a=await page.evaluate(g.readFederationActa);
+   await page.waitForTimeout(600);
+   const b=await page.evaluate(g.readFederationActa);
+   if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Acta inestable');
+   return b;
+  }finally{if(page)await page.close().catch(()=>{})}
+ });
+ const corrected=matches.slice(),changed=[];
+ try{
+  for(const {index,m,url} of candidates.slice(0,3)){
+   try{
+    const p=await read(url,m);
+    if(!Array.isArray(p?.score)||p.score.length!==2||!p.score.every(n=>Number.isInteger(n)&&n>=0&&n<=999))continue;
+    const score=p.score.join(' - ');
+    // If the calendar already agrees with the table, only fill its goal sheet,
+    // never replace its score with a different reading.
+    if(alreadyValid&&score!==m.score)continue;
+    // Do not turn a nonzero result into a possibly misread 0-0 without evidence.
+    if(score==='0 - 0'&&m.score!==score)continue;
+    if(!alreadyValid&&score===m.score)continue;
+    const candidate={...m,score,matchUrl:url,scoreValidation:'Acta oficial RFEF contrastada con clasificación',scoreVerifiedAt:new Date().toISOString()};
+    // The existing parser verifies season, round, date, both teams, scoring
+    // progression and minutes, and removes all rival player names.
+    const goals=g.parseFederationDetails(p,candidate,t,url);
+    for(const key of ['goalDetails','goalError','goalAttemptAt','goalAttemptVersion','statsDetails','statsAttemptAt','statsAttemptVersion'])delete candidate[key];
+    candidate.goalDetails=goals;
+    corrected[index]=candidate;changed.push({round:m.round,from:m.score,to:score});
+    if(!alreadyValid&&validateScoreTotals(corrected,table).ok)break;
+   }catch(e){if(!options.readActa)console.log('Acta de contraste '+t.name+' J'+m.round+': no validada')}
+  }
+  return changed.length&&validateScoreTotals(corrected,table).ok?{matches:corrected,changed}:null;
+ }finally{if(timer)clearTimeout(timer);if(context)await context.close().catch(()=>{})}
+}
 // Fuente secundaria de contraste (no sustituye la identificación, fechas, campos
 // ni clasificación de RFEF). Registro explícito de temporada y grupo; sin buscar por texto.
 const LP = {
@@ -403,4 +473,4 @@ async function federation(t,previous){
  finally{if(ctx)await ctx.close()}
 }
 async function loadTeam(t,previous){return t.provider==='LALIGA'?laliga(t):federation(t,previous)}
-module.exports={loadTeam,closeBrowser,getBrowser,federationPage,requestText,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,applyConfirmedWithdrawals,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar,reconcileRfefWithPrevious,extractLaPreferente,reconcileRfefWithSecondary,LP};
+module.exports={loadTeam,closeBrowser,getBrowser,federationPage,requestText,nextProps,parseLaligaMatches,parseLaligaTable,extractCalendar,extractRfafTeam,extractTable,applyConfirmedWithdrawals,validDate,localDate,localTime,sortMatches,normal,own,validateScoreTotals,readVerifiedRfefCalendar,reconcileRfefWithPrevious,reconcileRfefActas,extractLaPreferente,reconcileRfefWithSecondary,LP};
