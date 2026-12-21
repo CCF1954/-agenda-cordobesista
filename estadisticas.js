@@ -2,7 +2,7 @@
 // Estadísticas de la competición liguera. Solo se guardan jugadores del Córdoba CF.
 // La falta de campos no invalida calendarios, resultados, clasificación ni goleadores.
 const VERSION=1; // Formato de datos: conservar las estadísticas ya validadas.
-const QUERY_VERSION=4; // Reintentar fichas pendientes con el cálculo del descuento corregido.
+const QUERY_VERSION=5; // Reintentar fichas pendientes con verificación independiente de los goles.
 const long=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino','juvenil-a','juvenil-b']);
 const senior=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino']);
 // Activación voluntaria: la rama main puede recibir los archivos sin que

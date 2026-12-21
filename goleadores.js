@@ -11,14 +11,27 @@ const scoreParts=x=>{const m=/^(\d{1,3})\s*-\s*(\d{1,3})$/.exec(clean(x));return
 const prebenjamin=t=>t.provider==='RFAF'&&['prebenjamin-a','prebenjamin-b'].includes(t.id);
 const cappedSide=(t,m)=>prebenjamin(t)?m.score==='10 - 0'?'home':m.score==='0 - 10'?'away':null:null;
 // La versión 3 de prebenjamines reconsulta fichas con marcador limitado.
-const goalVersion=t=>t.provider==='LALIGA'||prebenjamin(t)?3:2;
+// Excepción aportada y confirmada por el club, exclusivamente para el acta 2648915.
+const clubMatch=(t,m)=>t.id==='senior-b-femenino'&&t.provider==='RFAF'&&m?.id==='senior-b-femenino-j9'&&Number(m.round)===9&&m.date==='2026-11-08'&&m.ownHome===true&&m.ownAway===false&&m.score==='4 - 0'&&norm(m.home)==='cordobacf'&&norm(m.away)==='penabeticaalcala';
+const goalVersion=(t,m)=>clubMatch(t,m)?4:t.provider==='LALIGA'||prebenjamin(t)?3:2;
 const senior=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino']);
 const canName=(t,m,side,type)=>type!=='own-goal'&&(side==='home'?m.ownHome===true:m.ownAway===true)&&(senior.has(t.id)||process.env.AGENDA_GOLEADORES_CANTERA!=='0');
 const finished=m=>m.status==='Resultado publicado'&&!!scoreParts(m.score)&&m.ownHome!==m.ownAway;
 const sameMatch=(a,b)=>a&&b&&String(a.id)===String(b.id)&&a.date===b.date&&a.round===b.round&&a.score===b.score&&a.status===b.status&&norm(a.home)===norm(b.home)&&norm(a.away)===norm(b.away)&&a.ownHome===b.ownHome&&a.ownAway===b.ownAway;
-const eventOK=e=>e&&['home','away'].includes(e.side)&&['goal','penalty','own-goal'].includes(e.type)&&/^\d{1,3}(?:\+\d{1,2})?$/.test(e.minute)&&(!e.name||(typeof e.name==='string'&&e.name.length<=150));
+const clubOwnGoal=e=>e?.club===true&&e.side==='home'&&e.type==='own-goal'&&e.minute===null&&!e.name;
+const eventOK=e=>e&&['home','away'].includes(e.side)&&['goal','penalty','own-goal'].includes(e.type)&&(clubOwnGoal(e)||e.club===undefined&&/^\d{1,3}(?:\+\d{1,2})?$/.test(e.minute))&&(!e.name||(typeof e.name==='string'&&e.name.length<=150));
 function totalsOK(events,score){const s=scoreParts(score);return !!s&&Array.isArray(events)&&events.every(eventOK)&&events.filter(e=>e.side==='home').length===s[0]&&events.filter(e=>e.side==='away').length===s[1]}
-function redact(t,m,events){return events.map(e=>({side:e.side,type:e.type,minute:(t.provider==='RFEF'||t.provider==='RFAF')&&String(e.minute)==='999'?'90':e.minute,...(canName(t,m,e.side,e.type)&&e.name?{name:e.name}:{})}))}
+function confirmedPrefix(t,m,url,events){
+ if(!clubMatch(t,m)||!safeDetailURL(url,t))return false;
+ const ids=[...new URL(url).searchParams].filter(([key])=>/^cod_?acta$/i.test(key));
+ return ids.length>0&&ids.every(([,id])=>id==='2648915')&&events.length===3&&events.every((e,i)=>e.side==='home'&&e.type==='goal'&&e.club===undefined&&String(e.minute)===['8','46','56'][i]&&['rubenmunozmelissa','melissarubenmunoz'].includes(norm(e.name)));
+}
+function validDetails(t,m,d){
+ if(!totalsOK(d?.events,m.score))return false;
+ if(!d.events.some(e=>e.club!==undefined))return true;
+ return d.events.length===4&&clubOwnGoal(d.events[3])&&confirmedPrefix(t,m,d.source,d.events.slice(0,3));
+}
+function redact(t,m,events){return events.map(e=>({side:e.side,type:e.type,minute:(t.provider==='RFEF'||t.provider==='RFAF')&&String(e.minute)==='999'?'90':e.minute,...(clubOwnGoal(e)?{club:true}:{}),...(canName(t,m,e.side,e.type)&&e.name?{name:e.name}:{})}))}
 // events siempre coincide con el marcador OFICIAL. scorerEvents solo se incorpora
 // en los dos prebenjamines cuando el acta muestra 10-0/0-10 y enumera todos sus goles.
 function fullCappedEvents(t,m,d){
@@ -33,7 +46,7 @@ function sanitizeGoalDetails(t,m,d,source){
 }
 
 function safeDetailURL(raw,t){try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;const host=u.hostname.replace(/^www\./,'');if(t.provider==='LALIGA'&&pro.officialURL(raw))return pro.officialURL(raw);if(t.provider==='LALIGA')return host==='laliga.com'&&/^\/partido\/temporada-\d{4}-\d{4}-laliga-hypermotion-[a-z0-9-]+$/.test(u.pathname)&&u.pathname.includes('temporada-'+SEASON+'-')?u.href:null;const expected=t.provider==='RFAF'?'rfaf.es':'marcadores.rfef.es';const ids=[...u.searchParams].filter(([k])=>k.toLowerCase()==='codacta'||k.toLowerCase()==='cod_acta').map(([,v])=>v);return host===expected&&/\/pnfg\/NPcd\/NFG_CmpPartido$/i.test(u.pathname)&&ids.length&&ids.every(v=>/^\d+$/.test(v)&&v===ids[0])?u.href:null}catch{return null}}
-function restoreDetails(t,matches,previous){const old=new Map((previous||[]).map(m=>[String(m.id),m]));return matches.map(m=>{const prev=old.get(String(m.id));const copy={...m};delete copy.goalDetails;delete copy.goalAttemptAt;delete copy.goalAttemptVersion;delete copy.goalError;delete copy.statsDetails;delete copy.statsAttemptAt;delete copy.statsAttemptVersion;delete copy.officialContrast;delete copy.officialContrastAttemptAt;if(!finished(m)||!sameMatch(m,prev))return copy;if(stats.allows(t)){const statsURL=safeDetailURL(prev.statsDetails?.source,t);if(statsURL&&stats.validStats(prev.statsDetails,t,m))copy.statsDetails=stats.sanitized({...prev.statsDetails,source:statsURL});if(prev.statsAttemptVersion===stats.QUERY_VERSION&&Number.isFinite(Date.parse(prev.statsAttemptAt))){copy.statsAttemptAt=prev.statsAttemptAt;copy.statsAttemptVersion=prev.statsAttemptVersion}}const oldLink=safeDetailURL(prev.matchUrl,t);if(oldLink&&!safeDetailURL(copy.matchUrl,t))copy.matchUrl=oldLink;const url=safeDetailURL(prev.goalDetails?.source,t);if(url&&totalsOK(prev.goalDetails.events,m.score)&&prev.goalDetails.verifiedAt){copy.goalDetails=sanitizeGoalDetails(t,m,prev.goalDetails,url);if(prev.goalAttemptAt){copy.goalAttemptAt=prev.goalAttemptAt;if(prev.goalAttemptVersion)copy.goalAttemptVersion=prev.goalAttemptVersion}}else if(prev.goalAttemptAt){copy.goalAttemptAt=prev.goalAttemptAt;if(prev.goalAttemptVersion)copy.goalAttemptVersion=prev.goalAttemptVersion;copy.goalError=prev.goalError||'Goleadores pendientes de verificación'}
+function restoreDetails(t,matches,previous){const old=new Map((previous||[]).map(m=>[String(m.id),m]));return matches.map(m=>{const prev=old.get(String(m.id));const copy={...m};delete copy.goalDetails;delete copy.goalAttemptAt;delete copy.goalAttemptVersion;delete copy.goalError;delete copy.statsDetails;delete copy.statsAttemptAt;delete copy.statsAttemptVersion;delete copy.officialContrast;delete copy.officialContrastAttemptAt;if(!finished(m)||!sameMatch(m,prev))return copy;if(stats.allows(t)){const statsURL=safeDetailURL(prev.statsDetails?.source,t);if(statsURL&&stats.validStats(prev.statsDetails,t,m))copy.statsDetails=stats.sanitized({...prev.statsDetails,source:statsURL});if(prev.statsAttemptVersion===stats.QUERY_VERSION&&Number.isFinite(Date.parse(prev.statsAttemptAt))){copy.statsAttemptAt=prev.statsAttemptAt;copy.statsAttemptVersion=prev.statsAttemptVersion}}const oldLink=safeDetailURL(prev.matchUrl,t);if(oldLink&&!safeDetailURL(copy.matchUrl,t))copy.matchUrl=oldLink;const url=safeDetailURL(prev.goalDetails?.source,t);if(url&&validDetails(t,m,prev.goalDetails)&&prev.goalDetails.verifiedAt){copy.goalDetails=sanitizeGoalDetails(t,m,prev.goalDetails,url);if(prev.goalAttemptAt){copy.goalAttemptAt=prev.goalAttemptAt;if(prev.goalAttemptVersion)copy.goalAttemptVersion=prev.goalAttemptVersion}}else if(prev.goalAttemptAt){copy.goalAttemptAt=prev.goalAttemptAt;if(prev.goalAttemptVersion)copy.goalAttemptVersion=prev.goalAttemptVersion;copy.goalError=prev.goalError||'Goleadores pendientes de verificación'}
  if(t.provider==='LALIGA')pro.restoreContrast(copy,prev);
  return copy})}
 function validateLaligaMatch(p,m,t,url){
@@ -83,9 +96,13 @@ function readFederationActa(){
  const scoreEl=document.querySelector('h2.ntype strong');const table=scoreEl?.closest('table');const identity=table?.rows[0];const headed=[...document.querySelectorAll('h5')].map(txt).find(s=>/Temporada\s+\d{4}-\d{4}\s+Jornada\s+\d+/i.test(s));const g=[...document.querySelectorAll('.number')].filter(e=>txt(e)==='Goles');let goals=null;if(g.length===1){const block=g[0].parentElement;const rows=[...block.querySelectorAll('table tr')];goals=rows.map(r=>{const c=[...r.cells];if(c.length!==2&&!(c.length===3&&c[2].querySelector('img')&&!txt(c[2])))return null;const typeTitle=c[0].querySelector('a[title]')?.title||'';const type=/propia puerta/i.test(typeTitle)?'own-goal':/penalti/i.test(typeTitle)?'penalty':/gol normal/i.test(typeTitle)?'goal':null;const result=pair(c[0].querySelector('strong'));const stamp=txt(c[1].querySelector('.font-blue'));const minute=stamp.match(/^\((\d{1,3}(?:\+\d{1,2})?)['’]\)$/)?.[1]||stamp.match(/^\((\d{1,3})['’]\s*\+\s*(\d{1,2})\)$/)?.slice(1).join('+');const name=txt(c[1]).replace(stamp,'').trim();return {type,result,minute,name}})}
  return {heading:headed,competition:[...document.querySelectorAll('h4')].map(txt).find(s=>/Campeonato Nacional de Liga de Segunda División/i.test(s)),home:txt(identity?.cells[0]),away:txt(identity?.cells[2]),score:pair(scoreEl),goals};
 }
-function parseFederationDetails(p,m,t,url){
+function validateFederationMatch(p,m){
  const s=scoreParts(m.score);const tag=clean(p?.heading).match(/Temporada\s+(\d{4}-\d{4})\s+Jornada\s+(\d+)\s+(\d{2})[-/](\d{2})[-/](\d{4})/i);
  if(!s||!tag||tag[1]!==SEASON||Number(tag[2])!==Number(m.round)||tag[5]+'-'+tag[4]+'-'+tag[3]!==m.date||norm(p.home)!==norm(m.home)||norm(p.away)!==norm(m.away)||!Array.isArray(p.score)||p.score.join(' - ')!==m.score)throw Error('Acta no coincide con el partido');
+ return s;
+}
+function parseFederationDetails(p,m,t,url){
+ const s=validateFederationMatch(p,m);
  if(s[0]===0&&s[1]===0){if(Array.isArray(p.goals)&&p.goals.length)throw Error('Acta incompatible con 0-0');return {source:url,events:[],verifiedAt:new Date().toISOString()}}
  if(!Array.isArray(p.goals))throw Error('Acta sin sección de goles');
  let h=0,a=0;const events=[];
@@ -103,13 +120,15 @@ function parseFederationDetails(p,m,t,url){
   if(!totalsOK(official,m.score)||!events.every(e=>e.side===side)||events.length>999)throw Error('Goles no cuadran con el marcador limitado');
   return {source:url,events:redact(t,m,official),scorerEvents:redact(t,m,events),verifiedAt:new Date().toISOString()};
  }
+ // Si la propia RFAF completa la ficha, se usan sus cuatro eventos sin excepción.
+ if(h===3&&a===0&&confirmedPrefix(t,m,url,events)){events.push({side:'home',type:'own-goal',minute:null,club:true});h++}
  if(!totalsOK(events,m.score)||h!==s[0]||a!==s[1])throw Error('Goles no cuadran con el marcador');
  return {source:url,events:redact(t,m,events),verifiedAt:new Date().toISOString()};
 }
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-async function loadDetails(t,m,ctx,helpers,needStats){if(t.provider==='LALIGA'){const url=safeDetailURL(m.matchUrl,t);if(!url||!pro.isLaligaURL(url))throw Error('Ficha LALIGA no identificada');const html=await helpers.requestText(url);const raw=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);if(!raw)throw Error('Datos LALIGA no disponibles');const p=JSON.parse(raw[1]).props?.pageProps;const goals=parseLaligaDetails(p,m,t,url);let statistical=null;if(needStats){try{statistical=stats.parseLaligaStats(p,t,{...m,goalDetails:goals},url)}catch{statistical={detail:null,warnings:['LECTOR_LALIGA_ESTADISTICAS']}}}return {goals,statistical}}
+async function loadDetails(t,m,ctx,helpers,needStats){if(t.provider==='LALIGA'){const url=safeDetailURL(m.matchUrl,t);if(!url||!pro.isLaligaURL(url))throw Error('Ficha LALIGA no identificada');const html=await helpers.requestText(url);const raw=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);if(!raw)throw Error('Datos LALIGA no disponibles');const p=JSON.parse(raw[1]).props?.pageProps;validateLaligaMatch(p,m,t,url);let goals=null,goalError=null;try{goals=parseLaligaDetails(p,m,t,url)}catch(e){goalError=e}let statistical=null;if(needStats){try{statistical=stats.parseLaligaStats(p,t,{...m,goalDetails:goals||m.goalDetails},url)}catch{statistical={detail:null,warnings:['LECTOR_LALIGA_ESTADISTICAS']}}}return {goals,goalError,statistical}}
  const journey=new URL('NFG_CmpJornada',t.urls.calendar);journey.search=new URLSearchParams({cod_primaria:'1000120',CodTemporada:FED_SEASON,CodGrupo:t.groupId,CodCompeticion:t.competitionId,CodJornada:String(m.round)}).toString();
- let page;try{page=await helpers.federationPage(ctx,journey.href,'table');const here=new URL(page.url());const params=new Map([...here.searchParams].map(([k,v])=>[k.toLowerCase(),v]));if(here.pathname!==journey.pathname||!['codtemporada','codgrupo','codcompeticion','codjornada'].every(key=>params.get(key)===new Map([...journey.searchParams].map(([k,v])=>[k.toLowerCase(),v])).get(key)))throw Error('Jornada incorrecta');const href=await page.evaluate(findActa,{home:m.home,away:m.away,ownHome:m.ownHome,teamCode:t.teamCode,season:SEASON,round:m.round});const url=safeDetailURL(href,t);if(!url)throw Error('Acta no enlazada o sin identidad inequívoca');m.matchUrl=url;await page.close();page=null;page=await helpers.federationPage(ctx,url,'h2.ntype');if(safeDetailURL(page.url(),t)!==url){const getId=v=>[...new URL(v).searchParams].find(([k])=>k.toLowerCase()==='codacta'||k.toLowerCase()==='cod_acta')?.[1];if(!safeDetailURL(page.url(),t)||getId(page.url())!==getId(url))throw Error('Acta redirigida')};await page.waitForLoadState('load',{timeout:12000});await page.evaluate(()=>document.fonts?.ready.then(()=>true));await page.waitForTimeout(1000);let a=await page.evaluate(readFederationActa);await page.waitForTimeout(600);let b=await page.evaluate(readFederationActa);if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Acta inestable');const goals=parseFederationDetails(b,m,t,url);let statistical=null;if(needStats){try{const params={home:m.home,away:m.away,ownSide:m.ownHome?'home':'away'};const x=await page.evaluate(stats.readFederationStats,params);await page.waitForTimeout(300);const y=await page.evaluate(stats.readFederationStats,params);statistical=JSON.stringify(x)===JSON.stringify(y)?stats.parseFederationStats(y,t,{...m,goalDetails:goals},url):{detail:null,warnings:['ESTADISTICAS_INESTABLES']}}catch{statistical={detail:null,warnings:['LECTOR_FEDERACION_ESTADISTICAS']}}}return {goals,statistical}}finally{if(page)await page.close().catch(()=>{})}}
+ let page;try{page=await helpers.federationPage(ctx,journey.href,'table');const here=new URL(page.url());const params=new Map([...here.searchParams].map(([k,v])=>[k.toLowerCase(),v]));if(here.pathname!==journey.pathname||!['codtemporada','codgrupo','codcompeticion','codjornada'].every(key=>params.get(key)===new Map([...journey.searchParams].map(([k,v])=>[k.toLowerCase(),v])).get(key)))throw Error('Jornada incorrecta');const href=await page.evaluate(findActa,{home:m.home,away:m.away,ownHome:m.ownHome,teamCode:t.teamCode,season:SEASON,round:m.round});const url=safeDetailURL(href,t);if(!url)throw Error('Acta no enlazada o sin identidad inequívoca');m.matchUrl=url;await page.close();page=null;page=await helpers.federationPage(ctx,url,'h2.ntype');if(safeDetailURL(page.url(),t)!==url){const getId=v=>[...new URL(v).searchParams].find(([k])=>k.toLowerCase()==='codacta'||k.toLowerCase()==='cod_acta')?.[1];if(!safeDetailURL(page.url(),t)||getId(page.url())!==getId(url))throw Error('Acta redirigida')};await page.waitForLoadState('load',{timeout:12000});await page.evaluate(()=>document.fonts?.ready.then(()=>true));await page.waitForTimeout(1000);let a=await page.evaluate(readFederationActa);await page.waitForTimeout(600);let b=await page.evaluate(readFederationActa);if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Acta inestable');validateFederationMatch(b,m);let goals=null,goalError=null;try{goals=parseFederationDetails(b,m,t,url)}catch(e){goalError=e}let statistical=null;if(needStats){try{const params={home:m.home,away:m.away,ownSide:m.ownHome?'home':'away'};const x=await page.evaluate(stats.readFederationStats,params);await page.waitForTimeout(300);const y=await page.evaluate(stats.readFederationStats,params);statistical=JSON.stringify(x)===JSON.stringify(y)?stats.parseFederationStats(y,t,{...m,goalDetails:goals||m.goalDetails},url):{detail:null,warnings:['ESTADISTICAS_INESTABLES']}}catch{statistical={detail:null,warnings:['LECTOR_FEDERACION_ESTADISTICAS']}}}return {goals,goalError,statistical}}finally{if(page)await page.close().catch(()=>{})}}
 // Se conserva la caché y se aplaza la consulta de actas cuando el proveedor no
 // ha podido actualizar ningún calendario ni clasificación en la misma ejecución.
 function planDetails(teams,now,limit){
@@ -120,20 +139,20 @@ function planDetails(teams,now,limit){
   const capped=cappedSide(x.team,m),full=fullCappedEvents(x.team,m,d);
   const detailEvents=full||d?.events;
   const missingNames=Array.isArray(detailEvents)&&detailEvents.some(e=>eventOK(e)&&canName(x.team,m,e.side,e.type)&&!e.name);
-  const goalOK=!!d&&totalsOK(d.events,m.score)&&!missingNames&&(!capped||!!full);
-  if(d&&totalsOK(d.events,m.score))m.goalDetails=sanitizeGoalDetails(x.team,m,d,d.source);
+  const goalOK=!!d&&validDetails(x.team,m,d)&&!missingNames&&(!capped||!!full);
+  if(d&&validDetails(x.team,m,d))m.goalDetails=sanitizeGoalDetails(x.team,m,d,d.source);else if(d?.events?.some(e=>e?.club!==undefined))delete m.goalDetails;
   const valid=stats.validStats(m.statsDetails,x.team,m);
   const needStats=stats.allows(x.team)&&(!valid||!stats.complete(m.statsDetails,x.team));
   if(goalOK&&!needStats)continue;
   if(!ready.has(x.team.provider)){if(!deferred.includes(x.team.provider))deferred.push(x.team.provider);continue}
   const recent=m.date&&now-Date.parse(m.date+'T12:00:00Z')<72*3600000;
   const retryMs=recent?30*60000:6*3600000,statRetry=recent?2*3600000:24*3600000;
-  const goalDue=!goalOK&&!(m.goalAttemptVersion===goalVersion(x.team)&&m.goalAttemptAt&&now-Date.parse(m.goalAttemptAt)<retryMs);
-  const statsDue=needStats&&!(m.statsAttemptVersion===stats.QUERY_VERSION&&m.statsAttemptAt&&now-Date.parse(m.statsAttemptAt)<statRetry);
-  // No reintentar un acta de goleadores que ya está en espera solo por estadísticas.
-  if(!goalOK&&!goalDue)continue;
+  const goalDue=!goalOK&&!(m.goalAttemptVersion===goalVersion(x.team,m)&&m.goalAttemptAt&&now-Date.parse(m.goalAttemptAt)<retryMs);
+  const statsDue=needStats&&(clubMatch(x.team,m)&&goalDue||!(m.statsAttemptVersion===stats.QUERY_VERSION&&m.statsAttemptAt&&now-Date.parse(m.statsAttemptAt)<statRetry));
+  // Las estadísticas pendientes pueden consultarse independientemente del
+  // intervalo de reintento de un listado de goleadores incompleto.
   if(!goalDue&&!statsDue)continue;
-  if(pools[x.team.provider])pools[x.team.provider].push({m,t:x.team,goalDue,needStats:statsDue,recent:!!recent,cappedRetry:!!(capped&&goalDue&&m.goalAttemptVersion!==goalVersion(x.team))});
+  if(pools[x.team.provider])pools[x.team.provider].push({m,t:x.team,goalDue,needStats:statsDue,recent:!!recent,cappedRetry:!!((capped||clubMatch(x.team,m))&&goalDue&&m.goalAttemptVersion!==goalVersion(x.team,m))});
  }}
  for(const p of Object.values(pools))p.sort((a,b)=>Number(b.cappedRetry)-Number(a.cappedRetry)||Number(b.recent)-Number(a.recent)||Number(b.goalDue)-Number(a.goalDue)||(b.m.date||'').localeCompare(a.m.date||'')||a.t.order-b.t.order);
  const selected={LALIGA:[],RFAF:[],RFEF:[]};let count=0;
@@ -147,12 +166,20 @@ async function refreshDetails(teams,helpers,{limit=12,budgetMs=180000,now=Date.n
  const deadline=Date.now()+budgetMs;let ctx,timer;
  const run=async(queue,context)=>{const failures=new Map();for(const {m,t,goalDue,needStats} of queue){
   if(Date.now()>=deadline-25000)break;if((failures.get(t.provider)||0)>=2){if(!report.fuentesAplazadas.includes(t.provider))report.fuentesAplazadas.push(t.provider);continue}
-  if(goalDue){m.goalAttemptAt=new Date().toISOString();m.goalAttemptVersion=goalVersion(t);report.consultados++}
+  if(goalDue){m.goalAttemptAt=new Date().toISOString();m.goalAttemptVersion=goalVersion(t,m);report.consultados++}
   if(needStats){m.statsAttemptAt=new Date().toISOString();m.statsAttemptVersion=stats.QUERY_VERSION;report.estadisticas.consultados++}
   try{
    const detail=await loadDetails(t,m,context,helpers,needStats);
-   if(!(t.provider==='LALIGA'&&pro.verifiedGoals(m)))m.goalDetails=detail.goals;
-   delete m.goalError;if(goalDue)report.validados++;
+   if(detail.goals){
+    if(!(t.provider==='LALIGA'&&pro.verifiedGoals(m)))m.goalDetails=detail.goals;
+    delete m.goalError;if(goalDue)report.validados++;
+   }else if(goalDue){
+    // La identidad del partido ha sido comprobada: un listado de goles
+    // incompleto no invalida alineaciones, sustituciones ni tarjetas.
+    if(!m.goalDetails)m.goalError='Goleadores pendientes de verificación';
+    report.pendientes++;
+    const motivo=diagnostic(detail.goalError);report.diagnostico.push({equipo:t.name,jornada:m.round,motivo});console.log('Goles '+t.name+' J'+m.round+': '+motivo);
+   }
    failures.set(t.provider,0);
    if(needStats){
     const r=detail.statistical||{detail:null,warnings:['ESTADISTICAS_PENDIENTES']};
