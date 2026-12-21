@@ -1,7 +1,8 @@
 'use strict';
 // Estadísticas de la competición liguera. Solo se guardan jugadores del Córdoba CF.
 // La falta de campos no invalida calendarios, resultados, clasificación ni goleadores.
-const VERSION=1;
+const VERSION=1; // Formato de datos: conservar las estadísticas ya validadas.
+const QUERY_VERSION=2; // Reintentar fichas pendientes con el nuevo lector de tarjetas.
 const long=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino','juvenil-a','juvenil-b']);
 const senior=new Set(['cordoba-cf','cordoba-b','cordoba-femenino','senior-b-femenino']);
 // Activación voluntaria: la rama main puede recibir los archivos sin que
@@ -24,7 +25,7 @@ function validStats(d,t,m){
  const n=d.players.filter(p=>p.starter===true).length;
  if(n!==(t.id.startsWith('alevin-')||t.id.startsWith('benjamin-')||t.id.startsWith('prebenjamin-')?7:11))return false;
  if(new Set(d.players.map(p=>normal(p.name))).size!==d.players.length)return false;
- return d.players.every(p=>nameOK(p.name)&&validBool(p.starter)&&(p.played===null||validBool(p.played))&&(!p.starter||p.played===true)&&(p.minutes===null||(Number.isInteger(p.minutes)&&p.minutes>=0&&p.minutes<=90))&&(!d.minutes||p.minutes!==null)&&(!d.participation||p.played!==null)&&(!d.cards||(Number.isInteger(p.yellow)&&p.yellow>=0&&p.yellow<=2&&Number.isInteger(p.red)&&p.red>=0&&p.red<=1))&&(d.cards||p.yellow===null&&p.red===null)&&(!d.minutes||p.played!==null)&&(!p.played?!p.minutes:true));
+ return d.players.every(p=>nameOK(p.name)&&validBool(p.starter)&&(p.played===null||validBool(p.played))&&(!p.starter||p.played===true)&&(p.minutes===null||(Number.isInteger(p.minutes)&&p.minutes>=0&&p.minutes<=90))&&(!d.minutes||p.minutes!==null)&&(!d.participation||p.played!==null)&&(!d.cards||(Number.isInteger(p.yellow)&&p.yellow>=0&&p.yellow<=2&&Number.isInteger(p.red)&&p.red>=0&&p.red<=1&&(p.yellow!==2||p.red===1)))&&(d.cards||p.yellow===null&&p.red===null)&&(!d.minutes||p.played!==null)&&(!p.played?!p.minutes:true));
 }
 function sanitized(d){return {version:VERSION,source:d.source,verifiedAt:d.verifiedAt,lineup:true,participation:d.participation,cards:d.cards,minutes:d.minutes,players:d.players.map(p=>({name:clean(p.name),starter:p.starter,played:p.played,minutes:p.minutes,yellow:p.yellow,red:p.red}))}}
 function complete(d,t){return !!d&&d.lineup&&d.cards&&(!wantsMinutes(t)||d.minutes&&d.participation)}
@@ -68,18 +69,56 @@ function buildStats(t,m,url,roster,pairs,events,{subsComplete=false,cardsComplet
  // Tarjetas: una segunda amarilla implica expulsión, aunque la fuente no muestre
  // un icono de roja adicional (caso observado en Córdoba Femenino). No duplicar rojas.
  const cardCounts=new Map(roster.map(p=>[p.person,{yellow:0,red:0,redAt:null}]));
- const keys=new Set();
- for(const ev of [...events].sort((a,b)=>timeValue(a.minute)-timeValue(b.minute))){
-  const p=cardCounts.get(ev.person),key=ev.person+'|'+ev.minute+'|'+ev.kind;
-  if(!p||!stamp(ev.minute)||!['yellow','red','second-yellow'].includes(ev.kind)||keys.has(key)){cardsComplete=false;warning(warnings,'TARJETA_NO_INEQUIVOCA');continue}
+ // Una expulsión puede venir como dos amarillas, como segunda amarilla, o
+ // además con una fila de roja. Agrupar por futbolista evita contarla dos veces
+ // y hace independiente el orden de filas del mismo minuto.
+ const eventsByPerson=new Map(),keys=new Set();
+ for(const ev of events){
+  if(!cardCounts.has(ev.person)||!stamp(ev.minute)||!['yellow','red','second-yellow'].includes(ev.kind)){
+   cardsComplete=false;warning(warnings,'TARJETA_NO_INEQUIVOCA');continue
+  }
+  const key=ev.person+'|'+ev.minute+'|'+ev.kind;
+  // Los identificadores LALIGA se validan en su lector. Las dos filas amarillas
+  // federativas pueden tener el mismo minuto y representar dos amonestaciones.
+  if(keys.has(key)&&ev.kind!=='yellow')continue;
   keys.add(key);
-  if(ev.kind==='yellow'){p.yellow++;if(p.yellow===2){p.red=1;p.redAt??=ev.minute}if(p.yellow>2)cardsComplete=false}
-  else if(ev.kind==='second-yellow'){if(p.yellow!==1){cardsComplete=false;warning(warnings,'DOBLE_AMARILLA_INCOMPLETA')}else{p.yellow=2;p.red=1;p.redAt??=ev.minute}}
-  else {if(p.red&&p.redAt!==ev.minute){cardsComplete=false;warning(warnings,'ROJA_DUPLICADA')}p.red=1;p.redAt??=ev.minute}
+  if(!eventsByPerson.has(ev.person))eventsByPerson.set(ev.person,[]);
+  eventsByPerson.get(ev.person).push(ev);
+ }
+ let cardTimelineOK=true;
+ for(const [person,rows] of eventsByPerson){
+  const c=cardCounts.get(person);
+  rows.sort((a,b)=>timeValue(a.minute)-timeValue(b.minute));
+  const yellows=rows.filter(e=>e.kind==='yellow');
+  const seconds=rows.filter(e=>e.kind==='second-yellow');
+  const reds=rows.filter(e=>e.kind==='red');
+  if(yellows.length>2||seconds.length>1){
+   cardsComplete=false;warning(warnings,'TARJETA_NO_INEQUIVOCA');continue
+  }
+  // Una segunda amarilla explícita ya acredita la doble amonestación.
+  // Si el acta muestra también la segunda como amarilla normal, no sumar una tercera.
+  c.yellow=seconds.length?2:yellows.length;
+  const second=seconds[0]?.minute??yellows[1]?.minute??null;
+  if(seconds.length&&yellows.length===2&&timeValue(yellows[1].minute)!==timeValue(second)){
+   cardTimelineOK=false;warning(warnings,'SECUENCIA_TARJETAS_INCOMPATIBLE');
+  }
+  if(seconds.length&&yellows.some(e=>timeValue(e.minute)>timeValue(second))){
+   cardTimelineOK=false;warning(warnings,'SECUENCIA_TARJETAS_INCOMPATIBLE');
+  }
+  const redTimes=[...(second?[second]:[]),...reds.map(e=>e.minute)].sort((a,b)=>timeValue(a)-timeValue(b));
+  if(redTimes.length){c.red=1;c.redAt=redTimes[0]}
+  // Una roja posterior a la doble amarilla puede ser representación redundante.
+  // Si la roja precede a una amarilla, o hay dos rojas directas en minutos
+  // distintos, el número de expulsiones sigue siendo uno, pero no sus minutos.
+  if(c.redAt&&(yellows.some(e=>timeValue(e.minute)>timeValue(c.redAt))||
+      seconds.some(e=>timeValue(e.minute)>timeValue(c.redAt))||
+      (!second&&new Set(reds.map(e=>e.minute)).size>1))){
+   cardTimelineOK=false;warning(warnings,'SECUENCIA_TARJETAS_INCOMPATIBLE');
+  }
  }
  if(cardsComplete)for(const [id,p] of by){const c=cardCounts.get(id);p.yellow=c.yellow;p.red=c.red}
  let minutes=false;
- if(wantsMinutes(t)&&subsComplete&&cardsComplete){
+ if(wantsMinutes(t)&&subsComplete&&cardsComplete&&cardTimelineOK){
   const active=new Map(roster.filter(p=>p.starter).map(p=>[p.person,0])),ever=new Set(active.keys()),mins=new Map(roster.map(p=>[p.person,0]));
   const exp=[...cardCounts.entries()].filter(([,p])=>p.red).map(([person,p])=>({kind:'red',person,minute:p.redAt}));
   const timeline=[...pairs.map(x=>({...x,kind:'sub'})),...exp];let ok=timeline.every(x=>stamp(x.minute)&&Number(String(x.minute).split('+')[0])<=90);
@@ -201,11 +240,22 @@ function parseFederationStats(structure,t,m,url){
   if(valid)pairs.push(...blockPairs);else{subOK=false;warning(warnings,'PAREJA_CAMBIO_INCOMPLETA')}
  }
  for(const block of all.filter(s=>s.section==='Tarjetas')){
-  const rows=block.rows.filter(r=>sidesFor(r).length||!(structure.staff||[]).includes(r.person));if(!rows.length&&!block.unrecognized)continue;
-  const sides=new Set(rows.flatMap(sidesFor));const side=sides.size===1?[...sides][0]:null;
-  if(side&&side!==ownSide)continue;
-  if(block.unrecognized||!side||rows.some(r=>sidesFor(r).length!==1)){cardOK=false;warning(warnings,'IDENTIDAD_TARJETA');continue}
-  for(const r of rows){const kind=knownCard(r.icon);if(!kind){cardOK=false;warning(warnings,'ICONO_TARJETA_NO_RECONOCIDO');continue}cards.push({person:r.person,kind,minute:r.minute})}
+  // Las dos alineaciones (titulares y suplentes) ya se han validado completas.
+  // Una tarjeta de una persona que no figura en ninguna lista corresponde al
+  // cuerpo técnico/otro personal. No se guarda ni invalida las de jugadores.
+  // Una fila ilegible o un nombre que coincide con AMBOS equipos sigue siendo
+  // ambiguo: no inferimos quién recibió esa tarjeta.
+  const rows=block.rows.map(r=>({r,sides:sidesFor(r)}));
+  const playerRows=rows.filter(x=>x.sides.length);
+  const clearlyRival=playerRows.length>0&&playerRows.every(x=>x.sides.length===1&&x.sides[0]!==ownSide);
+  if(block.unrecognized&&!clearlyRival){cardOK=false;warning(warnings,'IDENTIDAD_TARJETA')}
+  for(const {r,sides} of playerRows){
+   if(sides.length!==1){cardOK=false;warning(warnings,'IDENTIDAD_TARJETA');continue}
+   if(sides[0]!==ownSide)continue;
+   const kind=knownCard(r.icon);
+   if(!kind||!stamp(r.minute)){cardOK=false;warning(warnings,'ICONO_TARJETA_NO_RECONOCIDO');continue}
+   cards.push({person:r.person,kind,minute:r.minute});
+  }
  }
  const absentBench=own.every(p=>p.starter);
  // Las categorías de cambios volantes carecen habitualmente de su registro.
@@ -267,23 +317,38 @@ function parseLaligaStats(p,t,m,url){
  if(!roster)return {detail:null,warnings:['LALIGA_ALINEACION_NO_RECONOCIDA']};
  const byId=new Map(roster.map(r=>[r.person,r])),byName=new Map(roster.map(r=>[normal(r.name),r]));
  const matchPerson=v=>{const person=llPerson(v);if(!person)return null;return byId.get(person.person)||byName.get(normal(person.name))||null};
+ const cardIdentity=v=>{
+  const person=v?.person||v?.player?.person||v?.player||v?.lineup?.person;
+  if(!person||typeof person!=='object')return {known:false,player:null};
+  const id=person.id!=null?'ID'+String(person.id):null;
+  if(id&&byId.has(id))return {known:true,player:byId.get(id)};
+  const name=clean(person.nickname||person.name||person.full_name||person.fullName);
+  const found=nameOK(name)?byName.get(normal(name)):null;
+  // No confundir a un técnico con un jugador homónimo con ID diferente.
+  return {known:!!id||nameOK(name),player:found&&(!id||!found.person.startsWith('ID'))?found:null};
+ };
  const pairs=[],cards=[],ids=new Set();let subOK=Array.isArray(p?.events),cardOK=subOK;
  for(const e of p?.events||[]){
   const kind=e?.match_event_kind,c=clean(kind?.collection).toLowerCase();
   if(!['substitution','booking','card'].includes(c))continue;
-  const id=String(e.id??''),side=e?.lineup?.team?.id??e?.lineup_off?.team?.id;
-  // Los eventos de otro equipo jamás se guardan ni atribuyen.
+  const id=String(e.id??''),side=e?.lineup?.team?.id??e?.lineup_off?.team?.id??e?.team?.id??e?.team_id??e?.coach?.team?.id;
   if(side!=null&&String(side)!==teamId)continue;
-  if(!id||ids.has(id)||side==null){if(c==='substitution')subOK=false;else cardOK=false;continue}ids.add(id);
-  const player=matchPerson(e.lineup),minute=clean(e.clock??e.time);
-  if(c==='substitution'){
-   const off=matchPerson(e.lineup_off);if(!player||!off||String(e.lineup_off?.team?.id)!==teamId||!stamp(minute)||player.person===off.person){subOK=false;warning(warnings,'LALIGA_CAMBIO_NO_INEQUIVOCO');continue}
-   pairs.push({in:player.person,out:off.person,minute});
-  }else{
-   const card=knownCard(normal(kind.name));if(!player||!card||!stamp(minute)){cardOK=false;warning(warnings,'LALIGA_TARJETA_NO_INEQUIVOCA');continue}
-   cards.push({person:player.person,minute,kind:card});
+  if(c!=='substitution'){
+   let identity=cardIdentity(e.lineup);if(!identity.known)identity=cardIdentity({person:e.person||e.coach?.person||e.coach});
+   // Con alineaciones inequívocas, una identidad que no figura en ellas es
+   // personal ajeno a los jugadores del partido. No afecta al recuento.
+   if(identity.known&&!identity.player)continue;
+   if(!id||ids.has(id)||side==null||!identity.player){cardOK=false;warning(warnings,'LALIGA_TARJETA_NO_INEQUIVOCA');continue}
+   ids.add(id);
+   const card=knownCard(normal(kind.name)),minute=clean(e.clock??e.time);
+   if(!card||!stamp(minute)){cardOK=false;warning(warnings,'LALIGA_TARJETA_NO_INEQUIVOCA');continue}
+   cards.push({person:identity.player.person,minute,kind:card});continue
   }
+  if(!id||ids.has(id)||side==null){subOK=false;continue}ids.add(id);
+  const player=matchPerson(e.lineup),off=matchPerson(e.lineup_off),minute=clean(e.clock??e.time);
+  if(!player||!off||String(e.lineup_off?.team?.id)!==teamId||!stamp(minute)||player.person===off.person){subOK=false;warning(warnings,'LALIGA_CAMBIO_NO_INEQUIVOCO');continue}
+  pairs.push({in:player.person,out:off.person,minute});
  }
  const result=buildStats(t,m,url,roster,pairs,cards,{subsComplete:subOK,cardsComplete:cardOK,warnings});return result;
 }
-module.exports={VERSION,allows,wantsMinutes,validStats,sanitized,complete,mergeStats,readFederationStats,parseFederationStats,parseLaligaStats,buildStats,llRoster,knownCard};
+module.exports={VERSION,QUERY_VERSION,allows,wantsMinutes,validStats,sanitized,complete,mergeStats,readFederationStats,parseFederationStats,parseLaligaStats,buildStats,llRoster,knownCard};
