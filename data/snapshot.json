@@ -2592,7 +2592,7 @@
             "statsDetails": {
               "version": 1,
               "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-cordoba-cf-12",
-              "verifiedAt": "2026-12-21T18:19:37.092Z",
+              "verifiedAt": "2026-12-21T20:22:00.654Z",
               "lineup": true,
               "participation": true,
               "cards": true,
@@ -2610,7 +2610,7 @@
                   "name": "Alex Martín",
                   "starter": true,
                   "played": true,
-                  "minutes": 45,
+                  "minutes": 43,
                   "yellow": 0,
                   "red": 1
                 },
@@ -2777,7 +2777,7 @@
               ]
             },
             "goalDetails": {
-              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-rc-celta-fortuna-cordoba-cf-12",
+              "source": "https://resultados.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70695028&cod_acta=70695028",
               "events": [
                 {
                   "side": "home",
@@ -2802,10 +2802,18 @@
                   "name": "Victor"
                 }
               ],
-              "verifiedAt": "2026-12-21T18:19:37.090Z"
+              "verifiedAt": "2026-12-21T20:22:00.654Z"
             },
             "goalAttemptAt": "2026-12-19T08:27:55.639Z",
-            "goalAttemptVersion": 2
+            "goalAttemptVersion": 2,
+            "officialContrastAttemptAt": "2026-12-21T20:21:53.710Z",
+            "officialContrast": {
+              "version": 1,
+              "source": "https://resultados.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70695028&cod_acta=70695028",
+              "verifiedAt": "2026-12-21T20:22:00.654Z",
+              "goals": true,
+              "cards": true
+            }
           },
           {
             "id": "102765",
@@ -2825,7 +2833,7 @@
             "statsDetails": {
               "version": 1,
               "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
-              "verifiedAt": "2026-12-21T08:25:30.109Z",
+              "verifiedAt": "2026-12-21T20:21:53.710Z",
               "lineup": true,
               "participation": true,
               "cards": true,
@@ -2994,12 +3002,12 @@
               ]
             },
             "goalDetails": {
-              "source": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-ad-ceuta-fc-13",
+              "source": "https://resultados.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70695041&cod_acta=70695041",
               "events": [
                 {
                   "side": "home",
                   "type": "own-goal",
-                  "minute": "23"
+                  "minute": "24"
                 },
                 {
                   "side": "home",
@@ -3014,10 +3022,18 @@
                   "name": "Percan"
                 }
               ],
-              "verifiedAt": "2026-12-21T08:25:30.108Z"
+              "verifiedAt": "2026-12-21T20:21:53.709Z"
             },
             "goalAttemptAt": "2026-12-21T08:25:08.452Z",
-            "goalAttemptVersion": 3
+            "goalAttemptVersion": 3,
+            "officialContrastAttemptAt": "2026-12-21T20:21:45.956Z",
+            "officialContrast": {
+              "version": 1,
+              "source": "https://resultados.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70695041&cod_acta=70695041",
+              "verifiedAt": "2026-12-21T20:21:53.710Z",
+              "goals": true,
+              "cards": true
+            }
           },
           {
             "id": "102778",
@@ -3262,14 +3278,14 @@
             },
             "goalAttemptAt": "2026-12-19T08:27:45.837Z",
             "goalAttemptVersion": 2,
-            "officialContrastAttemptAt": "2026-12-21T20:19:01.014Z",
             "officialContrast": {
               "version": 1,
               "source": "https://resultados.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70695054&cod_acta=70695054",
               "verifiedAt": "2026-12-21T20:19:07.655Z",
               "goals": true,
               "cards": true
-            }
+            },
+            "officialContrastAttemptAt": "2026-12-21T20:19:01.014Z"
           },
           {
             "id": "102788",
@@ -3499,14 +3515,14 @@
             },
             "goalAttemptAt": "2026-12-19T08:25:50.880Z",
             "goalAttemptVersion": 2,
-            "officialContrastAttemptAt": "2026-12-21T20:18:54.900Z",
             "officialContrast": {
               "version": 1,
               "source": "https://resultados.rfef.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=70695064&cod_acta=70695064",
               "verifiedAt": "2026-12-21T20:19:01.014Z",
               "goals": true,
               "cards": true
-            }
+            },
+            "officialContrastAttemptAt": "2026-12-21T20:18:54.900Z"
           },
           {
             "id": "102796",
@@ -4861,7 +4877,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:10.444Z",
+        "updatedAt": "2026-12-21T20:21:05.307Z",
         "error": null
       },
       "table": {
@@ -5131,7 +5147,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:10.449Z",
+        "updatedAt": "2026-12-21T20:21:05.311Z",
         "error": null
       }
     },
@@ -5940,6 +5956,8 @@
                 }
               ]
             },
+            "statsAttemptAt": "2026-12-21T20:18:49.381Z",
+            "statsAttemptVersion": 4,
             "matchUrl": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639711&cod_acta=2639711",
             "goalDetails": {
               "source": "https://www.rfaf.es/pnfg/NPcd/NFG_CmpPartido?cod_primaria=1000120&CodActa=2639711&cod_acta=2639711",
@@ -5964,9 +5982,7 @@
               "verifiedAt": "2026-12-21T20:18:54.103Z"
             },
             "goalAttemptAt": "2026-12-20T15:29:15.652Z",
-            "goalAttemptVersion": 2,
-            "statsAttemptAt": "2026-12-21T20:18:49.381Z",
-            "statsAttemptVersion": 4
+            "goalAttemptVersion": 2
           },
           {
             "round": 5,
@@ -8891,7 +8907,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:11.581Z",
+        "updatedAt": "2026-12-21T20:21:08.224Z",
         "error": null
       },
       "table": {
@@ -9113,7 +9129,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:11.585Z",
+        "updatedAt": "2026-12-21T20:21:08.227Z",
         "error": null
       }
     },
@@ -11915,7 +11931,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:25.660Z",
+        "updatedAt": "2026-12-21T20:21:20.984Z",
         "error": null
       },
       "table": {
@@ -12089,7 +12105,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:25.663Z",
+        "updatedAt": "2026-12-21T20:21:20.986Z",
         "error": null
       }
     },
@@ -14641,7 +14657,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:14.383Z",
+        "updatedAt": "2026-12-21T20:21:10.930Z",
         "error": null
       },
       "table": {
@@ -14815,7 +14831,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:14.385Z",
+        "updatedAt": "2026-12-21T20:21:10.932Z",
         "error": null
       }
     },
@@ -18503,7 +18519,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:29.584Z",
+        "updatedAt": "2026-12-21T20:21:25.746Z",
         "error": null
       },
       "table": {
@@ -18725,7 +18741,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:29.587Z",
+        "updatedAt": "2026-12-21T20:21:25.748Z",
         "error": null
       }
     },
@@ -21672,7 +21688,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:28.602Z",
+        "updatedAt": "2026-12-21T20:21:23.598Z",
         "error": null
       },
       "table": {
@@ -21870,7 +21886,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:28.604Z",
+        "updatedAt": "2026-12-21T20:21:23.599Z",
         "error": null
       }
     },
@@ -25108,7 +25124,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:31.311Z",
+        "updatedAt": "2026-12-21T20:21:26.301Z",
         "error": null
       },
       "table": {
@@ -25306,7 +25322,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:31.313Z",
+        "updatedAt": "2026-12-21T20:21:26.303Z",
         "error": null
       }
     },
@@ -28426,7 +28442,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:32.293Z",
+        "updatedAt": "2026-12-21T20:21:28.637Z",
         "error": null
       },
       "table": {
@@ -28624,7 +28640,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:32.296Z",
+        "updatedAt": "2026-12-21T20:21:28.639Z",
         "error": null
       }
     },
@@ -31090,7 +31106,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:34.124Z",
+        "updatedAt": "2026-12-21T20:21:29.067Z",
         "error": null
       },
       "table": {
@@ -31264,7 +31280,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:34.126Z",
+        "updatedAt": "2026-12-21T20:21:29.069Z",
         "error": null
       }
     },
@@ -34478,7 +34494,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:35.102Z",
+        "updatedAt": "2026-12-21T20:21:31.643Z",
         "error": null
       },
       "table": {
@@ -34676,7 +34692,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:35.105Z",
+        "updatedAt": "2026-12-21T20:21:31.645Z",
         "error": null
       }
     },
@@ -37728,7 +37744,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:36.823Z",
+        "updatedAt": "2026-12-21T20:21:32.186Z",
         "error": null
       },
       "table": {
@@ -37914,7 +37930,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:36.826Z",
+        "updatedAt": "2026-12-21T20:21:32.188Z",
         "error": null
       }
     },
@@ -40737,7 +40753,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:37.848Z",
+        "updatedAt": "2026-12-21T20:21:34.464Z",
         "error": null
       },
       "table": {
@@ -40935,7 +40951,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:37.851Z",
+        "updatedAt": "2026-12-21T20:21:34.468Z",
         "error": null
       }
     },
@@ -43317,7 +43333,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:39.578Z",
+        "updatedAt": "2026-12-21T20:21:35.032Z",
         "error": null
       },
       "table": {
@@ -43503,7 +43519,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:39.581Z",
+        "updatedAt": "2026-12-21T20:21:35.033Z",
         "error": null
       }
     },
@@ -46248,7 +46264,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:40.582Z",
+        "updatedAt": "2026-12-21T20:21:37.239Z",
         "error": null
       },
       "table": {
@@ -46434,7 +46450,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:40.584Z",
+        "updatedAt": "2026-12-21T20:21:37.241Z",
         "error": null
       }
     },
@@ -48769,7 +48785,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:43.017Z",
+        "updatedAt": "2026-12-21T20:21:37.753Z",
         "error": null
       },
       "table": {
@@ -48967,7 +48983,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:43.020Z",
+        "updatedAt": "2026-12-21T20:21:37.754Z",
         "error": null
       }
     },
@@ -51825,7 +51841,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:43.496Z",
+        "updatedAt": "2026-12-21T20:21:40.454Z",
         "error": null
       },
       "table": {
@@ -52023,7 +52039,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:43.498Z",
+        "updatedAt": "2026-12-21T20:21:40.456Z",
         "error": null
       }
     },
@@ -54477,7 +54493,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:45.919Z",
+        "updatedAt": "2026-12-21T20:21:40.710Z",
         "error": null
       },
       "table": {
@@ -54651,7 +54667,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:45.922Z",
+        "updatedAt": "2026-12-21T20:21:40.711Z",
         "error": null
       }
     },
@@ -56632,7 +56648,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:46.406Z",
+        "updatedAt": "2026-12-21T20:21:43.215Z",
         "error": null
       },
       "table": {
@@ -56794,7 +56810,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:46.407Z",
+        "updatedAt": "2026-12-21T20:21:43.217Z",
         "error": null
       }
     },
@@ -59658,7 +59674,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:48.814Z",
+        "updatedAt": "2026-12-21T20:21:43.431Z",
         "error": null
       },
       "table": {
@@ -59832,7 +59848,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:48.816Z",
+        "updatedAt": "2026-12-21T20:21:43.432Z",
         "error": null
       }
     },
@@ -62546,7 +62562,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-21T20:18:49.354Z",
+        "updatedAt": "2026-12-21T20:21:45.938Z",
         "error": null
       },
       "table": {
@@ -62732,12 +62748,12 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-21T20:18:49.355Z",
+        "updatedAt": "2026-12-21T20:21:45.939Z",
         "error": null
       }
     }
   ],
-  "lastAttempt": "2026-12-21T20:18:08.013Z",
+  "lastAttempt": "2026-12-21T20:21:04.347Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -62746,10 +62762,10 @@
     "fuentesAplazadas": [],
     "diagnostico": [],
     "estadisticas": {
-      "consultados": 1,
-      "alineaciones": 1,
-      "tarjetas": 1,
-      "minutos": 1,
+      "consultados": 0,
+      "alineaciones": 0,
+      "tarjetas": 0,
+      "minutos": 0,
       "pendientes": 0,
       "diagnostico": []
     },
