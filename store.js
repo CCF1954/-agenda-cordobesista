@@ -5,6 +5,7 @@ const adapters=require('./adapters');
 const {loadTeam,closeBrowser}=adapters;
 const {restoreDetails,refreshDetails}=require('./goleadores');
 const {refreshHistory}=require('./historico');
+const {seasonRankings,PDF_LOGO}=require('./rankings');
 const DATA=process.env.DATA_DIR||path.join(__dirname,'data'),FILE=path.join(DATA,'snapshot.json');
 const empty=()=>({season:SEASON,teams:teams.map(team=>({team,fixtures:{value:null,updatedAt:null,error:null},table:{value:null,updatedAt:null,error:null}})),lastAttempt:null,refreshing:false});
 let snapshot=empty(),run;
@@ -51,6 +52,9 @@ async function refresh(){if(run)return run;snapshot.refreshing=true;snapshot.las
  try{snapshot.goleadores=await refreshDetails(snapshot.teams,adapters,{budgetMs:Math.min(120000,Math.max(0,22*60000-(Date.now()-refreshStarted)))})}catch(e){console.warn('Fichas pendientes:',e.message)}
   // La evolución histórica se completa progresivamente sin bloquear la publicación.
  try{snapshot.historico=await refreshHistory(snapshot.teams,adapters,{budgetMs:Math.min(85000,Math.max(0,24*60000-(Date.now()-refreshStarted)))})}catch(e){console.warn('Histórico pendiente:',e.message)}
+ // Rankings calculados sin consultas externas; la publicación deportiva no depende de este bloque.
+ snapshot.pdfLogo=PDF_LOGO;
+ try{snapshot.rankings=seasonRankings(snapshot.teams)}catch(e){delete snapshot.rankings;console.warn('Rankings pendientes:',e.message)}
  }finally{snapshot.refreshing=false;await closeBrowser();await persist();run=null}
  return snapshot;})();return run}
 function get(){return {...snapshot,teams:snapshot.teams.map(x=>({...x,fixtures:{...x.fixtures,stale:!!x.fixtures.error||!!x.fixtures.updatedAt&&Date.now()-Date.parse(x.fixtures.updatedAt)>2*3600000},table:{...x.table,stale:!!x.table.error||!!x.table.updatedAt&&Date.now()-Date.parse(x.table.updatedAt)>2*3600000}}))}}

@@ -28,7 +28,7 @@ async function main(){
  const first=result.teams.find(x=>x.team.id==='cordoba-cf');
  const played=(first?.fixtures?.value||[]).filter(m=>m.status==='Resultado publicado'&&m.score);
  const coverage={partidos:played.length,goles:played.filter(pro.verifiedGoals).length,tarjetas:played.filter(m=>pro.verifiedCards(m,first.team)).length};
- const audit={historico:result.historico||null,contrasteOficial:coverage,temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null,estadisticas:result.goleadores?.estadisticas||null};
+ const audit={rankings:result.rankings?.counts||null,historico:result.historico||null,contrasteOficial:coverage,temporada:SEASON,fecha:new Date().toISOString(),equiposActualizados:complete,equiposConAmbosDatos:known,total:teams.length,equipos:rows,goleadores:result.goleadores||null,estadisticas:result.goleadores?.estadisticas||null};
  await fs.writeFile(path.join(dataDir,'auditoria.json'),JSON.stringify(audit,null,2));
  const g=result.goleadores||{};
  const details=['Consultadas en esta ejecución: **'+(g.consultados||0)+'** · validadas: **'+(g.validados||0)+'** · pendientes tras consulta: **'+(g.pendientes||0)+'**.',...(g.fuentesAplazadas?.length?['Actas aplazadas por disponibilidad de fuente: '+g.fuentesAplazadas.join(', ')+'.']:[]),...(g.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo)];
@@ -58,6 +58,10 @@ async function main(){
   'Cobertura acumulada: **'+hc.reduce((n,r)=>n+r.verificadas,0)+'/'+hc.reduce((n,r)=>n+r.jornadas,0)+'** jornadas oficiales. La consulta progresiva no bloquea la publicación.',
   '', '| Equipo | Jornadas verificadas |','|---|---:|',...hc.map(r=>'| '+r.equipo+' | '+r.verificadas+'/'+r.jornadas+' |'),
   '',...(hist.diagnostico||[]).map(d=>'- '+d.equipo+' · J'+d.jornada+': '+d.motivo));
+ const ranks=result.rankings;
+ if(ranks)md.push('','### Rankings de la temporada','',
+  'Equipos con clasificación: **'+ranks.counts.table+'/'+teams.length+'** · partidos publicados: **'+ranks.counts.matches+'/'+ranks.counts.expected+'** · fichas de gol: **'+ranks.counts.goals+'** · fichas con tarjetas: **'+ranks.counts.cards+'**.',
+  'Rankings calculados: **'+ranks.groups.reduce((n,g)=>n+g.metrics.length,0)+'**. Los rankings individuales se limitan a datos verificados.');
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,md.join('\n')+'\n');
  console.log('Cobertura actualizada:',complete+'/'+teams.length,'| Cobertura disponible:',known+'/'+teams.length);
 }
