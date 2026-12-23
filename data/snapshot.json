@@ -4965,7 +4965,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:23.872Z",
+        "updatedAt": "2026-12-23T11:53:56.664Z",
         "error": null
       },
       "table": {
@@ -5235,7 +5235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:23.876Z",
+        "updatedAt": "2026-12-23T11:53:56.669Z",
         "error": null
       },
       "history": {
@@ -9195,7 +9195,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:25.821Z",
+        "updatedAt": "2026-12-23T11:53:58.559Z",
         "error": null
       },
       "table": {
@@ -9417,7 +9417,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:25.824Z",
+        "updatedAt": "2026-12-23T11:53:58.563Z",
         "error": null
       },
       "history": {
@@ -12401,7 +12401,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:39.540Z",
+        "updatedAt": "2026-12-23T11:54:11.787Z",
         "error": null
       },
       "table": {
@@ -12575,7 +12575,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:39.542Z",
+        "updatedAt": "2026-12-23T11:54:11.789Z",
         "error": null
       },
       "history": {
@@ -15447,7 +15447,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:29.575Z",
+        "updatedAt": "2026-12-23T11:54:01.344Z",
         "error": null
       },
       "table": {
@@ -15621,7 +15621,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:29.577Z",
+        "updatedAt": "2026-12-23T11:54:01.346Z",
         "error": null
       },
       "history": {
@@ -19451,7 +19451,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:44.974Z",
+        "updatedAt": "2026-12-23T11:54:15.941Z",
         "error": null
       },
       "table": {
@@ -19673,7 +19673,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:44.976Z",
+        "updatedAt": "2026-12-23T11:54:15.944Z",
         "error": null
       },
       "history": {
@@ -19835,7 +19835,7 @@
             "played": 17,
             "total": 18,
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836116&codgrupo=33836120&codjornada=17",
-            "verifiedAt": "2026-12-21T21:00:23.651Z"
+            "verifiedAt": "2026-12-23T11:54:33.473Z"
           }
         ],
         "attempts": {
@@ -19855,7 +19855,7 @@
           "14": "2026-12-22T01:48:54.120Z",
           "15": "2026-12-23T04:34:55.008Z",
           "16": "2026-12-21T22:23:16.151Z",
-          "17": "2026-12-23T05:34:19.258Z"
+          "17": "2026-12-23T11:54:33.473Z"
         }
       }
     },
@@ -22802,7 +22802,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:42.812Z",
+        "updatedAt": "2026-12-23T11:54:14.405Z",
         "error": null
       },
       "table": {
@@ -23000,7 +23000,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:42.813Z",
+        "updatedAt": "2026-12-23T11:54:14.407Z",
         "error": null
       },
       "history": {
@@ -26390,7 +26390,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:46.536Z",
+        "updatedAt": "2026-12-23T11:54:16.708Z",
         "error": null
       },
       "table": {
@@ -26588,7 +26588,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:46.539Z",
+        "updatedAt": "2026-12-23T11:54:16.710Z",
         "error": null
       },
       "history": {
@@ -29870,7 +29870,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:47.927Z",
+        "updatedAt": "2026-12-23T11:54:18.302Z",
         "error": null
       },
       "table": {
@@ -30068,7 +30068,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:47.929Z",
+        "updatedAt": "2026-12-23T11:54:18.303Z",
         "error": null
       },
       "history": {
@@ -30212,7 +30212,7 @@
             "played": 15,
             "total": 16,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466085&codgrupo=48466086&codjornada=15",
-            "verifiedAt": "2026-12-21T21:00:23.651Z"
+            "verifiedAt": "2026-12-23T11:54:33.473Z"
           }
         ],
         "attempts": {
@@ -30230,7 +30230,7 @@
           "12": "2026-12-22T04:00:24.176Z",
           "13": "2026-12-22T01:48:54.120Z",
           "14": "2026-12-21T22:23:16.151Z",
-          "15": "2026-12-23T05:34:19.258Z"
+          "15": "2026-12-23T11:54:33.473Z"
         }
       }
     },
@@ -32696,7 +32696,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:49.532Z",
+        "updatedAt": "2026-12-23T11:54:19.294Z",
         "error": null
       },
       "table": {
@@ -32870,7 +32870,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:49.534Z",
+        "updatedAt": "2026-12-23T11:54:19.296Z",
         "error": null
       },
       "history": {
@@ -36206,7 +36206,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:51.990Z",
+        "updatedAt": "2026-12-23T11:54:21.075Z",
         "error": null
       },
       "table": {
@@ -36404,7 +36404,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:51.993Z",
+        "updatedAt": "2026-12-23T11:54:21.078Z",
         "error": null
       },
       "history": {
@@ -36548,7 +36548,7 @@
             "played": 15,
             "total": 16,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466088&codgrupo=48466089&codjornada=15",
-            "verifiedAt": "2026-12-21T21:00:23.651Z"
+            "verifiedAt": "2026-12-23T11:54:33.473Z"
           }
         ],
         "attempts": {
@@ -36566,7 +36566,7 @@
           "12": "2026-12-22T04:00:24.176Z",
           "13": "2026-12-22T01:48:54.120Z",
           "14": "2026-12-21T22:23:16.151Z",
-          "15": "2026-12-23T05:34:19.258Z"
+          "15": "2026-12-23T11:54:33.473Z"
         }
       }
     },
@@ -39618,7 +39618,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:52.642Z",
+        "updatedAt": "2026-12-23T11:54:22.785Z",
         "error": null
       },
       "table": {
@@ -39649,6 +39649,18 @@
           },
           {
             "position": 3,
+            "team": "ATLETICO CORDOBES C.F.",
+            "points": 29,
+            "played": 14,
+            "won": 9,
+            "drawn": 2,
+            "lost": 3,
+            "gf": 27,
+            "ga": 13,
+            "own": false
+          },
+          {
+            "position": 4,
             "team": "CORDOBA C.F.",
             "points": 29,
             "played": 14,
@@ -39660,7 +39672,7 @@
             "own": true
           },
           {
-            "position": 4,
+            "position": 5,
             "team": "DON BOSCO C.F.",
             "points": 27,
             "played": 14,
@@ -39672,7 +39684,7 @@
             "own": false
           },
           {
-            "position": 5,
+            "position": 6,
             "team": "PALMA DEL RIO ATLETICO C.F..",
             "points": 26,
             "played": 14,
@@ -39681,18 +39693,6 @@
             "lost": 4,
             "gf": 38,
             "ga": 22,
-            "own": false
-          },
-          {
-            "position": 6,
-            "team": "ATLETICO CORDOBES C.F.",
-            "points": 26,
-            "played": 13,
-            "won": 8,
-            "drawn": 2,
-            "lost": 3,
-            "gf": 24,
-            "ga": 13,
             "own": false
           },
           {
@@ -39759,12 +39759,12 @@
             "position": 12,
             "team": "C.D. Y CULTURAL PALOMERA NARANJO",
             "points": 10,
-            "played": 13,
+            "played": 14,
             "won": 3,
             "drawn": 1,
-            "lost": 9,
+            "lost": 10,
             "gf": 15,
-            "ga": 42,
+            "ga": 45,
             "own": false
           },
           {
@@ -39804,7 +39804,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:52.644Z",
+        "updatedAt": "2026-12-23T11:54:22.787Z",
         "error": null
       },
       "history": {
@@ -42789,7 +42789,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:55.106Z",
+        "updatedAt": "2026-12-23T11:54:23.841Z",
         "error": null
       },
       "table": {
@@ -42987,7 +42987,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:55.111Z",
+        "updatedAt": "2026-12-23T11:54:23.844Z",
         "error": null
       },
       "history": {
@@ -45501,7 +45501,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:55.683Z",
+        "updatedAt": "2026-12-23T11:54:25.268Z",
         "error": null
       },
       "table": {
@@ -45687,7 +45687,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:55.685Z",
+        "updatedAt": "2026-12-23T11:54:25.269Z",
         "error": null
       },
       "history": {
@@ -48584,7 +48584,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:58.768Z",
+        "updatedAt": "2026-12-23T11:54:26.256Z",
         "error": null
       },
       "table": {
@@ -48770,7 +48770,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:58.770Z",
+        "updatedAt": "2026-12-23T11:54:26.258Z",
         "error": null
       },
       "history": {
@@ -51267,7 +51267,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-23T10:57:59.064Z",
+        "updatedAt": "2026-12-23T11:54:27.553Z",
         "error": null
       },
       "table": {
@@ -51465,7 +51465,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:57:59.066Z",
+        "updatedAt": "2026-12-23T11:54:27.555Z",
         "error": null
       },
       "history": {
@@ -54455,7 +54455,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-23T10:58:01.821Z",
+        "updatedAt": "2026-12-23T11:54:28.495Z",
         "error": null
       },
       "table": {
@@ -54653,7 +54653,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:58:01.823Z",
+        "updatedAt": "2026-12-23T11:54:28.497Z",
         "error": null
       },
       "history": {
@@ -57269,7 +57269,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:58:02.076Z",
+        "updatedAt": "2026-12-23T11:54:30.098Z",
         "error": null
       },
       "table": {
@@ -57443,7 +57443,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:58:02.077Z",
+        "updatedAt": "2026-12-23T11:54:30.101Z",
         "error": null
       },
       "history": {
@@ -59576,7 +59576,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-23T10:58:04.830Z",
+        "updatedAt": "2026-12-23T11:54:31.103Z",
         "error": null
       },
       "table": {
@@ -59738,7 +59738,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:58:04.832Z",
+        "updatedAt": "2026-12-23T11:54:31.104Z",
         "error": null
       },
       "history": {
@@ -62714,7 +62714,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-23T10:58:05.177Z",
+        "updatedAt": "2026-12-23T11:54:32.363Z",
         "error": null
       },
       "table": {
@@ -62888,7 +62888,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:58:05.179Z",
+        "updatedAt": "2026-12-23T11:54:32.365Z",
         "error": null
       },
       "history": {
@@ -65734,7 +65734,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-23T10:58:07.752Z",
+        "updatedAt": "2026-12-23T11:54:33.446Z",
         "error": null
       },
       "table": {
@@ -65920,7 +65920,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-23T10:58:07.753Z",
+        "updatedAt": "2026-12-23T11:54:33.448Z",
         "error": null
       },
       "history": {
@@ -66057,7 +66057,7 @@
       }
     }
   ],
-  "lastAttempt": "2026-12-23T10:57:22.153Z",
+  "lastAttempt": "2026-12-23T11:53:55.626Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -66082,8 +66082,8 @@
     }
   },
   "historico": {
-    "consultadas": 7,
-    "verificadas": 7,
+    "consultadas": 3,
+    "verificadas": 3,
     "pendientes": 0,
     "diagnostico": [],
     "equipos": [
@@ -66193,7 +66193,7 @@
   "rankings": {
     "version": 1,
     "season": "2026-2027",
-    "updatedAt": "2026-12-23T10:58:17.707Z",
+    "updatedAt": "2026-12-23T11:54:38.148Z",
     "counts": {
       "table": 20,
       "calendar": 20,
