@@ -4965,7 +4965,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-25T07:22:37.532Z",
+        "updatedAt": "2026-12-25T08:35:30.721Z",
         "error": null
       },
       "table": {
@@ -5235,7 +5235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-25T07:22:37.536Z",
+        "updatedAt": "2026-12-25T08:35:30.725Z",
         "error": null
       },
       "history": {
@@ -32992,7 +32992,7 @@
           "8": "2026-12-22T05:59:35.553Z",
           "9": "2026-12-22T03:01:09.870Z",
           "10": "2026-12-21T23:17:38.854Z",
-          "11": "2026-12-25T01:48:47.195Z"
+          "11": "2026-12-25T08:36:53.664Z"
         }
       }
     },
@@ -59850,7 +59850,7 @@
           "7": "2026-12-22T05:59:35.553Z",
           "8": "2026-12-22T03:01:09.870Z",
           "9": "2026-12-21T23:17:38.854Z",
-          "10": "2026-12-25T01:48:47.195Z"
+          "10": "2026-12-25T08:36:53.664Z"
         }
       }
     },
@@ -66057,7 +66057,7 @@
       }
     }
   ],
-  "lastAttempt": "2026-12-25T07:22:36.529Z",
+  "lastAttempt": "2026-12-25T08:35:28.204Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -66082,13 +66082,18 @@
     }
   },
   "historico": {
-    "consultadas": 1,
+    "consultadas": 2,
     "verificadas": 0,
-    "pendientes": 1,
+    "pendientes": 2,
     "diagnostico": [
       {
-        "equipo": "Córdoba CF",
-        "jornada": 19,
+        "equipo": "Benjamín Femenino",
+        "jornada": 10,
+        "motivo": "FUENTE_NO_DISPONIBLE"
+      },
+      {
+        "equipo": "Cadete Femenino",
+        "jornada": 11,
         "motivo": "FUENTE_NO_DISPONIBLE"
       }
     ],
@@ -66199,7 +66204,7 @@
   "rankings": {
     "version": 1,
     "season": "2026-2027",
-    "updatedAt": "2026-12-25T07:24:19.475Z",
+    "updatedAt": "2026-12-25T08:37:35.045Z",
     "counts": {
       "table": 20,
       "calendar": 20,
