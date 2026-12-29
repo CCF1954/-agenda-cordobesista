@@ -4965,7 +4965,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-29T13:44:50.813Z",
+        "updatedAt": "2026-12-29T15:00:02.905Z",
         "error": null
       },
       "table": {
@@ -5235,7 +5235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:44:50.817Z",
+        "updatedAt": "2026-12-29T15:00:02.909Z",
         "error": null
       },
       "history": {
@@ -9195,7 +9195,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-29T13:44:51.639Z",
+        "updatedAt": "2026-12-29T15:00:06.028Z",
         "error": null
       },
       "table": {
@@ -9417,7 +9417,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:44:51.641Z",
+        "updatedAt": "2026-12-29T15:00:06.030Z",
         "error": null
       },
       "history": {
@@ -12401,7 +12401,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:06.703Z",
+        "updatedAt": "2026-12-29T15:00:19.446Z",
         "error": null
       },
       "table": {
@@ -12575,7 +12575,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:06.705Z",
+        "updatedAt": "2026-12-29T15:00:19.448Z",
         "error": null
       },
       "history": {
@@ -12611,7 +12611,7 @@
             "played": 3,
             "total": 14,
             "source": "https://marcadores.rfef.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=33836146&codgrupo=33836149&codjornada=3",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 4,
@@ -12707,7 +12707,7 @@
         "attempts": {
           "1": "2026-12-23T01:20:58.255Z",
           "2": "2026-12-22T15:59:39.711Z",
-          "3": "2026-12-22T14:00:58.359Z",
+          "3": "2026-12-29T15:00:45.200Z",
           "4": "2026-12-22T22:50:13.777Z",
           "5": "2026-12-29T12:28:37.019Z",
           "6": "2026-12-29T10:33:46.454Z",
@@ -15447,7 +15447,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-29T13:44:54.631Z",
+        "updatedAt": "2026-12-29T15:00:08.868Z",
         "error": null
       },
       "table": {
@@ -15621,7 +15621,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:44:54.633Z",
+        "updatedAt": "2026-12-29T15:00:08.870Z",
         "error": null
       },
       "history": {
@@ -15666,7 +15666,7 @@
             "played": 4,
             "total": 14,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466533&codgrupo=48621916&codjornada=4",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 5,
@@ -15754,7 +15754,7 @@
           "1": "2026-12-22T20:56:20.932Z",
           "2": "2026-12-22T19:10:58.115Z",
           "3": "2026-12-22T15:59:39.711Z",
-          "4": "2026-12-22T14:00:58.359Z",
+          "4": "2026-12-29T15:00:45.200Z",
           "5": "2026-12-22T23:48:19.763Z",
           "6": "2026-12-29T12:28:37.019Z",
           "7": "2026-12-29T10:33:46.454Z",
@@ -19451,7 +19451,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:09.660Z",
+        "updatedAt": "2026-12-29T15:00:24.565Z",
         "error": null
       },
       "table": {
@@ -19673,7 +19673,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:09.662Z",
+        "updatedAt": "2026-12-29T15:00:24.567Z",
         "error": null
       },
       "history": {
@@ -22802,7 +22802,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:09.545Z",
+        "updatedAt": "2026-12-29T15:00:22.344Z",
         "error": null
       },
       "table": {
@@ -23000,7 +23000,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:09.547Z",
+        "updatedAt": "2026-12-29T15:00:22.346Z",
         "error": null
       },
       "history": {
@@ -26390,7 +26390,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:12.337Z",
+        "updatedAt": "2026-12-29T15:00:25.279Z",
         "error": null
       },
       "table": {
@@ -26588,7 +26588,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:12.339Z",
+        "updatedAt": "2026-12-29T15:00:25.280Z",
         "error": null
       },
       "history": {
@@ -29870,7 +29870,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:12.811Z",
+        "updatedAt": "2026-12-29T15:00:27.479Z",
         "error": null
       },
       "table": {
@@ -30068,7 +30068,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:12.814Z",
+        "updatedAt": "2026-12-29T15:00:27.482Z",
         "error": null
       },
       "history": {
@@ -32696,7 +32696,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:15.493Z",
+        "updatedAt": "2026-12-29T15:00:28.208Z",
         "error": null
       },
       "table": {
@@ -32870,7 +32870,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:15.497Z",
+        "updatedAt": "2026-12-29T15:00:28.210Z",
         "error": null
       },
       "history": {
@@ -32915,7 +32915,7 @@
             "played": 4,
             "total": 14,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466536&codgrupo=48638475&codjornada=4",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 5,
@@ -32985,7 +32985,7 @@
           "1": "2026-12-22T20:56:20.932Z",
           "2": "2026-12-22T19:10:58.115Z",
           "3": "2026-12-22T15:59:39.711Z",
-          "4": "2026-12-22T14:00:58.359Z",
+          "4": "2026-12-29T15:00:45.200Z",
           "5": "2026-12-29T12:28:37.019Z",
           "6": "2026-12-29T10:33:46.454Z",
           "7": "2026-12-29T09:36:15.033Z",
@@ -36206,7 +36206,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:15.762Z",
+        "updatedAt": "2026-12-29T15:00:30.411Z",
         "error": null
       },
       "table": {
@@ -36404,7 +36404,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:15.764Z",
+        "updatedAt": "2026-12-29T15:00:30.413Z",
         "error": null
       },
       "history": {
@@ -39618,7 +39618,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:18.764Z",
+        "updatedAt": "2026-12-29T15:00:31.207Z",
         "error": null
       },
       "table": {
@@ -39804,7 +39804,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:18.767Z",
+        "updatedAt": "2026-12-29T15:00:31.209Z",
         "error": null
       },
       "history": {
@@ -42789,7 +42789,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:18.904Z",
+        "updatedAt": "2026-12-29T15:00:33.419Z",
         "error": null
       },
       "table": {
@@ -42987,7 +42987,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:18.907Z",
+        "updatedAt": "2026-12-29T15:00:33.421Z",
         "error": null
       },
       "history": {
@@ -43041,7 +43041,7 @@
             "played": 5,
             "total": 16,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49074901&codgrupo=49074936&codjornada=5",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 6,
@@ -43112,7 +43112,7 @@
           "2": "2026-12-22T19:10:58.115Z",
           "3": "2026-12-22T22:50:13.777Z",
           "4": "2026-12-22T15:59:39.711Z",
-          "5": "2026-12-22T14:00:58.359Z",
+          "5": "2026-12-29T15:00:45.200Z",
           "6": "2026-12-29T12:28:37.019Z",
           "7": "2026-12-29T10:33:46.454Z",
           "8": "2026-12-29T09:36:15.033Z",
@@ -45501,7 +45501,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:21.788Z",
+        "updatedAt": "2026-12-29T15:00:34.290Z",
         "error": null
       },
       "table": {
@@ -45687,7 +45687,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:21.789Z",
+        "updatedAt": "2026-12-29T15:00:34.291Z",
         "error": null
       },
       "history": {
@@ -45741,7 +45741,7 @@
             "played": 5,
             "total": 15,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48465914&codgrupo=48465915&codjornada=5",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 6,
@@ -45830,7 +45830,7 @@
           "2": "2026-12-22T19:10:58.115Z",
           "3": "2026-12-23T02:30:58.047Z",
           "4": "2026-12-22T15:59:39.711Z",
-          "5": "2026-12-22T14:00:58.359Z",
+          "5": "2026-12-29T15:00:45.200Z",
           "6": "2026-12-29T12:28:37.019Z",
           "7": "2026-12-29T11:31:23.330Z",
           "8": "2026-12-29T09:36:15.033Z",
@@ -48584,7 +48584,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:21.901Z",
+        "updatedAt": "2026-12-29T15:00:36.308Z",
         "error": null
       },
       "table": {
@@ -48770,7 +48770,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:21.902Z",
+        "updatedAt": "2026-12-29T15:00:36.310Z",
         "error": null
       },
       "history": {
@@ -51267,7 +51267,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:25.106Z",
+        "updatedAt": "2026-12-29T15:00:37.569Z",
         "error": null
       },
       "table": {
@@ -51465,7 +51465,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:25.108Z",
+        "updatedAt": "2026-12-29T15:00:37.570Z",
         "error": null
       },
       "history": {
@@ -51519,7 +51519,7 @@
             "played": 5,
             "total": 16,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49595441&codgrupo=49596779&codjornada=5",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 6,
@@ -51590,7 +51590,7 @@
           "2": "2026-12-22T20:56:20.932Z",
           "3": "2026-12-22T19:10:58.115Z",
           "4": "2026-12-22T15:59:39.711Z",
-          "5": "2026-12-22T14:00:58.359Z",
+          "5": "2026-12-29T15:00:45.200Z",
           "6": "2026-12-29T12:28:37.019Z",
           "7": "2026-12-29T10:33:46.454Z",
           "8": "2026-12-29T09:36:15.033Z",
@@ -54455,7 +54455,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:25.239Z",
+        "updatedAt": "2026-12-29T15:00:39.417Z",
         "error": null
       },
       "table": {
@@ -54653,7 +54653,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:25.241Z",
+        "updatedAt": "2026-12-29T15:00:39.419Z",
         "error": null
       },
       "history": {
@@ -57269,7 +57269,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:28.099Z",
+        "updatedAt": "2026-12-29T15:00:40.480Z",
         "error": null
       },
       "table": {
@@ -57443,7 +57443,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:28.101Z",
+        "updatedAt": "2026-12-29T15:00:40.483Z",
         "error": null
       },
       "history": {
@@ -57497,7 +57497,7 @@
             "played": 5,
             "total": 14,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=48466288&codgrupo=48466289&codjornada=5",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 6,
@@ -57586,7 +57586,7 @@
           "2": "2026-12-22T20:56:20.932Z",
           "3": "2026-12-22T19:10:58.115Z",
           "4": "2026-12-22T15:59:39.711Z",
-          "5": "2026-12-22T14:00:58.359Z",
+          "5": "2026-12-29T15:00:45.200Z",
           "6": "2026-12-23T02:30:58.047Z",
           "7": "2026-12-29T12:28:37.019Z",
           "8": "2026-12-29T10:33:46.454Z",
@@ -59576,7 +59576,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:28.211Z",
+        "updatedAt": "2026-12-29T15:00:42.203Z",
         "error": null
       },
       "table": {
@@ -59738,7 +59738,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:28.213Z",
+        "updatedAt": "2026-12-29T15:00:42.204Z",
         "error": null
       },
       "history": {
@@ -59774,7 +59774,7 @@
             "played": 3,
             "total": 13,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49689673&codgrupo=50069414&codjornada=3",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 4,
@@ -59843,7 +59843,7 @@
         "attempts": {
           "1": "2026-12-22T19:10:58.115Z",
           "2": "2026-12-22T15:59:39.711Z",
-          "3": "2026-12-22T14:00:58.359Z",
+          "3": "2026-12-29T15:00:45.200Z",
           "4": "2026-12-29T12:28:37.019Z",
           "5": "2026-12-29T10:33:46.454Z",
           "6": "2026-12-29T09:36:15.033Z",
@@ -62714,7 +62714,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:31.067Z",
+        "updatedAt": "2026-12-29T15:00:44.192Z",
         "error": null
       },
       "table": {
@@ -62888,7 +62888,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:31.068Z",
+        "updatedAt": "2026-12-29T15:00:44.194Z",
         "error": null
       },
       "history": {
@@ -62942,7 +62942,7 @@
             "played": 5,
             "total": 14,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49640679&codjornada=5",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 6,
@@ -63013,7 +63013,7 @@
           "2": "2026-12-22T20:56:20.932Z",
           "3": "2026-12-22T19:10:58.115Z",
           "4": "2026-12-22T15:59:39.711Z",
-          "5": "2026-12-22T14:00:58.359Z",
+          "5": "2026-12-29T15:00:45.200Z",
           "6": "2026-12-29T12:28:37.019Z",
           "7": "2026-12-29T10:33:46.454Z",
           "8": "2026-12-29T09:36:15.033Z",
@@ -65734,7 +65734,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2026-12-29T13:45:31.264Z",
+        "updatedAt": "2026-12-29T15:00:45.180Z",
         "error": null
       },
       "table": {
@@ -65920,7 +65920,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-29T13:45:31.266Z",
+        "updatedAt": "2026-12-29T15:00:45.181Z",
         "error": null
       },
       "history": {
@@ -65974,7 +65974,7 @@
             "played": 5,
             "total": 15,
             "source": "https://www.rfaf.es/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codtemporada=22&codcompeticion=49411514&codgrupo=49641265&codjornada=5",
-            "verifiedAt": "2026-12-22T14:00:58.359Z"
+            "verifiedAt": "2026-12-29T15:00:45.200Z"
           },
           {
             "round": 6,
@@ -66045,7 +66045,7 @@
           "2": "2026-12-22T20:56:20.932Z",
           "3": "2026-12-22T19:10:58.115Z",
           "4": "2026-12-22T15:59:39.711Z",
-          "5": "2026-12-22T14:00:58.359Z",
+          "5": "2026-12-29T15:00:45.200Z",
           "6": "2026-12-29T12:28:37.019Z",
           "7": "2026-12-29T10:33:46.454Z",
           "8": "2026-12-29T09:36:15.033Z",
@@ -66057,7 +66057,7 @@
       }
     }
   ],
-  "lastAttempt": "2026-12-29T13:44:48.299Z",
+  "lastAttempt": "2026-12-29T15:00:01.567Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -66193,7 +66193,7 @@
   "rankings": {
     "version": 1,
     "season": "2026-2027",
-    "updatedAt": "2026-12-29T13:45:42.163Z",
+    "updatedAt": "2026-12-29T15:00:55.758Z",
     "counts": {
       "table": 20,
       "calendar": 20,
