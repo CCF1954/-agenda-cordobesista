@@ -4965,7 +4965,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-30T13:10:04.421Z",
+        "updatedAt": "2026-12-30T14:13:02.625Z",
         "error": null
       },
       "table": {
@@ -5235,7 +5235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-30T13:10:04.424Z",
+        "updatedAt": "2026-12-30T14:13:02.628Z",
         "error": null
       },
       "history": {
@@ -5427,7 +5427,7 @@
           "6": "2026-12-22T22:50:13.777Z",
           "7": "2026-12-22T20:56:20.932Z",
           "8": "2026-12-22T19:58:56.779Z",
-          "9": "2026-12-22T17:01:10.903Z",
+          "9": "2026-12-30T14:14:25.153Z",
           "10": "2026-12-30T13:11:27.609Z",
           "11": "2026-12-30T11:53:19.600Z",
           "12": "2026-12-30T10:57:47.859Z",
@@ -19841,7 +19841,7 @@
         "attempts": {
           "1": "2026-12-23T03:32:15.092Z",
           "2": "2026-12-23T02:30:58.047Z",
-          "3": "2026-12-23T01:20:58.255Z",
+          "3": "2026-12-30T14:14:25.153Z",
           "4": "2026-12-30T13:11:27.609Z",
           "5": "2026-12-30T11:53:19.600Z",
           "6": "2026-12-30T10:57:47.859Z",
@@ -63020,7 +63020,7 @@
           "9": "2026-12-29T06:00:43.879Z",
           "10": "2026-12-29T04:11:10.111Z",
           "11": "2026-12-28T23:52:05.537Z",
-          "12": "2026-12-30T07:52:48.448Z"
+          "12": "2026-12-30T14:14:25.153Z"
         }
       }
     },
@@ -66052,12 +66052,12 @@
           "9": "2026-12-29T06:00:43.879Z",
           "10": "2026-12-29T04:11:10.111Z",
           "11": "2026-12-28T23:52:05.537Z",
-          "12": "2026-12-30T07:52:48.448Z"
+          "12": "2026-12-30T14:14:25.153Z"
         }
       }
     }
   ],
-  "lastAttempt": "2026-12-30T13:10:01.295Z",
+  "lastAttempt": "2026-12-30T14:13:00.274Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -66087,23 +66087,23 @@
     "pendientes": 4,
     "diagnostico": [
       {
-        "equipo": "Juvenil B",
-        "jornada": 14,
+        "equipo": "Prebenjamín A",
+        "jornada": 12,
         "motivo": "FUENTE_NO_DISPONIBLE"
       },
       {
-        "equipo": "Cadete B",
-        "jornada": 15,
+        "equipo": "Prebenjamín B",
+        "jornada": 12,
         "motivo": "FUENTE_NO_DISPONIBLE"
       },
       {
         "equipo": "Juvenil A",
-        "jornada": 4,
+        "jornada": 3,
         "motivo": "FUENTE_NO_DISPONIBLE"
       },
       {
         "equipo": "Córdoba CF",
-        "jornada": 10,
+        "jornada": 9,
         "motivo": "FUENTE_NO_DISPONIBLE"
       }
     ],
@@ -66214,7 +66214,7 @@
   "rankings": {
     "version": 1,
     "season": "2026-2027",
-    "updatedAt": "2026-12-30T13:12:50.412Z",
+    "updatedAt": "2026-12-30T14:15:47.958Z",
     "counts": {
       "table": 20,
       "calendar": 20,
