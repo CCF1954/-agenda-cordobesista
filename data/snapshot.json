@@ -4965,7 +4965,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2026-12-31T23:46:59.163Z",
+        "updatedAt": "2027-01-01T01:22:47.256Z",
         "error": null
       },
       "table": {
@@ -5235,7 +5235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2026-12-31T23:46:59.167Z",
+        "updatedAt": "2027-01-01T01:22:47.259Z",
         "error": null
       },
       "history": {
@@ -15763,7 +15763,7 @@
           "10": "2026-12-29T06:00:43.879Z",
           "11": "2026-12-29T04:11:10.111Z",
           "12": "2026-12-28T23:52:05.537Z",
-          "13": "2026-12-31T16:59:54.328Z"
+          "13": "2027-01-01T01:24:09.856Z"
         }
       }
     },
@@ -66052,12 +66052,12 @@
           "9": "2026-12-29T06:00:43.879Z",
           "10": "2026-12-29T04:11:10.111Z",
           "11": "2026-12-28T23:52:05.537Z",
-          "12": "2026-12-31T16:59:54.328Z"
+          "12": "2027-01-01T01:24:09.856Z"
         }
       }
     }
   ],
-  "lastAttempt": "2026-12-31T23:46:57.259Z",
+  "lastAttempt": "2027-01-01T01:22:44.321Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -66087,13 +66087,13 @@
     "pendientes": 2,
     "diagnostico": [
       {
-        "equipo": "Benjamín Femenino",
-        "jornada": 10,
+        "equipo": "Prebenjamín B",
+        "jornada": 12,
         "motivo": "FUENTE_NO_DISPONIBLE"
       },
       {
-        "equipo": "Prebenjamín A",
-        "jornada": 12,
+        "equipo": "Senior B Femenino",
+        "jornada": 13,
         "motivo": "FUENTE_NO_DISPONIBLE"
       }
     ],
@@ -66204,7 +66204,7 @@
   "rankings": {
     "version": 1,
     "season": "2026-2027",
-    "updatedAt": "2026-12-31T23:49:02.928Z",
+    "updatedAt": "2027-01-01T01:24:51.296Z",
     "counts": {
       "table": 20,
       "calendar": 20,
