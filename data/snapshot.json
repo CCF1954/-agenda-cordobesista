@@ -4965,7 +4965,7 @@
             "matchUrl": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cordoba-cf-real-sporting-42"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:31.333Z",
+        "updatedAt": "2027-01-02T13:36:32.447Z",
         "error": null
       },
       "table": {
@@ -4996,6 +4996,18 @@
           },
           {
             "position": 3,
+            "team": "SD Eibar",
+            "points": 33,
+            "played": 20,
+            "won": 9,
+            "drawn": 6,
+            "lost": 5,
+            "gf": 28,
+            "ga": 19,
+            "own": false
+          },
+          {
+            "position": 4,
             "team": "Burgos CF",
             "points": 33,
             "played": 19,
@@ -5004,18 +5016,6 @@
             "lost": 6,
             "gf": 28,
             "ga": 25,
-            "own": false
-          },
-          {
-            "position": 4,
-            "team": "SD Eibar",
-            "points": 32,
-            "played": 19,
-            "won": 9,
-            "drawn": 5,
-            "lost": 5,
-            "gf": 28,
-            "ga": 19,
             "own": false
           },
           {
@@ -5189,10 +5189,10 @@
           {
             "position": 19,
             "team": "R. Sociedad B",
-            "points": 17,
-            "played": 19,
+            "points": 18,
+            "played": 20,
             "won": 4,
-            "drawn": 5,
+            "drawn": 6,
             "lost": 10,
             "gf": 23,
             "ga": 34,
@@ -5235,7 +5235,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:31.339Z",
+        "updatedAt": "2027-01-02T13:36:32.450Z",
         "error": null
       },
       "history": {
@@ -9195,7 +9195,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:32.661Z",
+        "updatedAt": "2027-01-02T13:36:32.032Z",
         "error": null
       },
       "table": {
@@ -9417,7 +9417,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:32.666Z",
+        "updatedAt": "2027-01-02T13:36:32.037Z",
         "error": null
       },
       "history": {
@@ -12401,7 +12401,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:45.320Z",
+        "updatedAt": "2027-01-02T13:36:46.955Z",
         "error": null
       },
       "table": {
@@ -12575,7 +12575,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:45.322Z",
+        "updatedAt": "2027-01-02T13:36:46.957Z",
         "error": null
       },
       "history": {
@@ -15447,7 +15447,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:34.544Z",
+        "updatedAt": "2027-01-02T13:36:35.072Z",
         "error": null
       },
       "table": {
@@ -15621,7 +15621,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:34.546Z",
+        "updatedAt": "2027-01-02T13:36:35.075Z",
         "error": null
       },
       "history": {
@@ -19451,7 +19451,7 @@
             "date": "2027-05-02"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:48.547Z",
+        "updatedAt": "2027-01-02T13:36:49.435Z",
         "error": null
       },
       "table": {
@@ -19673,7 +19673,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:48.550Z",
+        "updatedAt": "2027-01-02T13:36:49.438Z",
         "error": null
       },
       "history": {
@@ -22802,7 +22802,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:47.136Z",
+        "updatedAt": "2027-01-02T13:36:49.192Z",
         "error": null
       },
       "table": {
@@ -23000,7 +23000,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:47.138Z",
+        "updatedAt": "2027-01-02T13:36:49.195Z",
         "error": null
       },
       "history": {
@@ -26390,7 +26390,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:49.013Z",
+        "updatedAt": "2027-01-02T13:36:51.623Z",
         "error": null
       },
       "table": {
@@ -26588,7 +26588,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:49.015Z",
+        "updatedAt": "2027-01-02T13:36:51.626Z",
         "error": null
       },
       "history": {
@@ -29870,7 +29870,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:50.542Z",
+        "updatedAt": "2027-01-02T13:36:51.892Z",
         "error": null
       },
       "table": {
@@ -30068,7 +30068,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:50.543Z",
+        "updatedAt": "2027-01-02T13:36:51.895Z",
         "error": null
       },
       "history": {
@@ -32696,7 +32696,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:50.877Z",
+        "updatedAt": "2027-01-02T13:36:54.023Z",
         "error": null
       },
       "table": {
@@ -32870,7 +32870,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:50.879Z",
+        "updatedAt": "2027-01-02T13:36:54.025Z",
         "error": null
       },
       "history": {
@@ -36206,7 +36206,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:52.482Z",
+        "updatedAt": "2027-01-02T13:36:54.318Z",
         "error": null
       },
       "table": {
@@ -36404,7 +36404,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:52.484Z",
+        "updatedAt": "2027-01-02T13:36:54.320Z",
         "error": null
       },
       "history": {
@@ -39618,7 +39618,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:52.920Z",
+        "updatedAt": "2027-01-02T13:36:56.435Z",
         "error": null
       },
       "table": {
@@ -39804,7 +39804,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:52.922Z",
+        "updatedAt": "2027-01-02T13:36:56.438Z",
         "error": null
       },
       "history": {
@@ -42789,7 +42789,7 @@
             "date": "2027-05-23"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:54.372Z",
+        "updatedAt": "2027-01-02T13:36:56.818Z",
         "error": null
       },
       "table": {
@@ -42987,7 +42987,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:54.374Z",
+        "updatedAt": "2027-01-02T13:36:56.823Z",
         "error": null
       },
       "history": {
@@ -45501,7 +45501,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:54.983Z",
+        "updatedAt": "2027-01-02T13:36:58.949Z",
         "error": null
       },
       "table": {
@@ -45687,7 +45687,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:54.984Z",
+        "updatedAt": "2027-01-02T13:36:58.951Z",
         "error": null
       },
       "history": {
@@ -48584,7 +48584,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:56.165Z",
+        "updatedAt": "2027-01-02T13:36:59.210Z",
         "error": null
       },
       "table": {
@@ -48770,7 +48770,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:56.167Z",
+        "updatedAt": "2027-01-02T13:36:59.212Z",
         "error": null
       },
       "history": {
@@ -51267,7 +51267,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:56.840Z",
+        "updatedAt": "2027-01-02T13:37:01.381Z",
         "error": null
       },
       "table": {
@@ -51465,7 +51465,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:56.842Z",
+        "updatedAt": "2027-01-02T13:37:01.383Z",
         "error": null
       },
       "history": {
@@ -54455,7 +54455,7 @@
             "date": "2027-05-09"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:58.009Z",
+        "updatedAt": "2027-01-02T13:37:01.708Z",
         "error": null
       },
       "table": {
@@ -54653,7 +54653,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:58.011Z",
+        "updatedAt": "2027-01-02T13:37:01.709Z",
         "error": null
       },
       "history": {
@@ -57269,7 +57269,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:58.901Z",
+        "updatedAt": "2027-01-02T13:37:03.744Z",
         "error": null
       },
       "table": {
@@ -57443,7 +57443,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:58.902Z",
+        "updatedAt": "2027-01-02T13:37:03.747Z",
         "error": null
       },
       "history": {
@@ -59576,7 +59576,7 @@
             "date": "2027-05-16"
           }
         ],
-        "updatedAt": "2027-01-02T12:59:59.784Z",
+        "updatedAt": "2027-01-02T13:37:04.616Z",
         "error": null
       },
       "table": {
@@ -59738,7 +59738,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T12:59:59.785Z",
+        "updatedAt": "2027-01-02T13:37:04.618Z",
         "error": null
       },
       "history": {
@@ -62714,7 +62714,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2027-01-02T13:00:00.875Z",
+        "updatedAt": "2027-01-02T13:37:06.162Z",
         "error": null
       },
       "table": {
@@ -62888,7 +62888,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T13:00:00.877Z",
+        "updatedAt": "2027-01-02T13:37:06.164Z",
         "error": null
       },
       "history": {
@@ -65734,7 +65734,7 @@
             "date": "2027-05-30"
           }
         ],
-        "updatedAt": "2027-01-02T13:00:01.631Z",
+        "updatedAt": "2027-01-02T13:37:06.940Z",
         "error": null
       },
       "table": {
@@ -65920,7 +65920,7 @@
             "own": false
           }
         ],
-        "updatedAt": "2027-01-02T13:00:01.633Z",
+        "updatedAt": "2027-01-02T13:37:06.945Z",
         "error": null
       },
       "history": {
@@ -66057,7 +66057,7 @@
       }
     }
   ],
-  "lastAttempt": "2027-01-02T12:59:30.155Z",
+  "lastAttempt": "2027-01-02T13:36:29.045Z",
   "refreshing": false,
   "goleadores": {
     "consultados": 0,
@@ -66193,7 +66193,7 @@
   "rankings": {
     "version": 1,
     "season": "2026-2027",
-    "updatedAt": "2027-01-02T13:00:01.659Z",
+    "updatedAt": "2027-01-02T13:37:06.975Z",
     "counts": {
       "table": 20,
       "calendar": 20,
